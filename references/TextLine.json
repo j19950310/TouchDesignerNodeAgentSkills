@@ -1,0 +1,35 @@
+{
+  "name": "TextLine",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "glyph": {
+      "type": "int",
+      "desc": " The index of the glyph that represents this text line.",
+      "readonly": true
+    },
+    "fontIndex": {
+      "type": "int",
+      "desc": " The index of the font that the glyph belongs to. Glyphs are not interchangable between fonts.",
+      "readonly": true
+    },
+    "text": {
+      "type": "str",
+      "desc": " The text for this line.",
+      "readonly": true
+    },
+    "origin": {
+      "type": "tdu.Position",
+      "desc": " A tdu.Position object that gives the baseline origin of the line of text.",
+      "readonly": true
+    },
+    "lineWidth": {
+      "type": "float",
+      "desc": " The width of the format box of this line of text. This member is not used by the Geo Text COMP.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

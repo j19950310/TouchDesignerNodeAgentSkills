@@ -1,0 +1,85 @@
+{
+  "name": "ClipblenderCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {
+    "clipA": {
+      "type": "OP",
+      "desc": " The clip being executed or blended from.",
+      "readonly": true
+    },
+    "clipB": {
+      "type": "OP",
+      "desc": " The clip being blended into.",
+      "readonly": true
+    },
+    "currentClip": {
+      "type": "OP",
+      "desc": " Clip A before the start of a transition, clip B otherwise.",
+      "readonly": true
+    },
+    "currentFrame": {
+      "type": "float",
+      "desc": " The frame index of the current clip output.",
+      "readonly": true
+    },
+    "currentTime": {
+      "type": "float",
+      "desc": " The time value of the current clip output.",
+      "readonly": true
+    },
+    "endBlendTime": {
+      "type": "float",
+      "desc": " The time at which the transition is complete.",
+      "readonly": true
+    },
+    "isBlending": {
+      "type": "bool",
+      "desc": " True if the output is transitioning between clips.",
+      "readonly": true
+    },
+    "isQueued": {
+      "type": "bool",
+      "desc": " True if transitions are delayed until current transition completes.",
+      "readonly": true
+    },
+    "isTriggerWaiting": {
+      "type": "bool",
+      "desc": " True if there is a pending triggered transition.",
+      "readonly": true
+    },
+    "lastClipA": {
+      "type": "float",
+      "desc": " Last value of clip A.",
+      "readonly": true
+    },
+    "lastClipB": {
+      "type": "float",
+      "desc": " Last value of clip B.",
+      "readonly": true
+    },
+    "nextClip": {
+      "type": "OP",
+      "desc": " The next clip to be sequenced.",
+      "readonly": true
+    },
+    "startBlendTime": {
+      "type": "float",
+      "desc": " The time the transition will start.",
+      "readonly": true
+    },
+    "triggerClip": {
+      "type": "OP",
+      "desc": " The clip .",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "trigger": {
+      "signature": "trigger(clipCHOP, waitEnd=False)",
+      "desc": " Trigger the next clip in sequence. clipCHOP - (Optional) If specified, the Clip CHOP it is inserted into the queue. waitEnd - When True, wait until the end of the current clip before triggering."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

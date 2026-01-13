@@ -1,0 +1,184 @@
+{
+  "name": "TextSOP",
+  "inherits": "SOP",
+  "summary": "The Text SOP creates text geometry from any TrueType or OpenType font that is installed on the system, or any TrueType/OpenType font file on disk. Unicode is supported. See also: Text TOP, Unicode. textSOP_Class",
+  "members": {
+    "numLines": {
+      "type": "int",
+      "desc": " Get the number of lines of the outputted text, after operations such as word-wrap have been applied.",
+      "readonly": true
+    },
+    "ascender": {
+      "type": "float",
+      "desc": " The ascender of the font, as described by the font's metrics.",
+      "readonly": true
+    },
+    "descender": {
+      "type": "float",
+      "desc": " The descender of the font, as described by the font's metrics.",
+      "readonly": true
+    },
+    "capHeight": {
+      "type": "float",
+      "desc": " The cap height of the font, as described by the font's metrics. This is usually the height of a capital H.",
+      "readonly": true
+    },
+    "xHeight": {
+      "type": "float",
+      "desc": " The x height of the font, as described by the font's metrics. This is usually the height of a lower case x.",
+      "readonly": true
+    },
+    "lineGap": {
+      "type": "float",
+      "desc": " The suggested gap between lines, as described by the font's metrics.",
+      "readonly": true
+    },
+    "numGlyphs": {
+      "type": "int",
+      "desc": " The number of glyphs that were generated. Note that this isn't nessesarily the number of characters (code points) in the original string.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "fontSupportsChars": {
+      "signature": "fontSupportsChars(str)",
+      "desc": " Returns True if every character maps to a glyph. This doesn't mean the font supports the language in all cases. Glyphs that come from ligatures etc. may still be missing from the font. str - The string to be analyzed."
+    },
+    "lines": {
+      "signature": "lines()",
+      "desc": " Get the number of lines of the outputted text, after operations such as word-wrap have been applied."
+    }
+  },
+  "callbacks": [],
+  "parameters": {
+    "Text": [
+      {
+        "label": "Font",
+        "name": "font",
+        "desc": "Select the font for the text from this drop down menu. All fonts are provided by the OS, any TrueType font that is loaded into the OS can be used."
+      },
+      {
+        "label": "Font File",
+        "name": "fontfile",
+        "desc": "Specify any TrueType or OpenType font file (.ttf, .otf file) to use for the text. When using a font file, the Font menu above is disabled."
+      },
+      {
+        "label": "Bold",
+        "name": "bold",
+        "desc": "Displays the text in bold."
+      },
+      {
+        "label": "Italic",
+        "name": "italic",
+        "desc": "Displays the text in Italic."
+      },
+      {
+        "label": "Font Size X",
+        "name": "fontsizex",
+        "desc": "Sets the font size in X (horizontal). The font size defines the distance from the baseline to the top of the layout box for the given font. The default size of 1 of the default font is close to the vertical size of capital letters with no descenders."
+      },
+      {
+        "label": "Font Size Y",
+        "name": "fontsizey",
+        "desc": "Sets the font size in Y (vertical)."
+      },
+      {
+        "label": "Keep Font Ratio",
+        "name": "keepfontratio",
+        "desc": "Ignores Y value in Font Size. Sets both X and Y size to Font Size X."
+      },
+      {
+        "label": "Scale Font to BBox Height",
+        "name": "scalefontobboxheight",
+        "desc": "Scale the font’s vertical size so it’s based on the vertical bounding box of the font."
+      },
+      {
+        "label": "Output",
+        "name": "output",
+        "desc": "Specify geometry output of Triangles, Closed Polygons or Open Polygons.\n\nTriangles triangles - The output is a triangulated mesh suitable for shaded renders.Closed Polygons (Filled Holes) closedpolys - The output is a set of separated closed outlines, suitable for Laser CHOP, Extrude SOP, etc.  Append a Hole SOP to preserve holes properly.Open Polygons openpolys - The output is a set of separated open outlines, suitable for the Laser CHOP, etc. Renders as a wireframe always."
+      },
+      {
+        "label": "Level of Detail",
+        "name": "levelofdetail",
+        "desc": "Controls the quality of the text's shape by adding/removing subdivisions to the geometry."
+      },
+      {
+        "label": "Language",
+        "name": "language",
+        "desc": "Language type hint to help format the glyphs correctly. This should be a abbreviation from the Text TOP/SOP Unicode Language Abbreviations table."
+      },
+      {
+        "label": "Reading Direction",
+        "name": "readingdirection",
+        "desc": "Use to set whether the language reads Left to Right or Right to Left.\n\nLeft To Right lefttoright -Right To Left righttoleft -"
+      },
+      {
+        "label": "Kerning",
+        "name": "kerning",
+        "desc": "The amount of space to add between letters in X and Y. Kerning is way of adding an arbitrary offset between letters. There already is a default offset associated with each font so the letters are flush against each other. The Kerning parameter this adds to that and allows for a Y offset.\n\nkerning1 -kerning2 -"
+      },
+      {
+        "label": "Line Spacing",
+        "name": "linespacing",
+        "desc": "Determines the amount of space between lines of text."
+      },
+      {
+        "label": "Horizontal Align",
+        "name": "alignx",
+        "desc": "Sets the horizontal alignment.\n\nIn Reading Direction reading -Left left - Left justifies the text.Center center - Centers the text.Right right - Right justifies the text."
+      },
+      {
+        "label": "Word Wrap",
+        "name": "wordwrap",
+        "desc": "When checked text is automatically line wrapped once it takes up the space set in Word Wrap Size parameter below."
+      },
+      {
+        "label": "Word Wrap Size",
+        "name": "wordwrapsize",
+        "desc": "Determines the amount of 3D space used before the line wraps."
+      },
+      {
+        "label": "Text",
+        "name": "text",
+        "desc": "The string of text to create as geometry.  If newlines or tabs are desired, the recommended way is to change this parameter to expression mode, and specify a Python string that includes \\n or \\t to signify newlines and tabs. E.g 'First Line\\nSecond Line'."
+      },
+      {
+        "label": "Legacy Parsing",
+        "name": "legacyparsing",
+        "desc": "Note, it's recommended to use a Python expression in the Text parameter instead of enabling legacy parsing, as this parsing can easily run into issues with more complex strings. When enabled and if the Text parameter is in Constant Mode, \\t and \\n character sequences will be turned into tab and newline characters respectively. Otherwise the \\t and \\n sequences will be left as literal \\ and t and \\ and n."
+      }
+    ],
+    "Transform": [
+      {
+        "label": "Transform Order",
+        "name": "xord",
+        "desc": "Sets the overall transform order for the transformations. The transform order determines the order in which transformations take place. Depending on the order, you can achieve different results using the exact same values. Choose the appropriate order from the menu.\n\nScale Rotate Translate srt -Scale Translate Rotate str -Rotate Scale Translate rst -Rotate Translate Scale rts -Translate Scale Rotate tsr -Translate Rotate Scale trs -"
+      },
+      {
+        "label": "Rotate Order",
+        "name": "rord",
+        "desc": "Sets the order of the rotations within the overall transform order.\n\nRx Ry Rz xyz -Rx Rz Ry xzy -Ry Rx Rz yxz -Ry Rz Rx yzx -Rz Rx Ry zxy -Rz Ry Rx zyx -"
+      },
+      {
+        "label": "Translate",
+        "name": "t",
+        "desc": "These three fields move the geometry in the three axes.\n\nX tx -Y ty -Z tz -"
+      },
+      {
+        "label": "Rotate",
+        "name": "r",
+        "desc": "These three fields rotate the geometry in the three axes.\n\nX rx -Y ry -Z rz -"
+      },
+      {
+        "label": "Scale",
+        "name": "s",
+        "desc": "These three fields scale the geometry in the three axes.\n\nX sx -Y sy -Z sz -"
+      },
+      {
+        "label": "Pivot",
+        "name": "p",
+        "desc": "The pivot point for the transformations (not the same as the pivot point in the pivot channels). The pivot point parameters allow you to define the point about which geometry scales and rotates. Altering the pivot point produces different results depending on the transformation performed on the object.\t\nFor example, during a scaling operation, if the pivot point of an object is located at: -1, -1, 0 and you wanted to scale the object by 0.5 (reduce its size by 50%) the object would scale toward the pivot point and appear to slide down and to the left.\n\n\nX px -Y py -Z pz -"
+      }
+    ]
+  }
+}

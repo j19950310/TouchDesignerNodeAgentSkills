@@ -1,0 +1,143 @@
+{
+  "name": "JoinCHOP",
+  "inherits": "CHOP",
+  "summary": "The Join CHOP takes all its inputs and appends one CHOP after another. It is expected they all have the same channels. The end section of the first CHOP is overlapped with the start section of the second CHOP, and so on for the rest of the input CHOPs. The second input is shifted to line up with the end of the first. Blending allows you to splice channels together by slowly phasing out one CHOP while phasing into the next, or by inserting interpolation curves between the channels of the adjacent CHOPs. Quaternion Blend blends rotation triplets (rx ry rz) together using the shortest rotation arc. Rotation triplets are identified by \"quaternion\" attributes, which are set in the Attribute CHOP. Translation Blending blends translation channels together by slowly changing from the final velocity of the previous channel to the initial velocity of the next. The next channel may be shifted up or down. If this is undesirable, use cubic blending instead (in the Shape menu). Translation Blending is done on channel triplets that represent translations or positions (*tx *ty *tz). joinCHOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Blend": [
+      {
+        "label": "Method",
+        "name": "blendmethod",
+        "desc": "The blend method to produce a seamless sequence:\n\nPreserve Length pre - The total length of the CHOPs is constant.Overlap Sequences ovl - Overlaps the current CHOP with the prior CHOP. Better for audio.Insert Blend Region ins - Inserts a region between the CHOPs where the blending is done."
+      },
+      {
+        "label": "Shape",
+        "name": "blendfunc",
+        "desc": "The blend interpolation shape to use. See Shape in the Cycle CHOP.\n\nLinear lin -Ease in ei -Ease out eo -Ease in Ease out cos -Cubic cub -Add add -Hold Previous holdprev -"
+      },
+      {
+        "label": "First Input Specifies Blend Regions",
+        "name": "blendbyinput",
+        "desc": "When this is checked on, the first input can be a multi-channel input which specifies blend regions for the remaining inputs into the Join CHOP. Channel 1 of input0 is used to blend between input1 & input2, channel 2 between input2 & input3, and so on. If not enough channels are specified, the last channel is repeated."
+      },
+      {
+        "label": "Region",
+        "name": "blendregion",
+        "desc": "The size of the blend region."
+      },
+      {
+        "label": "Blend Region Unit",
+        "name": "blendregionunit",
+        "desc": ""
+      },
+      {
+        "label": "Bias",
+        "name": "blendbias",
+        "desc": "Which segment to favour when blending: the previous (-1), the next (+1) or neither (0)."
+      },
+      {
+        "label": "Match by",
+        "name": "match",
+        "desc": "Match channels between inputs by index or by name.\n\nChannel Number index -Channel Name name -"
+      }
+    ],
+    "Scope": [
+      {
+        "label": "Step",
+        "name": "step",
+        "desc": "If set to 1, the next segment will be shifted up or down so that it begins where the last segment ended."
+      },
+      {
+        "label": "Step Scope",
+        "name": "stepscope",
+        "desc": "The names of channels that use Step."
+      },
+      {
+        "label": "Blend Scope",
+        "name": "blendscope",
+        "desc": "The names of the channels that should be blended. Other channels will not be blended."
+      },
+      {
+        "label": "Translate X Blend",
+        "name": "transscopex",
+        "desc": "The names of channels that will be translation-blended. Each string field contains a list of its component channels, such as *tx, *ty and *tz."
+      },
+      {
+        "label": "Translate Y Blend",
+        "name": "transscopey",
+        "desc": "The names of channels that will be translation-blended. Each string field contains a list of its component channels, such as *tx, *ty and *tz."
+      },
+      {
+        "label": "Translate Z Blend",
+        "name": "transscopez",
+        "desc": "The names of channels that will be translation-blended. Each string field contains a list of its component channels, such as *tx, *ty and *tz."
+      }
+    ],
+    "Rotate": [
+      {
+        "label": "Quaternion Blend",
+        "name": "quatrot",
+        "desc": "Use quaternion blending on rotation channels."
+      },
+      {
+        "label": "Shortest Path Rotation Blending",
+        "name": "shortrot",
+        "desc": "If enabled, compensates."
+      },
+      {
+        "label": "Rotation Scope",
+        "name": "rotscope",
+        "desc": "Enabled when Shortest Path Rotation Blending is turned on."
+      },
+      {
+        "label": "Cycle Length",
+        "name": "cyclelen",
+        "desc": "Enabled when Shortest Path Rotation Blending is turned on."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page. See Pattern Matching."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      },
+      {
+        "label": "Rename from",
+        "name": "commonrenamefrom",
+        "desc": "The channel pattern to rename. See Pattern Matching."
+      },
+      {
+        "label": "Rename to",
+        "name": "commonrenameto",
+        "desc": "The replacement pattern for the names. The default parameters do not rename the channels. See Pattern Replacement.\t\nExample:\n\nChannel Names: c[1-10:2] ambient\nRename From: c* ambient\nRename To: b[1-5] ambThis example fetches channels c1 c3 c5 c7 c9 and ambient.\t\t\t\nThey are then renamed to to b1 b2 b3 b4 b5 and amb.\t\t\t\nSee the Rename CHOP for a further description of rename patterns."
+      }
+    ]
+  }
+}

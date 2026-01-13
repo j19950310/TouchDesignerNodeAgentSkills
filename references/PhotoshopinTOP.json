@@ -1,0 +1,20 @@
+{
+  "name": "PhotoshopinTOP",
+  "inherits": "TOP",
+  "summary": "",
+  "members": {
+    "isConnected": {
+      "type": "bool",
+      "desc": " Is true if the operator is connected to a running instance of Photoshop.",
+      "readonly": true
+    },
+    "isReceivingUpdates": {
+      "type": "bool",
+      "desc": " Is true if the operator is receiving image update. It will get updates when it's not locked to a particular document, or if it is locked and the document is opened in that Photoshop instance.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

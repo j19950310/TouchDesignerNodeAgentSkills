@@ -1,0 +1,55 @@
+{
+  "name": "Undo",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "globalState": {
+      "type": "bool",
+      "desc": " Is global undo enabled or not.",
+      "readonly": false
+    },
+    "redoStack": {
+      "type": "list",
+      "desc": " A list of names for redo operations available.",
+      "readonly": true
+    },
+    "state": {
+      "type": "bool",
+      "desc": " Is undo enabled or not.",
+      "readonly": true
+    },
+    "undoStack": {
+      "type": "list",
+      "desc": " A list of names for undo operations available.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "startBlock": {
+      "signature": "startBlock(name, enable=True)",
+      "desc": " Start a named undo block. While the block is active, any script changes to TouchDesigner objects that are undoable in the editor will be added to the undo stack. name - The name of the block, which should briefly describe the change that would be undone. enable - In the rare case you want to insert a block that doesn't store undo info within a block that does, you can create a block with enable off. Example: # undoing this will remove the noiseTOP and noiseSOP only. ui.undo.startBlock(\"constant1 r = 0\") a = op('constant1').par.colorr = 0 ui.undo.startBlock(\"constant2 g = 0\", enable=False) a = op('constant2').par.colorg = 0 ui.undo.endBlock() a = op('constant3').par.colorb = 0 ui.undo.endBlock()"
+    },
+    "clear": {
+      "signature": "clear()",
+      "desc": " Clear undo and redo stack. This will terminate any current undo blocks."
+    },
+    "addCallback": {
+      "signature": "addCallback(callback, info=None)",
+      "desc": " Add a Python callback into the current undo block. The callback should be defined as def yourCallbackName(isUndo, info). The isUndo argument tells if the call is an undo or a redo (the same callback is used for both) and the info argument is the same Python object passed to addCallback, and should contain any information needed to perform the undo/redo. callback - user defined callback function. Should be defined as callback(isUndo, info) info - this argument will be passed back to user in the callback"
+    },
+    "redo": {
+      "signature": "redo()",
+      "desc": " Redo the next operation. This will terminate any current undo blocks."
+    },
+    "undo": {
+      "signature": "undo()",
+      "desc": " Undo the last operation. This will terminate any current undo blocks."
+    },
+    "endBlock": {
+      "signature": "endBlock()",
+      "desc": " Terminate an undo block."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

@@ -1,0 +1,9 @@
+{
+  "name": "EtherdreamCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

@@ -1,0 +1,54 @@
+{
+  "name": "VFSFile",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "name": {
+      "type": "str",
+      "desc": " Get or set the name of the file. This name can include slashes but should not include leading slashes.",
+      "readonly": false
+    },
+    "size": {
+      "type": "int",
+      "desc": " Get the size of the file data.",
+      "readonly": true
+    },
+    "date": {
+      "type": "\"datetime.datetime\"",
+      "desc": " Get the modified date of the file in the form of a datetime Python object.",
+      "readonly": true
+    },
+    "virtualPath": {
+      "type": "str",
+      "desc": " Get the virtual path of the file. Returns a String formatted for fetching the file data from VFS in operators such as the Movie File In TOP. Format is vfs:<path to owner>:<filename>.",
+      "readonly": true
+    },
+    "originalFilePath": {
+      "type": "str",
+      "desc": " Get the original file path on disk. If the VFSFile was created from a bytearray and not a file on disk then this will be empty.",
+      "readonly": true
+    },
+    "owner": {
+      "type": "OP",
+      "desc": " Get the OP owner.",
+      "readonly": true
+    },
+    "byteArray": {
+      "type": "bytearray",
+      "desc": " Get or set the file data as a bytearray.",
+      "readonly": false
+    }
+  },
+  "methods": {
+    "destroy": {
+      "signature": "destroy()",
+      "desc": " Destroys the file in VFS referenced by this object."
+    },
+    "export": {
+      "signature": "export(folder)",
+      "desc": " Exports the file to the specified folder on disk and returns the location. folder - The folder on disk to export the file to."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

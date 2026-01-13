@@ -1,0 +1,71 @@
+{
+  "name": "RevolveSOP",
+  "inherits": "SOP",
+  "summary": "The Revolve SOP revolves faces to create a surface of revolution. The revolution's direction and origin are represented by guide geometry that resembles a thick line with a cross hair at the centre. The cross hair represents the origin of the revolve as entered in the dialog and the stick represents the direction. Changing any of these parameters will cause the guide to change appropriately. If the guide geometry is too distracting, you can disable it by entering the Viewport options dialog and clicking on the Guide geometry button so that it no longer appears indented. This procedure is global and will disable the guide geometry of other SOPs as well. revolveSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Group",
+        "name": "group",
+        "desc": "If there are input groups, specifying a group name in this field will cause this SOP to act only upon the group specified. Accepts patterns, as described in Pattern Matching."
+      }
+    ],
+    "Revolve": [
+      {
+        "label": "Connectivity",
+        "name": "surftype",
+        "desc": "This option is used to select the type of surface, when using a Mesh Primitive Type.\n\nRows rows - Creates horizontal lines.Columns cols - Creates vertical lines.Rows and Columns rowcol - Both Rows and Columns. Looks like Quads in wire frame display, but all polygons are open (if the primitive type is polygon).Triangles triangles - Build the grid with Triangles.Quadrilaterals quads - Generates sides composed of quadrilaterals (default).Alternating Triangles alttriangles - Generates triangles that are opposed; similar to the Triangles option."
+      },
+      {
+        "label": "Origin",
+        "name": "origin",
+        "desc": "Coordinates defining the origin of the revolution.\n\nX originx -Y originy -Z originz -"
+      },
+      {
+        "label": "Direction",
+        "name": "dir",
+        "desc": "X, Y, and Z coordinates of the direction vector defining the direction of the revolve.\n\nX dirx -Y diry -Z dirz -"
+      },
+      {
+        "label": "Convert Mesh to Polygons",
+        "name": "polys",
+        "desc": "Changes the output mesh to consist of individual polygons."
+      },
+      {
+        "label": "Imperfect",
+        "name": "imperfect",
+        "desc": "Applies to splines only. If selected, the results are approximated nonrational curves, otherwise they are perfect rational curves."
+      }
+    ],
+    "Detail": [
+      {
+        "label": "Revolve Type",
+        "name": "type",
+        "desc": "Determines how the revolve should be generated.\n\nClosed closed - An enclosed curve.Open Arc openarc - An open curve segment.Closed Arc closedarc - An open arc with connecting edges to the centre resembling a slice of pie."
+      },
+      {
+        "label": "Start End Angles",
+        "name": "angle",
+        "desc": "The start and end angles of the revolve. A revolve will start at the beginning angle, and proceed towards the ending angle. If Beginning = 0 and End = 360 it will be fully revolved. Values greater than 360 are also valid.\n\nbeginangle -endangle -"
+      },
+      {
+        "label": "Divisions",
+        "name": "divs",
+        "desc": "Density of the resulting mesh surface."
+      },
+      {
+        "label": "Order",
+        "name": "order",
+        "desc": "If a spline type is selected, it is built at this order."
+      },
+      {
+        "label": "End Caps",
+        "name": "cap",
+        "desc": "If selected, it adds faceted end caps."
+      }
+    ]
+  }
+}

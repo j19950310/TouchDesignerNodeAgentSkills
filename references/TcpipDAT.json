@@ -1,0 +1,34 @@
+{
+  "name": "TcpipDAT",
+  "inherits": "DAT",
+  "summary": "",
+  "members": {},
+  "methods": {
+    "sendBytes": {
+      "signature": "sendBytes(*messages)",
+      "desc": " Send one or more sequence of bytes. No terminators are appended. messages - Messages can any combination of strings, byte arrays, or individual single-byte numeric values. To serialize non-byte values (example floats or integers) there are several python modules such as pickle or struct.n.sendBytes( 'TYPE', 23, 255, 12, 0x34, b'\\x01\\x00\\x02\\x00\\x03\\x00\\x00\\x00' )"
+    },
+    "send": {
+      "signature": "send(*messages , terminator=' ')",
+      "desc": " Send a sequence of strings through this connection. messages - One or more strings to send. terminator - (Keyword, Optional) Specifies how the message is to be terminated. IIf no append terminator is specified, a null character will automatically be appended to the message. To send no terminator, use terminator=.The number of bytes sent is returned. n.send('Hello', 'World', terminator='\\r\\n') # send two strings with windows style newline termination."
+    }
+  },
+  "callbacks": [
+    {
+      "name": "onConnect",
+      "args": "dat, peer",
+      "desc": ""
+    },
+    {
+      "name": "onReceive",
+      "args": "dat, rowIndex, message, bytes, peer",
+      "desc": ""
+    },
+    {
+      "name": "onClose",
+      "args": "dat, peer",
+      "desc": ""
+    }
+  ],
+  "parameters": {}
+}

@@ -1,0 +1,9 @@
+{
+  "name": "SequenceblendSOP",
+  "inherits": "SOP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

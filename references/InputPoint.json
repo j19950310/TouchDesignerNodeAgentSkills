@@ -1,0 +1,25 @@
+{
+  "name": "InputPoint",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "color": {
+      "type": "TDU.Color",
+      "desc": " The color for this point. This is different from the Cd attribute, since it can come from a Vertex if there is no color on the inputPoint itself.",
+      "readonly": true
+    },
+    "normal": {
+      "type": "TDU.Vector",
+      "desc": " The normal for this point. This is different from the N attribute, since it can come from a Vertex or from the destination point, if there is no normal on the inputPoint itself.",
+      "readonly": true
+    },
+    "sopCenter": {
+      "type": "TDU.Position",
+      "desc": " Get the barycentric coordinate of the geometry the inputPoint is a part of. This is faster than other methods to get the center of a SOP's geometry due to internal optimizations. It is expressed as a tdu.Position.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

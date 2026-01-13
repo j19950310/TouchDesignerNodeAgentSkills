@@ -1,0 +1,69 @@
+{
+  "name": "KeyframeCHOP",
+  "inherits": "CHOP",
+  "summary": "The Keyframe CHOP uses channel and keys data in an Animation COMP and creates channels of samples at a selectable sample rate (frames per second). See also: Animation COMP and Animation Editor The Keyframe CHOP lets you access the keyframed channel data inside an Animation component. The Animation CHOP allows the channels to be played back with the global frame or seconds index. It can be synced to the internal global beat clock, a specified index, or based on a timing or lookup channel sent into the input. It outputs all channels - either as a single sample or an entire start/end range. To create/edit/delete keyframed channels, create an Animation COMP and open the Animation Editor by right-clicking on the component and selecting Edit Keyframes... from the pop-up menu. Inside the Animation component a Keyframe CHOP will be outputting the channels created in the editor. Adding an input to the Keyframe CHOP now acts as a lookup index. In addition it outputs a proper Time Slice if its input is a Time Slice. The lookup cycles through all the input channels, though only 1 is necessary. keyframeCHOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Keyframe": [
+      {
+        "label": "Animation Component",
+        "name": "animation",
+        "desc": "The path to the Animation Component holding the channel and key data."
+      },
+      {
+        "label": "Sample Rate",
+        "name": "rate",
+        "desc": "The sample rate of the channels, in samples per second."
+      },
+      {
+        "label": "Extend Left",
+        "name": "left",
+        "desc": "The left extend conditions (before range).\n\nHold hold -Slope slope -Cycle cycle -Mirror mirror -Default Value default -"
+      },
+      {
+        "label": "Extend Right",
+        "name": "right",
+        "desc": "The right extend conditions (after range).\n\nHold hold -Slope slope -Cycle cycle -Mirror mirror -Default Value default -"
+      },
+      {
+        "label": "Default Value",
+        "name": "defval",
+        "desc": "The default value for extend conditions."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      }
+    ]
+  }
+}

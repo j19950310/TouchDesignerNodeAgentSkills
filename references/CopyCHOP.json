@@ -1,0 +1,107 @@
+{
+  "name": "CopyCHOP",
+  "inherits": "CHOP",
+  "summary": "The Copy CHOP produces multiple copies of the second input along the timeline of the first input. The first input provides the trigger signals or the convolve levels. The Copy CHOP can be used to produce a motion every time a trigger occurs. It can be used to trigger motion, such as eyelid blinks. The copies it produces can be identical, or the copies can be re-cooked each time a copy is added to the timeline. It is useful for triggering a sound multiple times, where the sounds may overlap in time. Each copy that is added to the output can be completely different than any other copy. By passing variables through the Variables page, the second (Copy) input can be any CHOP chain that uses the variables and recooks to create each copy. copyCHOP_Class",
+  "members": {
+    "chanIndex": {
+      "type": "int",
+      "desc": " me.chanIndex can be used in any parameter to give a different value for each channel being generated, for example [3, 4, 5][me.chanIndex].",
+      "readonly": true
+    },
+    "sampleIndex": {
+      "type": "int",
+      "desc": " The index of the current sample being evaluated.",
+      "readonly": true
+    },
+    "copyIndex": {
+      "type": "int",
+      "desc": " The current copy index, beginning at zero.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Copy": [
+      {
+        "label": "Copy Method",
+        "name": "method",
+        "desc": "Select which copy method to use from the menu options below.\n\nTriggered Copy trigger - The second input is copied at the first input's trigger points only. A trigger point occurs whenever the first input's channel crosses the Trigger Threshold value. Overlapping copies are added.Convolve convolve - For every sample in the first input's channel, the second input is shifted to that point in time, scaled by the sample value, and added into the output channels."
+      },
+      {
+        "label": "Output Method",
+        "name": "output",
+        "desc": "Select which output method to use from the menu options below.\n\nOne Channel per Template Channel match - Each output channel is a channel from the first input combined with the corresponding channel from the second input.One Channel per Copy Channel accum - Each output channel is a channel from the second input, with copies triggered by every channel of the first input."
+      },
+      {
+        "label": "Trigger Threshold",
+        "name": "threshold",
+        "desc": "The threshold value for triggering copies."
+      },
+      {
+        "label": "Remainder",
+        "name": "remainder",
+        "desc": "See Remainder parameter below..\n\nDiscard Remainder crop -Make Output Longer extend -Mix Remainder with Beginning mix -"
+      },
+      {
+        "label": "Keep Non-Scoped Channels",
+        "name": "keep",
+        "desc": "If enabled, non-scoped channels are copied to the output, otherwise they are deleted."
+      }
+    ],
+    "Stamp": [
+      {
+        "label": "Stamp Inputs",
+        "name": "stamp",
+        "desc": "Recook the second input for each triggered copy."
+      },
+      {
+        "label": "Copy",
+        "name": "copy",
+        "desc": "Sequence of values available as stamps.\n\nParam copy0param - The parameters are re-calculated for each copy. Set the parameter name here and the value below. You can use CHOP Members and Methods. The parameters you set here are available to any CHOP in the network attached to the second input through the function:\t\nfetchStamp(key, default)\n\nWhere default is any initial value for the parameter, and is usually set to 0.\n\n\n\nValue copy0value - Set the parameter's value to be copied."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page. See Pattern Matching."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      },
+      {
+        "label": "Rename from",
+        "name": "commonrenamefrom",
+        "desc": "The channel pattern to rename. See Pattern Matching."
+      },
+      {
+        "label": "Rename to",
+        "name": "commonrenameto",
+        "desc": "The replacement pattern for the names. The default parameters do not rename the channels. See Pattern Replacement.\t\nExample:\n\nChannel Names: c[1-10:2] ambient\nRename From: c* ambient\nRename To: b[1-5] ambThis example fetches channels c1 c3 c5 c7 c9 and ambient.\t\t\t\nThey are then renamed to to b1 b2 b3 b4 b5 and amb.\t\t\t\nSee the Rename CHOP for a further description of rename patterns."
+      }
+    ]
+  }
+}

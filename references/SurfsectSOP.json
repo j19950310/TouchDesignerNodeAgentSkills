@@ -1,0 +1,101 @@
+{
+  "name": "SurfsectSOP",
+  "inherits": "SOP",
+  "summary": "The Surfsect SOP performs boolean operations with NURBS and Bezier surfaces, or only generates profiles where the surfaces intersect. The individual surfaces do not need to be solids (i.e. wrap in U and V), nor do they need to form a solid as a group (for example, you can cut a grid with a sphere). The surfaces in the first input are denoted by \"A\" in the parameter list. The surfaces in the second input are denoted by \"B\". The entire A set is intersected with the B set, which allows for true csg operations with spline surfaces. Thus, if A forms a solid and B forms a solid, any boolean operation between A and B will produce a solid. If either set has an open topology, the result will also be open. What is deemed to be the inside and outside of a trim region depends on the direction of the surface normals. If necessary, use the Primitive SOP to reverse the surface normals by reversing the surface's U or V direction. surfsectSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Group A",
+        "name": "groupa",
+        "desc": "Subset of NURBS and Bezier surfaces. Accepts patterns, as described in Pattern Matching."
+      },
+      {
+        "label": "Group B",
+        "name": "groupb",
+        "desc": "Subset of NURBS and Bezier surfaces to intersect with A. Accepts patterns, as described in Pattern Matching."
+      },
+      {
+        "label": "3D Tolerance",
+        "name": "tol3d",
+        "desc": "World space precision of the intersection."
+      },
+      {
+        "label": "2D Tolerance",
+        "name": "tol2d",
+        "desc": "Domain precision of the intersection."
+      },
+      {
+        "label": "Marching Steps",
+        "name": "step",
+        "desc": "Number of steps for tracing each profile span."
+      }
+    ],
+    "Boolean": [
+      {
+        "label": "Operation",
+        "name": "boolop",
+        "desc": "Select from the following operations: Union, Intersect, A-B, B-A, or User-defined.\t\nIf the Operation is set to User-defined, the following options become available:\n\n\nUnion union -Intersect intersect -A minus B aminusb -B minus A bminusa -User Defined: other -"
+      },
+      {
+        "label": "Keep Inside A",
+        "name": "insidea",
+        "desc": "Preserve the inside sections of the A surfaces."
+      },
+      {
+        "label": "Keep Inside B",
+        "name": "insideb",
+        "desc": "Preserve the inside sections of the B surfaces."
+      },
+      {
+        "label": "Keep Outside A",
+        "name": "outsidea",
+        "desc": "Preserve the outside sections of the A surfaces."
+      },
+      {
+        "label": "Keep Outside B",
+        "name": "outsideb",
+        "desc": "Preserve the outside sections of the B surfaces."
+      }
+    ],
+    "Generate Profiles": [
+      {
+        "label": "Target",
+        "name": "target",
+        "desc": "Which surface to output profiles for: A, B, or both.\n\nA a -B b -A and B both -"
+      },
+      {
+        "label": "A Profiles Group",
+        "name": "creategroupa",
+        "desc": "Place the A profiles in a user-defined group."
+      },
+      {
+        "label": "",
+        "name": "profilesa",
+        "desc": "The name assigned to profile group A."
+      },
+      {
+        "label": "B Profiles Group",
+        "name": "creategroupb",
+        "desc": "Place the B profiles in a user-defined group."
+      },
+      {
+        "label": "",
+        "name": "profilesb",
+        "desc": "The name assigned to profile group B."
+      },
+      {
+        "label": "Avoid Already Trimmed-Out Parts",
+        "name": "mindholes",
+        "desc": "Intersect only the visible surface parts and truncate the intersection profile at the trimmed-in surface boundaries."
+      },
+      {
+        "label": "Join Profiles Created by Multiple Surfaces",
+        "name": "join",
+        "desc": "If a surface has several adjacent profiles caused by its intersection with two or more surfaces, the profiles will be joined into a single curve-on-surface."
+      }
+    ]
+  }
+}

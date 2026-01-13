@@ -1,0 +1,37 @@
+{
+  "name": "DeformSOP",
+  "inherits": "SOP",
+  "summary": "The Deform SOP takes geometry along with point weights (assigned by the Capture SOP) and deforms geometry as Capture Regions are moved. This gives you the flexibility to procedurally modify geometry between the Capture and Deform SOPs. See also Deforming Geometry (Skinning). deformSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Group",
+        "name": "group",
+        "desc": "Optional point and/or primitive group to be deformed. Accepts patterns, as described in Pattern Matching."
+      },
+      {
+        "label": "Delete Capture Attributes",
+        "name": "delcaptatr",
+        "desc": "The point capture attributes can significantly increase the memory usage of the geometry. This option will delete the point capture attributes after it deforms the geometry in order to save memory for any subsequent SOPs."
+      },
+      {
+        "label": "Delete Point Colors",
+        "name": "delcolatr",
+        "desc": "You may find that you are using point coloring from the Capture SOP to assist in the capturing process. If you do not need these point colors after the Deform SOP, you can turn this parameter on to delete the colors."
+      },
+      {
+        "label": "Deform Normals",
+        "name": "donormal",
+        "desc": "Turn this on to deform the normals as the geometry deforms."
+      },
+      {
+        "label": "Skeleton Root Path",
+        "name": "skelrootpath",
+        "desc": "Specify the path to the root of the skeleton."
+      }
+    ]
+  }
+}

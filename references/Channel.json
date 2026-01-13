@@ -1,0 +1,77 @@
+{
+  "name": "Channel",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "valid": {
+      "type": "bool",
+      "desc": " True if the referenced chanel value currently exists, False if it has been deleted.",
+      "readonly": true
+    },
+    "index": {
+      "type": "int",
+      "desc": " The numeric index of the channel.",
+      "readonly": true
+    },
+    "name": {
+      "type": "str",
+      "desc": " The name of the channel.",
+      "readonly": true
+    },
+    "owner": {
+      "type": "OP",
+      "desc": " The OP to which this object belongs.",
+      "readonly": true
+    },
+    "exports": {
+      "type": "list",
+      "desc": " The (possibly empty) list of parameters this channel currently exports to.",
+      "readonly": true
+    },
+    "vals": {
+      "type": "list",
+      "desc": " Get or set the full list of Channel values. Modifying Channel values can only be done in Python within a Script CHOP.",
+      "readonly": false
+    }
+  },
+  "methods": {
+    "eval": {
+      "signature": "eval(index)",
+      "desc": " Evaluate the channel at the specified index sample index. If no index is given, the current index based on the current time is used. index - (Optional) The sample index to evaluate at."
+    },
+    "evalFrame": {
+      "signature": "evalFrame(frame)",
+      "desc": " Evaluate the channel at the specified frame. If no frame is given, the current frame is used. frame - (Optional) The frame to evaluate at."
+    },
+    "evalSeconds": {
+      "signature": "evalSeconds(secs)",
+      "desc": " Evaluate the channel at the specified seconds. If no time is given, the current time is used. secs - (Optional) The time in seconds to evaluate at."
+    },
+    "numpyArray": {
+      "signature": "numpyArray()",
+      "desc": " Returns this channels data as a NumPy array with a length equal to the track length."
+    },
+    "destroy": {
+      "signature": "destroy()",
+      "desc": " Destroy and remove the actual Channel this object refers to. This operation is only valid when the channel belongs to a Script CHOP or OSC In CHOP . Note: after this call, other existing Channel objects in this CHOP may no longer be valid."
+    },
+    "average": {
+      "signature": "average()",
+      "desc": " Returns the average value of all the channel samples."
+    },
+    "min": {
+      "signature": "min()",
+      "desc": " Returns the minimum value of all the channel samples."
+    },
+    "max": {
+      "signature": "max()",
+      "desc": " Returns the maximum value of all the channel samples."
+    },
+    "copyNumpyArray": {
+      "signature": "copyNumpyArray(numpyArray)",
+      "desc": " Copies the contents of the numpyArray into the Channel sample values. numpyArray - The NumPy Array to copy. Must be shape(n), where n is the sample length of the CHOP. The data type must be float32. Modifying Channel values can only be done in Python within a Script CHOP."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

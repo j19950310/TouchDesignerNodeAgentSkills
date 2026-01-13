@@ -1,0 +1,17 @@
+{
+  "name": "OutSOP",
+  "inherits": "SOP",
+  "summary": "The Out SOP is used to create a SOP output in a Component. Component outputs are positioned alphanumerically on the right side of the Component. outSOP_Class Out SOP on Old Wiki",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Label",
+        "name": "label",
+        "desc": "Creates a pop-up label when the cursor rolls over this Component output."
+      }
+    ]
+  }
+}

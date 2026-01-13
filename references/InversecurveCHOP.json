@@ -1,0 +1,9 @@
+{
+  "name": "InversecurveCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

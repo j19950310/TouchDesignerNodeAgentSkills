@@ -1,0 +1,58 @@
+{
+  "name": "AttributeSOP",
+  "inherits": "SOP",
+  "summary": "The Attribute SOP allows you to manually rename and delete point, vertex, and primitive attributes. The top portion of each parameter page deals with the deleting of a specifc type of attributes. For example: Cd Alpha Pattern Matching - Deletion accepts general pattern matching when determining which attributes to delete. For example: Note: You should never delete just one of the following attributes, but always keep/delete them together. This is because TouchDesigner's capture/deform system expects these three attributes to occur together. Deleting a subset of the three will cause errors as they are interdependent: pCapt (point attribute), pCaptPath, pCaptData (detail attribute) See also: Attribute Create SOP. The next section of each page deals with renaming attributes. Specify the name of the original incoming attribute in the 'From Attribute' parameter, and the new name you want it renamed to in the 'To Attribute' parameter. attributeSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Point": [
+      {
+        "label": "Delete Attributes",
+        "name": "ptdel",
+        "desc": "Use the field to specify the point attributes to delete. Simply enter a list of the attributes (separated by spaces) to delete, for example entering:Cd Alpha. You can also use the dropdown menu on the right to select them.\n\n* * -"
+      },
+      {
+        "label": "Point Rename",
+        "name": "pt",
+        "desc": "Sequence of point renames\n\nFrom Attribute pt0from - Specify the attribute you wish to rename, or select it from the dropdown menu on the right.\n\n\n\nTo Attribute pt0to - Enter the new name for the attribute here."
+      }
+    ],
+    "Vertex": [
+      {
+        "label": "Delete Attributes",
+        "name": "vertdel",
+        "desc": "Use the field to specify the vertex attributes to delete. Simply enter a list of the attributes (separated by spaces) to delete, for example entering:uv N. You can also use the dropdown menu on the right to select them.\n\n* * -"
+      },
+      {
+        "label": "Vertex Rename",
+        "name": "vert",
+        "desc": "Sequence of vertex renames\n\nFrom Attribute vert0from - Specify the attribute you wish to rename, or select it from the dropdown menu on the right.\n\n\n\nTo Attribute vert0to - Enter the new name for the attribute here."
+      }
+    ],
+    "Primitive": [
+      {
+        "label": "Delete Attributes",
+        "name": "primdel",
+        "desc": "Use the field to specify the primitive attributes to delete. Simply enter a list of the attributes (separated by spaces) to delete, for example entering:Cd creaseweight. You can also use the dropdown menu on the right to select them.\n\n* * -"
+      },
+      {
+        "label": "Prim Rename",
+        "name": "prim",
+        "desc": "Sequence of primitive renames\n\nFrom Attribute prim0from - Specify the attribute you wish to rename, or select it from the dropdown menu on the right.\n\n\n\nTo Attribute prim0to - Enter the new name for the attribute here."
+      }
+    ],
+    "Detail": [
+      {
+        "label": "Delete Attributes",
+        "name": "attrdel",
+        "desc": "Use the field to specify the detail attributes to delete. Simply enter a list of the attributes (separated by spaces) to delete. You can also use the dropdown menu on the right to select them.\n\n* * -"
+      },
+      {
+        "label": "Detail Rename",
+        "name": "attr",
+        "desc": "Sequence of detail renames\n\nFrom Attribute attr0from - Specify the attribute you wish to rename, or select it from the dropdown menu on the right.\n\n\n\nTo Attribute attr0to - Enter the new name for the attribute here."
+      }
+    ]
+  }
+}

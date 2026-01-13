@@ -1,0 +1,251 @@
+{
+  "name": "COMP",
+  "inherits": "",
+  "summary": "COMP Class",
+  "members": {
+    "extensions": {
+      "type": "list",
+      "desc": " A list of extensions attached to this component.",
+      "readonly": true
+    },
+    "extensionsReady": {
+      "type": "bool",
+      "desc": " True unless the extensions are currently compiling. Can be used to avoid accessing promoted members prematurely during an extension initialization function.",
+      "readonly": true
+    },
+    "internalOPs": {
+      "type": "Dict",
+      "desc": " A dictionary of internal operator shortcuts found in this component. See also OP.iop",
+      "readonly": true
+    },
+    "internalPars": {
+      "type": "Dict",
+      "desc": " A dictionary of internal parameters shortcuts found in this component. See also OP.ipar",
+      "readonly": true
+    },
+    "clones": {
+      "type": "List[COMP]",
+      "desc": " A list of all components cloned to this component.",
+      "readonly": true
+    },
+    "componentCloneImmune": {
+      "type": "bool",
+      "desc": " Get or set component clone Immune flag. This works together with the cloneImmune member of the OP_Class. When componentCloneImmune is True, everything inside the clone is immune. When componentCloneImmune is False, it uses the OP_Class cloneImmune member to determine if just the component is immune (its parameters etc, but not the component's network inside).",
+      "readonly": false
+    },
+    "vfs": {
+      "type": "VFS",
+      "desc": " An intermediate VFS object from which embedded VFSFile objects can be accessed. For more information see Virtual File System.",
+      "readonly": true
+    },
+    "dirty": {
+      "type": "bool",
+      "desc": " True if the contents of the component need to be saved.",
+      "readonly": true
+    },
+    "currentChild": {
+      "type": "OP",
+      "desc": " The child operator that is currently selected. To make an operator current, use its own OP.current method.",
+      "readonly": true
+    },
+    "selectedChildren": {
+      "type": "List[OP]",
+      "desc": " The list of currently selected children. To change an individual operator's selection state, use its own OP.selected method.",
+      "readonly": true
+    },
+    "cpuCookTime": {
+      "type": "float",
+      "desc": " Duration of the last measured cook in CPU time (in milliseconds).",
+      "readonly": true
+    },
+    "childrenCPUCookTime": {
+      "type": "float",
+      "desc": " The total accumulated cook time of all children of this operator during the last frame. Zero if the operator is not a COMP and/or has no children.",
+      "readonly": true
+    },
+    "childrenCPUCookAbsFrame": {
+      "type": "int",
+      "desc": " The absolute frame on which childrenCookTime is based.",
+      "readonly": true
+    },
+    "gpuMemory": {
+      "type": "int",
+      "desc": " The amount of GPU memory this OP is using, in bytes.",
+      "readonly": true
+    },
+    "pickable": {
+      "type": "bool",
+      "desc": " Get or set pickable flag.",
+      "readonly": false
+    },
+    "utility": {
+      "type": "bool",
+      "desc": " Get or set utility flag.",
+      "readonly": false
+    },
+    "progressiveUnloader": {
+      "type": "ProgressiveUnloader",
+      "desc": " Returns an instance of the ProgressiveUnloader Class to control and get details of the latest progressive unload task. This works together with the progressiveUnload() method of the component.",
+      "readonly": true
+    },
+    "isPrivate": {
+      "type": "bool",
+      "desc": " True if the the component contents cannot be directly viewed.",
+      "readonly": true
+    },
+    "isPrivacyActive": {
+      "type": "bool",
+      "desc": " True if the component is private, and privacy is active. When inactive the contents can be temporarily viewed.",
+      "readonly": true
+    },
+    "isPrivacyLicensed": {
+      "type": "bool",
+      "desc": " True if the component is private and if the required CodeMeter license is present to run it.",
+      "readonly": true
+    },
+    "privacyFirmCode": {
+      "type": "int",
+      "desc": " The CodeMeter firm code needed to use this private component. 0 if this component is not private using a CodeMeter dongle.",
+      "readonly": true
+    },
+    "privacyProductCode": {
+      "type": "int",
+      "desc": " The CodeMeter product code needed to use this private component. 0 if this component is not private using a CodeMeter dongle.",
+      "readonly": true
+    },
+    "privacyDeveloperName": {
+      "type": "str",
+      "desc": " The name of the developer of this private component.",
+      "readonly": true
+    },
+    "privacyDeveloperEmail": {
+      "type": "str",
+      "desc": " The email of the developer of this private component.",
+      "readonly": true
+    },
+    "inputCOMPs": {
+      "type": "List[COMP]",
+      "desc": " List of input components to this component through its top connector.",
+      "readonly": true
+    },
+    "inputCOMPConnectors": {
+      "type": "List[Connector]",
+      "desc": " List of input connectors (on the top) associated with this component.",
+      "readonly": true
+    },
+    "outputCOMPs": {
+      "type": "List[COMP]",
+      "desc": " List of output components from this component through its bottom connector.",
+      "readonly": true
+    },
+    "outputCOMPConnectors": {
+      "type": "List[Connector]",
+      "desc": " List of output connectors (on the bottom) associated with this component.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "create": {
+      "signature": "create(opType, name, initialize=True)",
+      "desc": " Create a new node of the given type, inside this component. If name is supplied the new node will use that name, or the next numbered name if its already in use. opType can be a specific type object, example waveCHOP, or it can be a string 'waveCHOP'. If given an actual instance of a node n, these can be accessed via type(n) and n.OPType respectively. An initialization script associated with the operator is run, unless initialize=False. The new node is returned. opType - The python OP type for the type of operator you want to create. name - (Optional) The name for the new operator. If there already is an operator with that name, the next numbered name will be used. initialize - (Keyword, Optional) If set to false, then the initialization script for that node won't be run. Most nodes don't do anything to initialize, but some do. For example the Light COMP initializes a network inside itself of SOPs.n.create(waveCHOP) w = n.create(boxSOP, 'box12')"
+    },
+    "collapseSelected": {
+      "signature": "collapseSelected()",
+      "desc": " Move all selected operators into a new Base COMP. Equivalent to right-click on the network background and choosing Collapse Selected. Returns reference to the created Base COMP"
+    },
+    "layout": {
+      "signature": "layout(ops, horizontal=None, vertical=None, grid=0)",
+      "desc": " Layout all specified operators. ops - Operators to layout. All if not specified horizontal - (Keyword, Optional) If True lays out horizontally. vertical - (Keyword, Optional) If True lays out vertically. gridRows - (Keyword, Optional) If set lays out in a grid with rows of that size.Note: Only one of horizontal, vertical or gridRows can be specified. n.layout() # Layout all n.layout(n.selectedChildren) # Layout selected n.layout(horizontal=True) # Layout horizontally n.layout(gridRows=10) # Layout in a grid of size 10"
+    },
+    "copy": {
+      "signature": "copy(OP, name=None, includeDocked=True)",
+      "desc": " Copy the operator into this component. If name is supplied, the new node will use that name. The new node is returned. OP - The operator to copy. This is not a string, it must be an OP. name - (Keyword, Optional) If provided, the new node will have this name. If there already is an operator with that name, the next numbered name will be used. includeDocked - (Keyword, Optional) When true a copy will include any externally docked operators to the source component.w = n.copy( op('wave1') )"
+    },
+    "copyOPs": {
+      "signature": "copyOPs(listOfOPs)",
+      "desc": " Copy a list of operators into this component. This is preferred over multiple single copies, as connections between the operators are preserved. A new list with the created operators is returned. listOfOPs - A list containing one or more OPs to be copied.alist = [op('wave1'), op('wave2')] n.copyOPs(alist)"
+    },
+    "findChildren": {
+      "signature": "findChildren(type=None, name=None, path=None, depth=None, maxDepth=None, text=None, comment=None, tags=[], allTags=False, parValue=None, parExpr=None, parName=None, onlyNonDefaults=False, includeUtility=False, key=None)",
+      "desc": " Return a list of operators matching the specified criteria. type - (Keyword, Optional) Specify the type of OP. Example type=boxSOP name - (Keyword, Optional) Specify the name of the OP. Pattern Matching supported. Example: name='project*' path - (Keyword, Optional) Specify the path of the OP. Pattern Matching supported. Example: path='*/pics/*' depth - (Keyword, Optional) Specify the relative depth of the OP to the calling OP. Children have depth 1, their children have depth 2, etc. maxDepth - (Keyword, Optional) Specify the maximum relative depth of the OP from the calling OP. text - (Keyword, Optional) Specify the DAT contents of the OP. Pattern Matching supported. Example: text='*import*' comment - (Keyword, Optional) Specify the OP comment. Pattern Matching supported. Example: comment='*todo*' tags - (Keyword, Optional) Specify a list of tags to search. Pattern Matching supported. Example: tags=['*sequencer*', '*interface*'] allTags - (Keyword, Optional) When True, only include OPs where all specified tags are matched. parValue - (Keyword, Optional) Specify the value of any parameters in the OP. Pattern Matching supported. Example: parValue='500' parExpr - (Keyword, Optional) Specify the expression of any parameters in the OP. Pattern Matching supported. Example: parExpr='*sin*' parName - (Keyword, Optional) Specify the name of any parameters in the OP. Pattern Matching supported. Example: parName='clone' onlyNonDefaults - (Keyword, Optional) When True, only non default parameters are included. includeUtility - (Keyword, Optional) If specified, controls whether or not Utility nodes (e.g. Comments) are included in the results. key - (Keyword, Optional) Specify a custom search function.#find all OPs whose name begins with circle n.findChildren(name='circle*') #find all wide CHOPs n.findChildren(type=CHOP, key = lambda x: x.nodeWidth > 200) #find all COMPs specifying clones n.findChildren(type=COMP, parName='clone', onlyNonDefaults=True)"
+    },
+    "progressiveUnload": {
+      "signature": "progressiveUnload(totalFrames=None, timePerFrame=None, nodesPerFrame=None, gpuMemPerFrame=None, opsToExclude=None)",
+      "desc": " This method allows you to try to release the CPU and GPU memory allocated for the child nodes of this component, with the unloading staggered over several frames. For each unloaded node, the memory will get reallocated next time the node cooks, so make sure nothing is still using it to keep it released. The cacheMemory option that unload() has for the Movie File In TOP is not available in progressiveUnload(). Hence, all memory for the Movie File In TOP is released. See also OP method unload(). The component's progressiveUnloader member contains status info regarding the latest unload operation, and has methods for modifying the unload operation such as kill() which terminates the unloading. If no arguments are provided then everything is unloaded in a single frame. All PerFrame options can be specified together. Unloading will move to next frame when one of the criteria gets met. totalFrames - (Keyword, Optional) Maximum number of frames to unload over. Other options cannot be used with this one. timePerFrame - (Keyword, Optional) Time to be spent unloading each frame. Specified in milliseconds. Nodes continually get unloaded that frame until the total time spent unloading is equal to or greater than this value. Hence the final frame unload time can be greater than this value. nodesPerFrame - (Keyword, Optional) Total nodes to unload each frame. gpuMemPerFrame - (Keyword, Optional) GPU memory to unload each frame. Specified in MB. Nodes continually get unloaded that frame until the total GPU memory unloaded is equal to or greater than this value. Hence the final GPU mem unloaded can be greater than this value. opsToExclude: (Keyword, Optional): Specify a list of OPs that should not get unloaded. If a COMP is specified in the list to be excluded, all its internal OPs are also excluded.#Progressively unload the COMP over the next 10 frames n.progressiveUnload(totalFrames=10) #Progressively unload the COMP by unloading 5 nodes each frame n.progressiveUnload(nodesPerFrame=5) #Unload the COMP each frame until the time spent unloading is atleast 16ms n.progressiveUnload(timePerFrame=16) #Unload the COMP each frame until atleast one of the specified criteria is hit n.progressiveUnload(gpuMemPerFrame=15, timePerFrame=16)"
+    },
+    "initializeExtensions": {
+      "signature": "initializeExtensions(index=None)",
+      "desc": " Initialize the components extensions. To initialize an individual extension, specify its index. Returns the compiled extension. index - (Optional) Index to initialize. 0 = first extension, etc.n.initializeExtensions(0) # initialize first extension."
+    },
+    "loadTox": {
+      "signature": "loadTox(filepath, unwired=False, pattern=None, password=None)",
+      "desc": " Load the component from the given file path into this component. filepath - The path and filename of the .tox to load. unwired - (Keyword, Optional) If True, the component inputs will remain unwired. pattern - (Keyword, Optional) Can be specified to only load operators within the component that match the pattern. Wildcards are not supported. password - (Keyword, Optional) If specified, decrypts the tox with the password."
+    },
+    "loadByteArray": {
+      "signature": "loadByteArray(byteArray, unwired=False, pattern=None, password=None)",
+      "desc": " Load the component from the given bytearray into this COMP. See .saveByteArray() as a way to generate this byteArray. bytearray - A bytearray containing the component, from a call to saveByteArray(). unwired - (Keyword, Optional) If True, the component inputs will remain unwired. pattern - (Keyword, Optional) Can be specified to only load operators within the component that match the pattern. Wildcards are not supported. password - (Keyword, Optional) If specified, decrypts the component with the password.\""
+    },
+    "reload": {
+      "signature": "reload(filepath, password=None)",
+      "desc": " Reloads the component from the given file path. This will replace its children as well as top level parameters and update flags, node width/height, storage, comments and inputs (but keep original node x,y). filepath - The path and filename of the .tox to load. password - (Keyword, Optional) If specified, decrypts the component with the password.\""
+    },
+    "resetNetworkView": {
+      "signature": "resetNetworkView(recurse)",
+      "desc": " Reset the network view such that the network editor will be re-homed upon entering this component. recurse - (Optional) When True, resets network view of all children components as well. Default False.n.resetNetworkView(True) # reset network view of n and all its children."
+    },
+    "save": {
+      "signature": "save(filepath, createFolders=False, password=None)",
+      "desc": " Saves the component to disk. If no path is provided, a default filename is used and the .tox is saved to project.folder. Returns the filename used. filepath - (Optional) The path and filename to save the .tox to. createFolders - (Keyword, Optional) If True, it creates the not existent directories provided by the filepath. password - (Keyword, Optional) If specified, encrypts the tox with the password.name = n.save() # save in native tox format with default name n.save('output.tox') # supply name n.save('C:/Desktop/myFolder/output.tox', createFolders=True) # supply name and createFolder flag"
+    },
+    "saveByteArray": {
+      "signature": "saveByteArray(password=None)",
+      "desc": " Save the component into a bytearray. The bytearray is the same data that is held in a .tox file. loadByteArray() can be used to load the component. password - (Keyword, Optional) If specified, encrypts the tox with the password."
+    },
+    "saveExternalTox": {
+      "signature": "saveExternalTox(recurse=False, password=None)",
+      "desc": " Save out the contents of any COMP referencing an external .tox Returns the number of components saved. recurse - (Keyword, Optional) If set to True, child components are included in the operation. password - (Keyword, Optional) If specified, encrypts the tox with the password.root.saveExternalTox(recurse=True) op('geo1').saveExternalTox(recurse=False)"
+    },
+    "appendCustomPage": {
+      "signature": "appendCustomPage(name)",
+      "desc": " Add a new page of custom parameters. See Page Class for more details. See Custom Parameters for the procedure. n = op('base1') page = n.appendCustomPage('Custom1') page.appendFloat('X1')"
+    },
+    "destroyCustomPars": {
+      "signature": "destroyCustomPars()",
+      "desc": " Remove all custom parameters from COMP."
+    },
+    "sortCustomPages": {
+      "signature": "sortCustomPages(*pages)",
+      "desc": " Reorder custom parameter pages by listing their page names. pages - page names in their new ordern = op('base1') n.sortCustomPages('Definition','Controls')"
+    },
+    "accessPrivateContents": {
+      "signature": "accessPrivateContents(key)",
+      "desc": " Gain access to a private component. The component will still be private the next time it is saved or re-opened. Returns true when the key is correct, and access is granted. If dongle privacy is being used, no arguments are required. key - (Optional) The existing key phrase. This should resolve to a non-blank string. Not required for dongle privacy.n.accessPrivateContents('secret')"
+    },
+    "addPrivacy": {
+      "signature": "addPrivacy(firmCode, productCode, developerName=None, developerEmail=None)",
+      "desc": " Add privacy to a component with the given CodeMeter firm code and product code. Privacy can only be added to components that currently have no privacy. Adding Privacy requires a Pro license. The first bit of the CodeMeter Dongle's Feature Map must be set to enable privacy and add prodcut code as well as to access the private component in edit mode later. The private component can be used with any Dongle matching the firm code and product code without the first Feature Map bit set. In this case the component will run in private mode keeping the contents of the component hidden. firmCode - The CodeMeter firm code to use. productCode - The CodeMeter product code to use.n.addPrivacy(10, 4)"
+    },
+    "blockPrivateContents": {
+      "signature": "blockPrivateContents(key)",
+      "desc": " Block access to a private component that was temporarily accessible. n.blockPrivateContents()"
+    },
+    "removePrivacy": {
+      "signature": "removePrivacy(key)",
+      "desc": " Completely remove privacy from a component. Returns true when the key is correct. key - The existing key phrase. This should resolve to a non-blank string.n.removePrivacy('secret')"
+    },
+    "setVar": {
+      "signature": "setVar(name, value)",
+      "desc": " Set a component variable to the specified value. name - The variable name to use. value - The value for this variable."
+    },
+    "unsetVar": {
+      "signature": "unsetVar(name)",
+      "desc": " Unset the specified component variable. This removes the entry from the 'local/set_variables' table, if found. name - The name of the variable to unset."
+    },
+    "vars": {
+      "signature": "vars(*patterns)",
+      "desc": " Return a list of all component variables in this COMP. Optional name patterns may be specified. patterns - (Optional) The name(s) of variables whose values should be returned. Pattern Matching can be used.a = n.vars() a = n.vars('A*', 'B*')"
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

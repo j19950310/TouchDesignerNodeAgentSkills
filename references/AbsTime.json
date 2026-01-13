@@ -1,0 +1,30 @@
+{
+  "name": "AbsTime",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "frame": {
+      "type": "float",
+      "desc": " Absolute total number of frames played since the application started. Paused only with the power On/Off or with power() absTime.frame tdu.rand(absTime.frame + .1) # a unique random number that is consistent across all nodes, changing every frame",
+      "readonly": true
+    },
+    "seconds": {
+      "type": "float",
+      "desc": " Absolute total seconds played since the application started. Paused only with the power On/Off or with power().",
+      "readonly": true
+    },
+    "step": {
+      "type": "float",
+      "desc": " Number of absolute frames elapsed between start of previous and current frame. When this value is greater than 1, the system is dropping frames.",
+      "readonly": true
+    },
+    "stepSeconds": {
+      "type": "float",
+      "desc": " Absolute time elapsed between start of previous and current frame.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

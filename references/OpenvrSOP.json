@@ -1,0 +1,9 @@
+{
+  "name": "OpenvrSOP",
+  "inherits": "SOP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

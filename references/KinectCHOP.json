@@ -1,0 +1,171 @@
+{
+  "name": "KinectCHOP",
+  "inherits": "CHOP",
+  "summary": "The Kinect CHOP reads positional and skeletal tracking data from the Kinect and Kinect2 sensors. Up to 6 people's full skeletons can be tracked (2 on the original Kinect), and the center position of an addition 4 people in the camera view is tracked as well. Multiple Kinect devices can be used by using multiple Kinect CHOPs and changing the Camera parameter. It also supports face tracking. To use a Kinect 2 device you need to install the Kinect 2 SDK or runtime from here. To use the original Kinect 1 you will need to install the Kinect Runtime 1.8 for builds greater than 12000, or Kinect Runtime 1.7 for builds below 12000. Multiple Kinects: The Kinect 2 SDK does not allow for multiple kinects to be used on one system at a time. There is no way to connect to different devices through the SDK. The Kinect 1 can do this, but not the 2. See also Kinect TOP, Kinect and Kinect1. kinectCHOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Kinect": [
+      {
+        "label": "Active",
+        "name": "active",
+        "desc": "When 'On' data is captured from the Kinect sensor."
+      },
+      {
+        "label": "Hardware Version",
+        "name": "hwversion",
+        "desc": "Choose between Kinect v1 or Kinect v2 sensors.\n\nVersion 1 version1 -Version 2 version2 -"
+      },
+      {
+        "label": "Sensor",
+        "name": "sensor",
+        "desc": "Selects which Kinect sensor to use. Only available when using Kinect v1."
+      },
+      {
+        "label": "Skeleton",
+        "name": "skeleton",
+        "desc": "Selects options for skeletal tracking.\n\nFull full - Track full skeleton.Seated seated - Track seated skeleton.Off off - Do not track skeleton."
+      },
+      {
+        "label": "Max Players",
+        "name": "maxplayers",
+        "desc": "Limits how many players to track."
+      },
+      {
+        "label": "Interactions",
+        "name": "interactions",
+        "desc": "Enables interactions, which returns interaction data such as \"grip\" and \"press\".  The additional channels output are prefixed with  p[1-2]/hand_l_* and p[1-2]/hand_r_*.<\t\nFor the x and y values of the interaction hand, 0.0 corresponds to left edge of interaction region and 1.0 corresponds to right edge of interaction region, but values could be outside of this range.\nFor the z value of the interaction hand, 0.0 means that hand is close to shoulder and 1.0 represents a fully extended arm, but values could be outside of this range.NOTE: Interaction mode requires a depth resolution of 640x480. As such, a Kinect TOP displaying a depth image for the same sensor will output an image with a resolution of 640x480 and the Near Depth Mode setting will be set in the Kinect CHOP.\t\t\t\nFor guidelines in creating applications with Kinect Interaction, download the Kinect for Windows Human Interface Guidelines."
+      },
+      {
+        "label": "Relative Bone Rotations",
+        "name": "relbonerotations",
+        "desc": "Returns rx, ry, and rz relative rotation channels for each bone. The rotation is relative to the previous joint."
+      },
+      {
+        "label": "Absolute Bone Rotations",
+        "name": "absbonerotations",
+        "desc": "Returns rx, ry, and rz absolute rotation channels for each bone."
+      },
+      {
+        "label": "Bone Lengths",
+        "name": "bonelengths",
+        "desc": "Returns the length for each bone."
+      },
+      {
+        "label": "Unroll Bone Values",
+        "name": "unrollbones",
+        "desc": "Return the rx, ry, and rz values in a form that includes no discontinuities (or wrap arounds), so that they can be safely blended, filtered, lagged etc. For example, a rotation value running from 0 to 360 continuously, unrolled would start at 0 and increase in value indefinitely."
+      },
+      {
+        "label": "World Space Positions",
+        "name": "worldspace",
+        "desc": "Returns the tracked positions in world space coordinates. For each tracked point, a tx, ty, tz triplet of channels will be output."
+      },
+      {
+        "label": "Color Space Positions",
+        "name": "colorspace",
+        "desc": "Returns the tracked positions in image space coordinates relative to the color camera. For each tracked point, a u, v, tz triplet of channels will be output. Note this is only available on Kinectv2."
+      },
+      {
+        "label": "Depth Space Positions",
+        "name": "depthspace",
+        "desc": "Returns the tracked positions in image space coordinates relative to the depth camera. For each tracked point, a depthu, depthv, tz triplet of channels will be output. Works on both Kinectv1 and Kinectv2."
+      },
+      {
+        "label": "Face Tracking",
+        "name": "facetracking",
+        "desc": "Returns face tracking channels for detected faces."
+      },
+      {
+        "label": "Status Channels",
+        "name": "statuschans",
+        "desc": "A number of additional status channels are reported when this is turned on. A group of channels will report if a joint is currently being tracked, and another group of channels reports if part of the player is clipped outside the bounds of the Kinect sensor. The additional channels output are suffixed with tracked or clipped."
+      },
+      {
+        "label": "Near Depth Mode",
+        "name": "neardepthmode",
+        "desc": "Enables near mode for skeleton tracking, which allows the depth camera to see objects as close as 40cm to the camera (instead of the default 80cm)."
+      },
+      {
+        "label": "Flip Skeleton U Direction",
+        "name": "flipskelu",
+        "desc": "Flips the u-axis for skeleton channels, helpful when using a mirror image from the camera."
+      },
+      {
+        "label": "Flip Face U Direction",
+        "name": "flipfaceu",
+        "desc": "Flips the u-axis for face channels, helpful when using a mirror image from the camera."
+      }
+    ],
+    "Smoothing": [
+      {
+        "label": "Joint Smoothing",
+        "name": "jointsmoothing",
+        "desc": "Activates Kinect's smoothing algorithm for joint tracking and enables the smoothing parameters below."
+      },
+      {
+        "label": "Smoothing",
+        "name": "smoothing",
+        "desc": "Increasing the smoothing parameter value leads to more highly-smoothed skeleton position values being returned. It is the nature of smoothing that, as the smoothing value is increased, responsiveness to the raw data decreases. Thus, increased smoothing leads to increased latency in the returned skeleton values. Values must be in the range 0 through 1.0. Passing 0 causes the raw data to be returned."
+      },
+      {
+        "label": "Correction",
+        "name": "correction",
+        "desc": "Lower values are slower to correct towards the raw data and appear smoother, while higher values will correct toward the raw data more quickly. Values must be in the range 0 through 1.0."
+      },
+      {
+        "label": "Prediction",
+        "name": "prediction",
+        "desc": "The number of frames to predict into the future. Values must be greater than or equal to zero. Values greater than 0.5 will likely lead to overshooting when moving quickly. This effect can be damped by using small values of Max Deviation Radius."
+      },
+      {
+        "label": "Jitter Radius",
+        "name": "jitterrad",
+        "desc": "The radius in meters for jitter reduction. Any jitter beyond this radius is clamped to the radius."
+      },
+      {
+        "label": "Max Deviation Radius",
+        "name": "maxdevrad",
+        "desc": "The maximum radius in meters that filtered positions are allowed to deviate from raw data. Filtered values that would be more than this radius from the raw data are clamped at this distance, in the direction of the filtered value."
+      },
+      {
+        "label": "Rotation Smoothing",
+        "name": "rotationsmoothing",
+        "desc": "Activates Kinect's smoothing algorithm for rotations. As with joint smoothing above, higher levels of smoothing will introduce more latency."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      }
+    ]
+  }
+}

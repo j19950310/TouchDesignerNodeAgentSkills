@@ -1,0 +1,15 @@
+{
+  "name": "MidieventDAT",
+  "inherits": "DAT",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [
+    {
+      "name": "onReceiveMIDI",
+      "args": "dat, rowIndex, message, channel, index, value, input, bytes",
+      "desc": ""
+    }
+  ],
+  "parameters": {}
+}

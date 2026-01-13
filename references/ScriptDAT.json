@@ -1,0 +1,84 @@
+{
+  "name": "ScriptDAT",
+  "inherits": "DAT",
+  "summary": "The Script DAT runs a script each time the DAT cooks and can build/modify the output table based in the optional input tables. The Script DAT is created with a docked (attached) DAT that contains three Python methods: cook, onPulse, and setupParameters. The cook method is run each time the Script DAT cooks. The setupParameters method is run whenever the Setup Parameter button on the Script page is pressed. The onPulse method is run whenever a custom pulse parameter is pushed. Refer to Help -> Python Examples, and Help -> Operator Snippets. Note: Because the Script DAT can get data from anywhere, it's difficult to determine what it procedurally depends on. So every time that any Script OP runs it will add to a list of operators, parameters, nodes etc that it depends upon, and when they change, the Script OP will re-cook. The list is reset when a .toe restarts. See also: Script CHOP, Script SOP, Script TOP scriptDAT_Class",
+  "members": {
+    "textFormat": {
+      "type": "bool",
+      "desc": " Get or set text format flag. This will convert between table and text formats. Note: textFormat = True should be the last call in the scriptOp, adding a row or column after will convert the DAT back into a table.",
+      "readonly": false
+    }
+  },
+  "methods": {
+    "appendCustomPage": {
+      "signature": "appendCustomPage(name)",
+      "desc": " Add a new page of custom parameters. See Page Class for more details. page = scriptOp.appendCustomPage('Custom1') page.appendFloat('X1')"
+    },
+    "destroyCustomPars": {
+      "signature": "destroyCustomPars()",
+      "desc": " Remove all custom parameters from the Script DAT. Returns number of destroyed pars."
+    },
+    "sortCustomPages": {
+      "signature": "sortCustomPages(*pages)",
+      "desc": " Reorder custom parameter pages. pages - any number of page names in their new orderscriptOp.sortPages('Definition','Controls')"
+    }
+  },
+  "callbacks": [
+    {
+      "name": "onSetupParameters",
+      "args": "scriptOp",
+      "desc": ""
+    },
+    {
+      "name": "onPulse",
+      "args": "par",
+      "desc": ""
+    },
+    {
+      "name": "onCook",
+      "args": "scriptOp",
+      "desc": ""
+    },
+    {
+      "name": "onGetCookLevel",
+      "args": "scriptOp",
+      "desc": ""
+    }
+  ],
+  "parameters": {
+    "Script": [
+      {
+        "label": "Callbacks DAT",
+        "name": "callbacks",
+        "desc": "Specifies the DAT which holds the callbacks. See scriptDAT_Class for usage."
+      },
+      {
+        "label": "Setup Parameters",
+        "name": "setuppars",
+        "desc": "Clicking the button runs the setupParameters() callback function."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Language",
+        "name": "language",
+        "desc": "Select how the DAT decides which script language to operate on.\n\nInput input - The DAT uses the inputs script language.Node node - The DAT uses it's own script language."
+      },
+      {
+        "label": "Edit/View Extension",
+        "name": "extension",
+        "desc": "Select the file extension this DAT should expose to external editors.\n\ndat dat - various common file extensions.From Language language - pick extension from DATs script language.Custom Extension custom - Specify a custom extension."
+      },
+      {
+        "label": "Custom Extension",
+        "name": "customext",
+        "desc": "Specifiy the custom extension."
+      },
+      {
+        "label": "Word Wrap",
+        "name": "wordwrap",
+        "desc": "Enable Word Wrap for Node Display.\n\nInput input - The DAT uses the inputs setting.On on - Turn on Word Wrap.Off off - Turn off Word Wrap."
+      }
+    ]
+  }
+}

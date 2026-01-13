@@ -1,0 +1,74 @@
+{
+  "name": "InfoCHOP",
+  "inherits": "CHOP",
+  "summary": "The Info CHOP gives you extra information about a node. All nodes contain extra inside information, and different types of nodes (TOPs, CHOPs, etc) contain different subsets of information. This additional information can be accessed via an Info CHOP. The Info CHOP's extra attributes for specific OPs are also expressed as python members of those operators. The the operators python class for more information. Any OP that has a .timecode member will also have a Timecode Info Type available to view the timecode value as a set of CHOP channels. See OPs with a timecode member and the Timecode page for more info. infoCHOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Info": [
+      {
+        "label": "Operator",
+        "name": "op",
+        "desc": "The path of the node that the Info CHOP is getting information from. You can drag and drop any node onto this path, or type the path directly into the field."
+      },
+      {
+        "label": "Info Type",
+        "name": "infotype",
+        "desc": "Select the channel set associated with the Info Type.\n\nAll all - Selects all channel sets and appends them to the output.General general - Selects the channels of the specific OP type and the OP family as a whole.Timecode timecode - (Optional) Note: Timecode entry will only appear in the list if the Operator referenced has a .timecode member. Provides the .timecode value as a set of CHOP channels: hour, minute, second, frame.\nScope iscope - The names of the attributes to keep. Name patterns may be used as detailed in Pattern Matching."
+      },
+      {
+        "label": "Values",
+        "name": "values",
+        "desc": "Select channel with values inside or outside the range specified in Range.\n\nAll all - All channels selected.Inside Range inside - Channels with values inside Range selected.Outside Range outside - Channels with values outside Range selected."
+      },
+      {
+        "label": "Range",
+        "name": "range",
+        "desc": "Set the bounds for selecting channels by value.\n\nrange1 -range2 -"
+      },
+      {
+        "label": "Passive",
+        "name": "passive",
+        "desc": "When Passive is Off the Info CHOP will cook the Operator it is pointing to before querying its values. When Passive is On it will not force a cook. A side effect: If the Info CHOP and the target are both cooking that frame, the Info may cook before the target, so it’s data will be a frame late."
+      },
+      {
+        "label": "Children Cook Time",
+        "name": "childcooktime",
+        "desc": "When the Info CHOP is monitoring a Component, this toggle will enable a channel called children_cpu_cook_time which is the total cooktime of all the component's children. This is off by default, enabling it for a large network may impact performance as all cooktimes need to be summed."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      }
+    ]
+  }
+}

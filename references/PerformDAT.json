@@ -1,0 +1,129 @@
+{
+  "name": "PerformDAT",
+  "inherits": "DAT",
+  "summary": "The Perform DAT logs various performance times in a Table DAT format. These benchmarks are similar to those reported by the Performance Monitor. performDAT_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Perform": [
+      {
+        "label": "Active",
+        "name": "active",
+        "desc": "Turns logging on/off. The DAT will continuously log while Active is On.\n\nActive active -Active Pulse activepulse -"
+      },
+      {
+        "label": "Trigger Mode",
+        "name": "triggermode",
+        "desc": "Offers two options for when to trigger a refresh of the logs.\n\nWhen Frame Length Exceeds Threshold threshold - Use the Trigger Threshold parameter below to set a maximum frame time to wait before refreshing the log.When a Frame is Dropped droppedframe - Refresh the log as soon as a frame is dropped."
+      },
+      {
+        "label": "Trigger Threshold",
+        "name": "triggerthreshold",
+        "desc": "This is the amount of time, in milliseconds, that a frame must exceed to cause the DAT to log and output the frame's timing. For example to see what happens when a frame takes more that 33 ms to cook, put this parameter to 33."
+      },
+      {
+        "label": "Cook Time",
+        "name": "logcook",
+        "desc": "Logs the cook time of operators."
+      },
+      {
+        "label": "Export Time",
+        "name": "logexport",
+        "desc": "Logs time spent exporting CHOP channels."
+      },
+      {
+        "label": "Viewport Draw Time",
+        "name": "logviewport",
+        "desc": "Logs time to draw 3D geometry and SOP viewers."
+      },
+      {
+        "label": "Movie Time",
+        "name": "logmovie",
+        "desc": "Logs time taken to read video and audio from movie files."
+      },
+      {
+        "label": "Draw Channels Time",
+        "name": "logdrawchannels",
+        "desc": "Logs time to draw channels in CHOP viewers."
+      },
+      {
+        "label": "Object View Time",
+        "name": "logobjectview",
+        "desc": "Logs time to draw objects in 3D viewers."
+      },
+      {
+        "label": "Custom Panel Time",
+        "name": "logcustompanel",
+        "desc": "Logs time taken by custom panels build with Panel Components."
+      },
+      {
+        "label": "MIDI Time",
+        "name": "logmidi",
+        "desc": "Logs time spent on MIDI."
+      },
+      {
+        "label": "Graphics Time",
+        "name": "loggraphics",
+        "desc": "Logs various graphics system calls, such as time spent waiting for the graphics card, calls to the graphic driver, converting TOP data to CHOPs, etc."
+      },
+      {
+        "label": "Frame Length",
+        "name": "logframelength",
+        "desc": "Logs total frame time in milliseconds (ms)."
+      },
+      {
+        "label": "Misc",
+        "name": "logmisc",
+        "desc": "Logs miscellaneous times that do not fit into other categories."
+      },
+      {
+        "label": "Script",
+        "name": "logscript",
+        "desc": "Logs time spent running scripts."
+      },
+      {
+        "label": "Render",
+        "name": "logrender",
+        "desc": "Logs time spend by Render or Renderpass TOPs."
+      },
+      {
+        "label": "Callbacks DAT",
+        "name": "callbacks",
+        "desc": "A path to the Callbacks DAT. Newly created Perform DATs include a docked Callbacks DAT."
+      },
+      {
+        "label": "Clear",
+        "name": "clear",
+        "desc": "Clears the contents of the DAT."
+      },
+      {
+        "label": "Active Pulse",
+        "name": "activepulse",
+        "desc": "Use resetpulse button to grab a single frame snapshot."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Language",
+        "name": "language",
+        "desc": "Select how the DAT decides which script language to operate on.\n\nInput input - The DAT uses the inputs script language.Node node - The DAT uses it's own script language."
+      },
+      {
+        "label": "Edit/View Extension",
+        "name": "extension",
+        "desc": "Select the file extension this DAT should expose to external editors.\n\ndat dat - various common file extensions.From Language language - pick extension from DATs script language.Custom Extension custom - Specify a custom extension."
+      },
+      {
+        "label": "Custom Extension",
+        "name": "customext",
+        "desc": "Specifiy the custom extension."
+      },
+      {
+        "label": "Word Wrap",
+        "name": "wordwrap",
+        "desc": "Enable Word Wrap for Node Display.\n\nInput input - The DAT uses the inputs setting.On on - Turn on Word Wrap.Off off - Turn off Word Wrap."
+      }
+    ]
+  }
+}

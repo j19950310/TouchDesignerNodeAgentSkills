@@ -1,0 +1,89 @@
+{
+  "name": "TraceSOP",
+  "inherits": "SOP",
+  "summary": "The Trace SOP reads an image file and automatically traces it, generating a set of faces around areas exceeding a certain brightness threshold. You can control this threshold and the resolution of the resulting faces. traceSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Trace": [
+      {
+        "label": "TOP Name",
+        "name": "top",
+        "desc": "Specify the TOP image to trace."
+      },
+      {
+        "label": "Threshold",
+        "name": "thresh",
+        "desc": "Brightness level value adjusts where trace outline in image occurs."
+      },
+      {
+        "label": "Add Point Texture",
+        "name": "addtexture",
+        "desc": "This option allows the generation of point texture coordinates (UVs). This may occasionally be necessary when the Convert to Poly option is enabled."
+      },
+      {
+        "label": "Remove Borders",
+        "name": "delborder",
+        "desc": "When enabled, this option eliminates extraneous data along the edges of the original image so it isn't traced. This is useful for when \"dirty\" edges exist in the original image that you don't want traced."
+      },
+      {
+        "label": "Compute Normals",
+        "name": "normals",
+        "desc": "Creates normals on the geometry."
+      }
+    ],
+    "Filters": [
+      {
+        "label": "Border Width",
+        "name": "bordwidth",
+        "desc": "The number of pixels the removal border should be."
+      },
+      {
+        "label": "Resample Shapes",
+        "name": "doresample",
+        "desc": "Determines level of refinement (number of points) for generating trace outlines."
+      },
+      {
+        "label": "Step Size",
+        "name": "step",
+        "desc": "Value controlling trace outline refinement when Resample Shapes is checked."
+      },
+      {
+        "label": "Smooth Shapes",
+        "name": "dosmooth",
+        "desc": "When this option is checked, the geometry is filtered to remove sharp corners."
+      },
+      {
+        "label": "Corner Delta",
+        "name": "corner",
+        "desc": "Value controlling corner smoothing when Smooth Shapes is checked."
+      },
+      {
+        "label": "Fit to Curves",
+        "name": "fitcurve",
+        "desc": "If selected, the geometry at this point is converted to two-dimensional Bzier curves. Flat edges are preserved in polygons."
+      },
+      {
+        "label": "Fitting Error",
+        "name": "error",
+        "desc": "Value controlling accuracy of the above curve fitting process. For best results, the input should retain as many points as possible, i.e. do not select Smooth Shapes or Resample Shapes."
+      },
+      {
+        "label": "Convert to Poly",
+        "name": "convpoly",
+        "desc": "This option will convert the above curves back into polygons."
+      },
+      {
+        "label": "Level of Detail",
+        "name": "lod",
+        "desc": "This value controls the accuracy of the conversion back into polygons."
+      },
+      {
+        "label": "Hole Faces",
+        "name": "hole",
+        "desc": "This will bridge all holes in the output so that they may be rendered properly. Bzier curves and polygons can be holed, but polygonal holing sometimes produces better results. You may want to use the Convert to Poly option before holing."
+      }
+    ]
+  }
+}

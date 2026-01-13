@@ -1,0 +1,117 @@
+{
+  "name": "TableDAT",
+  "inherits": "DAT",
+  "summary": "The Table DAT lets you hand-edit or create a table of rows and columns of cells, each cell containing a text string. A \"table\" is one of the two forms of DATs (the other being simply lines of \"free-form\" text via the Text DAT). Manually editing cells - When a Table DAT has its Viewer Active on, you can add rows and columns by right-clicking on row 0 or column 0 to add rows/columns, and typing text into any cell of its node viewer. Use the Tab key to jump to the next cell, and the up/down arrow keys to navigate to adjacent cells. Procedurally filling cells - You can conveniently create and fill rows and columns of a table. On the Fill page, the Fill Type menu gives 5 options: Manual, Set Size, Set Size and Contents, Fill by Column, and Fill by Row. When a Fill option is chosen, you can generate multiple rows/columns with specific headings using space-separated names or an expression, plus expressions to fill the cells. You can use me.subRow and me.subCol (for sub-section being filled) in your expressions. See the popup menu on the Cell Expression parameter for suggestions. Click the + below the parameters to you generate multiple sets of new cols or rows. Filling cells externally with python - If you are not auto-filling, you can put strings into table cells using something like op('table1')[2,'select'] = 'yes' in a python script elsewhere, or append rows using .appendRow() in python. See also the Script DAT and its Snippets. Loading from external files - The Table DAT can also can load a table from a comma-separated file (.csv), tab-separated file (.tsv), or TouchDesigner DAT file (.dat) file on disk or on the web. Other text files (.txt, .py, .glsl, etc) can also be loaded, but will be treated as tab-separated files. Either drag-drop the file into a network, or use the File parameter. Use http:// when specifying a table on the internet. If you drag the Table DAT to a desktop or folder, The DAT text will be converted into tab-delimited tables in a .txt file. See also Script DAT, Text DAT. tableDAT_Class",
+  "members": {
+    "subRow": {
+      "type": "int",
+      "desc": " Current row index for Table expressions.",
+      "readonly": true
+    },
+    "subCol": {
+      "type": "int",
+      "desc": " Current col index for Table expressions.",
+      "readonly": true
+    },
+    "fillName": {
+      "type": "str",
+      "desc": " Current header name for Table expressions.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Table": [
+      {
+        "label": "Edit..",
+        "name": "edit",
+        "desc": "Clicking this opens a text editor to add/edit/delete text from the DAT."
+      },
+      {
+        "label": "File",
+        "name": "file",
+        "desc": "The filesystem path and name of the file to load. Supports comma-separated (.csv), tab-separated (.tsv), or TouchDesigner DAT files (.dat). Other text file formats  (.txt, .py, .glsl, etc) will be treated as tab-separated files."
+      },
+      {
+        "label": "Sync to File",
+        "name": "syncfile",
+        "desc": "When On, loads the file from disk into the DAT when the projects starts.  A filename must be specified.  Turning on the option will load the file from disk immediately.  If the file does not exist, it will be created the first time the DAT is updated.  The file is monitored so that any changes made to the file will update the DAT, and any changes made to the DAT will be written to the file right away.  If the file is removed, the DAT will retain its current contents."
+      },
+      {
+        "label": "Default Read Encoding",
+        "name": "defaultreadencoding",
+        "desc": "Sets the expected file encoding format, or auto-detects the format.  UTF8, UTF16-LE, UTF16-BE, CP1252\n\nAuto Detect manual -UTF8 utf8 -UTF16-LE utf16le -UTF16-BE utf16be -CP1252 cp1252 -"
+      },
+      {
+        "label": "Load on Start",
+        "name": "loadonstart",
+        "desc": "When On, reloads the file from disk into the DAT when the projects starts."
+      },
+      {
+        "label": "Write on Toe Save",
+        "name": "write",
+        "desc": "When On, writes the contents of the DAT out to the file on disk when the project is saved."
+      },
+      {
+        "label": "Remove Blank Lines",
+        "name": "removeblank",
+        "desc": "When enabled, do not convert blank lines into empty rows when loading files."
+      }
+    ],
+    "Fill": [
+      {
+        "label": "Fill Type",
+        "name": "fill",
+        "desc": "You can create and fill rows and columns of a table. Fill Type menu gives 5 options: Manual, Set Size, Set Size and Contents, Fill by Column, and Fill by Row. When a Fill option is chosen, you can generate multiple rows/columns with specific headings using space-separated names or an expression, plus expressions to fill the cells.\n\nManual manual - Rows and Columns will be added manually by user.Set Size setsize - The size will be set by the Rows and Columns parameters, but the cells will not be filled in.Set Size and Contents setsizeandcontents - The size will be set by the Rows and Columns parameters, and the cells will be filled based on the Cell Expression.Fill by Column fillbycol - The number of rows will be set by the Rows parameter, and the content of the columns will be defined by the Names 0 and Cell Expression 0 parameters.Fill by Row fillbyrow - The number of columns will be set by the Columns parameter, and the content of the rows will be defined by the Names 0 and Cell Expression 0 parameters."
+      },
+      {
+        "label": "Rows",
+        "name": "rows",
+        "desc": "Defines the number of rows in the table, where applicable."
+      },
+      {
+        "label": "Columns",
+        "name": "cols",
+        "desc": "Defines the number of columns in the table, where applicable."
+      },
+      {
+        "label": "Cell Expression",
+        "name": "cellexpr",
+        "desc": "Expression used to fill each cell if the Fill Type is Set Size and Contents. Can include expressions me.subRow and me.subCol"
+      },
+      {
+        "label": "Include Names",
+        "name": "includenames",
+        "desc": "Creates an extra row at the top, or a column at the left for the names of the columns or rows, filled with the Include Names parameter."
+      },
+      {
+        "label": "Fills",
+        "name": "fills",
+        "desc": "Sequence of fill information for Fill by Column and Fill by Row Fill Types\n\nNames fills0names - Space-separated names of one or more columns or rows. If it is an expression, each name can be the member of a python list, like ['heading1', 'heading2']. This parameter is the start of a sequential block.\n\n\n\nCell Expression fills0expr - Expression used to fill each cell if the Fill Type is Fill by Row or Fill by Column.  Can include expressions me.subRow and me.subCol."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Language",
+        "name": "language",
+        "desc": "Select how the DAT decides which script language to operate on.\n\nInput input - The DAT uses the inputs script language.Node node - The DAT uses it's own script language."
+      },
+      {
+        "label": "Edit/View Extension",
+        "name": "extension",
+        "desc": "Select the file extension this DAT should expose to external editors.\n\ndat dat - various common file extensions.From Language language - pick extension from DATs script language.Custom Extension custom - Specify a custom extension."
+      },
+      {
+        "label": "Custom Extension",
+        "name": "customext",
+        "desc": "Specifiy the custom extension."
+      },
+      {
+        "label": "Word Wrap",
+        "name": "wordwrap",
+        "desc": "Enable Word Wrap for Node Display.\n\nInput input - The DAT uses the inputs setting.On on - Turn on Word Wrap.Off off - Turn off Word Wrap."
+      }
+    ]
+  }
+}

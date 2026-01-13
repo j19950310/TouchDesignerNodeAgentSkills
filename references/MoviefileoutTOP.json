@@ -1,0 +1,25 @@
+{
+  "name": "MoviefileoutTOP",
+  "inherits": "TOP",
+  "summary": "",
+  "members": {
+    "writeCount": {
+      "type": "",
+      "desc": " The number of files that have been written. This can be used to create an incrementing file name.",
+      "readonly": true
+    },
+    "curSeqIndex": {
+      "type": "",
+      "desc": " The current index of the last written image on disk.",
+      "readonly": true
+    },
+    "fileSuffix": {
+      "type": "str",
+      "desc": " Returns the generated file suffix. It will be generated based on the values of the parameters Unique Suffix and N, plus the file extension. It will take one of two forms: N.ext or N.i.ext where N is the suffix index (uniquely generated if Unique Suffix is enabled), i is the image sequence index (used only for the image sequence type), and ext is the image/movie extension.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

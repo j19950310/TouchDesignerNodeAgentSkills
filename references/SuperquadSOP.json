@@ -1,0 +1,107 @@
+{
+  "name": "SuperquadSOP",
+  "inherits": "SOP",
+  "summary": "The Superquad SOP generates an isoquadric surface. This produces a spherical shape that is similar to a metaball, with the difference that it doesn't change it's shape in response to what surrounds it. You can change the XY Exponent of an isoquadric surface to define it to be more \"squarish\" or \"starish\" in shape. Also, an isoquadric surface is always defined as a polygonal or mesh type geometry. superquadSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Primitive Type",
+        "name": "type",
+        "desc": "Select from the following types. For information on the different types, see the Primitive article. Depending on the primitive type chosen, some SOP options may not apply.\n\nPolygon poly -Mesh mesh -"
+      },
+      {
+        "label": "Connectivity",
+        "name": "surftype",
+        "desc": "This option is used to select the type of surface, when using a Mesh primitive type.\n\nRows rows - Creates horizontal lines.Columns cols - Creates vertical lines.Rows and Columns rowcol - Both Rows and Columns. Looks like Quads in wire frame display, but all polygons are open (if the primitive type is polygon).Triangles triangles - Build the grid with Triangles.Quadrilaterals quads - Generates sides composed of quadrilaterals (default).Alternating Triangles alttriangles - Generates triangles that are opposed; similar to the Triangles option."
+      },
+      {
+        "label": "Modify Bounds",
+        "name": "modifybounds",
+        "desc": "Available only when an input is connected to the Superquad SOP to set bounds for the superquad. When Modify Bounds = On the transform parameters below will further modify the position and radius of the bounds."
+      },
+      {
+        "label": "Radius",
+        "name": "rad",
+        "desc": "Determines overall radius.\n\nX radx -Y rady -Z radz -"
+      },
+      {
+        "label": "Center",
+        "name": "t",
+        "desc": "Offset of superquad center from object center.\n\nX tx -Y ty -Z tz -"
+      },
+      {
+        "label": "Reverse Anchors",
+        "name": "reverseanchors",
+        "desc": "Invert the direction of anchors."
+      },
+      {
+        "label": "Anchor U",
+        "name": "anchoru",
+        "desc": "Set the point in X about which the geometry is positioned, scaled and rotated."
+      },
+      {
+        "label": "Anchor V",
+        "name": "anchorv",
+        "desc": "Set the point in Y about which the geometry is positioned, scaled and rotated."
+      },
+      {
+        "label": "Anchor W",
+        "name": "anchorw",
+        "desc": "Set the point in Z about which the geometry is positioned, scaled and rotated."
+      },
+      {
+        "label": "Orientation",
+        "name": "orient",
+        "desc": "Determines pole axis for the iso surface.\n\nX Axis x -Y Axis y -Z Axis z -"
+      },
+      {
+        "label": "Rows",
+        "name": "rows",
+        "desc": "Number of rows used in the superquad."
+      },
+      {
+        "label": "Columns",
+        "name": "cols",
+        "desc": "Number of columns used in the superquad."
+      },
+      {
+        "label": "XY Exponent",
+        "name": "expxy",
+        "desc": "The XY Exponent determines inflation / contraction in the X and Y axes."
+      },
+      {
+        "label": "Z Exponent",
+        "name": "expz",
+        "desc": "The Z Exponent determines inflation / contraction in the Z axis. See the Metaball SOP for a description of exponents."
+      },
+      {
+        "label": "Multiple Points per Pole",
+        "name": "upole",
+        "desc": "Determines whether points at the poles are shared or are unique to the columns."
+      },
+      {
+        "label": "Cusp Polygons",
+        "name": "cusp",
+        "desc": "Makes points unique, causing the superquad to be faceted."
+      },
+      {
+        "label": "Cusp Angle",
+        "name": "angle",
+        "desc": "Input angle in degrees to determine when vertices are shared or not, creating cusping."
+      },
+      {
+        "label": "Texture Coordinates",
+        "name": "texture",
+        "desc": "Adds UV texture coordinates to the sphere.\n\nOff off - No UV coordinates added to surface.Row & Columns rowcol - Adds vertex UV coordinates."
+      },
+      {
+        "label": "Compute Normals",
+        "name": "normals",
+        "desc": "Creates normals on the geometry."
+      }
+    ]
+  }
+}

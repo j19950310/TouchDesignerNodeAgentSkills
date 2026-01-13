@@ -1,0 +1,18 @@
+{
+  "name": "Colors",
+  "inherits": "",
+  "summary": "",
+  "members": {},
+  "methods": {
+    "resetToDefaults": {
+      "signature": "resetToDefaults()",
+      "desc": " Set the colors to their default values."
+    },
+    "len": {
+      "signature": "len(Colors)",
+      "desc": " Returns the total color options. a = len(ui.colors)"
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

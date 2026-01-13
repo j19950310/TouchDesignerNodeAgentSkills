@@ -1,0 +1,30 @@
+{
+  "name": "PanelValue",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "name": {
+      "type": "str",
+      "desc": " The name of the panel value. See Panel Value for the list of possible names. name is a string.",
+      "readonly": true
+    },
+    "owner": {
+      "type": "OP",
+      "desc": " The OP to which this object belongs.",
+      "readonly": true
+    },
+    "val": {
+      "type": "Any",
+      "desc": " Get or set the panel value.",
+      "readonly": false
+    },
+    "valid": {
+      "type": "bool",
+      "desc": " True if the referenced panel value currently exists, False if it has been deleted.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

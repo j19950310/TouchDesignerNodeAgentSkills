@@ -1,0 +1,25 @@
+{
+  "name": "FileinCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {
+    "chanIndex": {
+      "type": "int",
+      "desc": " me.chanIndex can be used in any parameter to give a different value for each channel being generated, for example [3, 4, 5][me.chanIndex].",
+      "readonly": true
+    },
+    "curVal": {
+      "type": "float",
+      "desc": " The current value of the sample being overridden.",
+      "readonly": true
+    },
+    "sampleIndex": {
+      "type": "int",
+      "desc": " The index of the current sample being evaluated.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

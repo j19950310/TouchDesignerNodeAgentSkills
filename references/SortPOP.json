@@ -1,0 +1,130 @@
+{
+  "name": "SortPOP",
+  "inherits": "POP",
+  "summary": "The Sort POP sorts the point list and/or the primitive list based on the position P or any attribute component. When sorting by P it can sort the points relative to a vector, or proximity to a point, or relative to a Geometry COMP's Z axis. The Sort POP can also randomize the point order, or shift the point order (circularly in the point list, like first point becomes the second point and the last point becomes the first). It can do the same operations to primitives. It implements https://gpuopen.com/fidelityfx-parallel-sort/ sortPOP_Class",
+  "members": {},
+  "methods": {},
+  "parameters": {
+    "Point": [
+      {
+        "label": "Point Method",
+        "name": "ptmethod",
+        "desc": "Point sorting criteria.\n\nNo Change none -By Attribute byattrib -Random seed -Proximity to Point prox -Along Vector vector -Relative to Object Z-axis object -"
+      },
+      {
+        "label": "Attribute",
+        "name": "pointattr",
+        "desc": "Attribute to use for sorting."
+      },
+      {
+        "label": "Attrib is UInt",
+        "name": "pointuint",
+        "desc": "When sorting by attribute, allows to specify whether the attribute is an unsigned integer and what the max value is. Smaller max UInt require fewer passes to sort.\n\nNot UInt Attrib notuint -4 bits UInt (max 16) uint4 -8 bits UInt (max 256) uint8 -12 bits UInt (max 4096) uint12 -16 bits UInt (max 65,536) uint16 -20 bits UInt (max 1 M) uint20 -24 bits UInt (max 16 M) uint24 -28 bits UInt (max 268 M) uint28 -32 bits UInt (max 4 B) uint32 -"
+      },
+      {
+        "label": "Seed",
+        "name": "pointseed",
+        "desc": "Seed for random number generator for randomly-ordered points."
+      },
+      {
+        "label": "Point",
+        "name": "pointprox",
+        "desc": "Proximity Point.\n\nPoint pointproxx -Point pointproxy -Point pointproxz -"
+      },
+      {
+        "label": "Vector",
+        "name": "pointdir",
+        "desc": "When sorting points Along Vector, it takes the point position, finds the the closest point on a line through 0,0,0 in the direction of the vector, and then sorts along that line.\n\nVector pointdirx -Vector pointdiry -Vector pointdirz -"
+      },
+      {
+        "label": "Object",
+        "name": "pointobj",
+        "desc": "3D Object to use when sorting points relative to Object Z-axis."
+      },
+      {
+        "label": "Reverse",
+        "name": "pointrev",
+        "desc": "After sorting points, reverse their order."
+      },
+      {
+        "label": "Shift",
+        "name": "pointshift",
+        "desc": "Enables offsetting on sorted points."
+      },
+      {
+        "label": "Offset",
+        "name": "pointoffset",
+        "desc": "Shifts the point order by this offset."
+      }
+    ],
+    "Primitive": [
+      {
+        "label": "Primitive Method",
+        "name": "primmethod",
+        "desc": "Primitive sorting criteria.\n\nNo Change none -By Point Attribute byptattrib -By Primitive Attribute byprimattrib -Random seed -Proximity to Point prox -Along Vector vector -Relative to Object Z-axis object -"
+      },
+      {
+        "label": "Attribute",
+        "name": "primattr",
+        "desc": "Attribute to use for sorting."
+      },
+      {
+        "label": "Attrib is UInt",
+        "name": "primuint",
+        "desc": "When sorting by attribute, allows to specify whether the attribute is an unsigned integer and what the max value is. Smaller max UInt require fewer passes to sort.\n\nNot UInt Attrib notuint -4 bits UInt (max 16) uint4 -8 bits UInt (max 256) uint8 -12 bits UInt (max 4096) uint12 -16 bits UInt (max 65,536) uint16 -20 bits UInt (max 1 M) uint20 -24 bits UInt (max 16 M) uint24 -28 bits UInt (max 268 M) uint28 -32 bits UInt (max 4 B) uint32 -"
+      },
+      {
+        "label": "Seed",
+        "name": "primseed",
+        "desc": "Seed for primitive ranomizer."
+      },
+      {
+        "label": "Point",
+        "name": "primprox",
+        "desc": "Position when sorting by proximity to point.\n\nPoint primproxx -Point primproxy -Point primproxz -"
+      },
+      {
+        "label": "Vector",
+        "name": "primdir",
+        "desc": "When sorting primitives Along Vector, it takes the center of the primitive, finds the closest point on a line through 0,0,0 in the direction of the vector, and then sorts along that line.\n\nVector primdirx -Vector primdiry -Vector primdirz -"
+      },
+      {
+        "label": "Object",
+        "name": "primobj",
+        "desc": "3D Object to use when sorting primitives relative to Object Z-axis."
+      },
+      {
+        "label": "Reverse",
+        "name": "primrev",
+        "desc": "Reverse the order of primitives."
+      },
+      {
+        "label": "Shift",
+        "name": "primshift",
+        "desc": "Enables offsetting on sorted primitives."
+      },
+      {
+        "label": "Offset",
+        "name": "primoffset",
+        "desc": "Shifts the primitive order by this offset."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Bypass",
+        "name": "bypass",
+        "desc": "Pass through the first input to the output unchanged."
+      },
+      {
+        "label": "Free Extra GPU Memory",
+        "name": "freeextragpumem",
+        "desc": "Free memory that has accumulated when output memory has grown and shrunk."
+      },
+      {
+        "label": "Delete Input Attributes",
+        "name": "delinputattrs",
+        "desc": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch."
+      }
+    ]
+  }
+}

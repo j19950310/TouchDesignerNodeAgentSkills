@@ -1,0 +1,371 @@
+{
+  "name": "ParGroup",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "bindExpr": {
+      "type": "Tuple[str, ...]",
+      "desc": " Get or set expressions that return an object to bind to. This can be used to bind this parameter's constant values to the referenced object's value. Example: p.bindExpr = (\"op('geo1').par.tx\", \"op('geo1').par.ty\", \"op('geo1').par.tz\") Note the outside quotes, as bindExpr is an expression, not an object.",
+      "readonly": false
+    },
+    "bindMaster": {
+      "type": "tuple",
+      "desc": " The objects to which this parameter is bound to, possibly None.",
+      "readonly": true
+    },
+    "bindRange": {
+      "type": "bool",
+      "desc": " Get or set parameter's range binding state. If True, min, max, clampMin, clampMax, normMin, normMax, normVal values will be based on master bind parameter. Can only be set on Custom Parameters.",
+      "readonly": false
+    },
+    "bindReferences": {
+      "type": "tuple",
+      "desc": " The (possibly empty) lists of objects which bind to this parameter.",
+      "readonly": true
+    },
+    "clampMax": {
+      "type": "Tuple[float, ...]",
+      "desc": " Get or set the parameter's numerical clamping behaviors. If set to clampMax = True, the parameter will clamp on the upper end at the value specified in max Can only be set on Custom Parameters.",
+      "readonly": false
+    },
+    "clampMin": {
+      "type": "Tuple[bool, ...]",
+      "desc": " Get or set the parameter's numerical clamping behaviors. If set to clampMin = True, the parameter will clamp on the lower end at the value specified in min Can only be set on Custom Parameters.",
+      "readonly": false
+    },
+    "collapsable": {
+      "type": "bool",
+      "desc": " Returns True if the parameter is collapsable.",
+      "readonly": true
+    },
+    "collapser": {
+      "type": "bool",
+      "desc": " Returns True if the parameter is a parent of collapsable parameters (ie. a collapser).",
+      "readonly": true
+    },
+    "default": {
+      "type": "tuple",
+      "desc": " Get or set the parameter's default values. Can only be set on Custom Parameters.",
+      "readonly": false
+    },
+    "defaultExpr": {
+      "type": "Tuple[str, ...]",
+      "desc": " Get or set the parameter's default expressions. Can only be set on Custom Parameters. # value defaults to this expression. op('base1').parGroup.Size.defaultExpr = ('me.time.frame', 'me.time.frame', 'me.time.frame')",
+      "readonly": false
+    },
+    "defaultBindExpr": {
+      "type": "Tuple[str, ...]",
+      "desc": " Get or set the parameter's default bind expressions. Can only be set on Custom Parameters. # value defaults to this expression. op('base1').parGroup.Size.defaultBindExpr = ('me.par.tx', 'me.par.ty', 'me.par.tz')",
+      "readonly": false
+    },
+    "defaultMode": {
+      "type": "Tuple[ParMode, ...]",
+      "desc": " Get or set the parameter's evaluation modes. op('geo1').parGroup.t.defaultMode = (ParMode.EXPRESSION, ParMode.EXPRESSION, ParMode.EXPRESSION) The modes are one of: ParMode.CONSTANT, ParMode.EXPRESSION, or ParMode.EXPORT, or ParMode.BIND. See Parameter_Dialog#Working_with_Parameter_Modes for more information.",
+      "readonly": false
+    },
+    "enable": {
+      "type": "bool",
+      "desc": " Get or set the parameter group's enable state. Can only be set on Custom Parameters. This will also set the enable member of all individual parameters in the group.",
+      "readonly": false
+    },
+    "enableExpr": {
+      "type": "str",
+      "desc": " Get or set an expression that controls the enable state for this parameter group. This member is shared by all parameters and the parameter group. p.enableExpr = \"me.par.X.menuIndex == 5\" # Note the outside quotes, as this is an expression, not an object. TouchDesigner 2023.30000+ If the expression is a lambda function, it will be called once for each parameter in the parameter group, with the index as an argument... rgbaPar.enableExpr = \"lambda parIndex: parIndex < 3\" # enable first 3 elements rgbaPar2.enableExpr = \"lambda parIndex: parIndex >= 3\" # enable 4th element",
+      "readonly": false
+    },
+    "exportOP": {
+      "type": "Tuple[OP | None, ...]",
+      "desc": " The operators exporting to this parameter.",
+      "readonly": true
+    },
+    "exportSource": {
+      "type": "Tuple[Cell | Channel | None, ...]",
+      "desc": " tuple of objects exporting to this parameter. Examples: Cell, Channel or None.",
+      "readonly": true
+    },
+    "expr": {
+      "type": "Tuple[str, ...]",
+      "desc": " Get or set the non-evaluated expressions only. To get the parameter's current values, regardless of the Parameter Mode (constant, expression, export or bound), use the eval() method described below. op('geo1').parGroup.t.expr = ('absTime.frame', 'absTime.frame', 'absTime.frame') # set to match current frame When setting this member, the parameter will also be placed in expression mode. See mode member below. NOTE: For convenience, the expression is placed in double-quotes so you can safely put in expressions containing single quotes. 'a' and \"a\" have the same effect of enclosing strings in python.",
+      "readonly": false
+    },
+    "help": {
+      "type": "str",
+      "desc": " Get or set a custom parameter's help text. To see any parameter's help, rollover the parameter while holding the Alt key.",
+      "readonly": false
+    },
+    "isDefault": {
+      "type": "bool",
+      "desc": " True when the parameter value, expression and mode are in their default settings.",
+      "readonly": true
+    },
+    "isCustom": {
+      "type": "bool",
+      "desc": " True for Custom Parameters.",
+      "readonly": true
+    },
+    "isFloat": {
+      "type": "bool",
+      "desc": " True for floating point numeric parameters.",
+      "readonly": true
+    },
+    "isInt": {
+      "type": "bool",
+      "desc": " True for integer numeric parameters.",
+      "readonly": true
+    },
+    "isMenu": {
+      "type": "bool",
+      "desc": " True for menu parameters.",
+      "readonly": true
+    },
+    "isMomentary": {
+      "type": "bool",
+      "desc": " True for momentary parameters.",
+      "readonly": true
+    },
+    "isNumber": {
+      "type": "bool",
+      "desc": " True for numeric parameters.",
+      "readonly": true
+    },
+    "isOP": {
+      "type": "bool",
+      "desc": " True for OP parameters.",
+      "readonly": true
+    },
+    "isPulse": {
+      "type": "bool",
+      "desc": " True for pulse parameters.",
+      "readonly": true
+    },
+    "isPython": {
+      "type": "bool",
+      "desc": " True for python parameters.",
+      "readonly": true
+    },
+    "isSequence": {
+      "type": "bool",
+      "desc": " True for sequence header parameters.",
+      "readonly": true
+    },
+    "isString": {
+      "type": "bool",
+      "desc": " True for string parameters.",
+      "readonly": true
+    },
+    "isToggle": {
+      "type": "bool",
+      "desc": " True for toggle parameters.",
+      "readonly": true
+    },
+    "label": {
+      "type": "str",
+      "desc": " Get or set the parameter's label. op('myOperator').parGroup.Custompar.label = 'Translate' Can only be set on Custom Parameters.",
+      "readonly": false
+    },
+    "max": {
+      "type": "Tuple[float, ...]",
+      "desc": " Get or set the parameter's numerical maximum values. The parameter's values will be clamped at that maximum if clampMax = True. Can only be set on Custom Parameters.",
+      "readonly": false
+    },
+    "menuIndex": {
+      "type": "Tuple[int, ...]",
+      "desc": " Get or set a tuple of menu constant values by their indices.",
+      "readonly": false
+    },
+    "menuLabels": {
+      "type": "Tuple[list[str], ...]",
+      "desc": " Get or set a tuple of lists of all possible menu choice labels. In the case of non menu parameters, None(s) are returned. Can only be set on Custom Parameters.",
+      "readonly": false
+    },
+    "menuNames": {
+      "type": "Tuple[list[str], ...]",
+      "desc": " Get or set a tuple of lists of all possible menu choice names. In the case of non menu parameters, None(s) are returned. Can only be set on Custom Parameters.",
+      "readonly": false
+    },
+    "menuSource": {
+      "type": "Tuple[str, ...]",
+      "desc": " Get or set a tuple of expressions that returns objects with .menuItems .menuNames members. This can be used to create a custom menu whose entries dynamically follow that of another menu for example.",
+      "readonly": false
+    },
+    "min": {
+      "type": "Tuple[float, ...]",
+      "desc": " Get or set the parameter's numerical minimum values. The parameter's values will be clamped at that minimum if clampMin = True for the particular Par. Can only be set on Custom Parameters.",
+      "readonly": false
+    },
+    "mode": {
+      "type": "Tuple[ParMode, ...]",
+      "desc": " Get or set the parameter's evaluation modes. op('geo1').parGroup.t.mode = (ParMode.EXPRESSION, ParMode.EXPRESSION, ParMode.EXPRESSION) The modes are one of: ParMode.CONSTANT, ParMode.EXPRESSION, or ParMode.EXPORT, or ParMode.BIND. See Parameter_Dialog#Working_with_Parameter_Modes for more information.",
+      "readonly": false
+    },
+    "name": {
+      "type": "str",
+      "desc": " Get or set the parameter's unique name. op('myOperator').parGroup.Custompar.name = 'Translate' Can only be set on Custom Parameters.",
+      "readonly": false
+    },
+    "baseName": {
+      "type": "str",
+      "desc": " Get or set the parameter's base name. This excludes any sequence prefixes, sequence indices or name suffixes. Can only be set on Custom Parameters.",
+      "readonly": false
+    },
+    "normMax": {
+      "type": "Tuple[float, ...]",
+      "desc": " Get or set the parameter's maximum slider values if the parameter is a numerical slider. Can only be set on Custom Parameters.",
+      "readonly": false
+    },
+    "normMin": {
+      "type": "Tuple[float, ...]",
+      "desc": " Get or set the parameter's minimum slider values if the parameter is a numerical slider. Can only be set on Custom Parameters.",
+      "readonly": false
+    },
+    "normVal": {
+      "type": "Tuple[float, ...]",
+      "desc": " Get or set the parameter's values as a normalized slider position. Can only be set on Custom Parameters.",
+      "readonly": false
+    },
+    "order": {
+      "type": "int",
+      "desc": " Get or set the parameter's position on the parameter page. Can only be set on Custom Parameters.",
+      "readonly": false
+    },
+    "owner": {
+      "type": "OP",
+      "desc": " The OP to which this object belongs.",
+      "readonly": true
+    },
+    "page": {
+      "type": "Page",
+      "desc": " Get or set the parameter page the custom parameter is part of. Can only be set on Custom Parameters.",
+      "readonly": false
+    },
+    "password": {
+      "type": "bool",
+      "desc": " Get or set the parameter's password mode. When True all text is rendered as asterisks. Can only be set on Custom string, int or float parameters. Custom Parameters.",
+      "readonly": false
+    },
+    "prevMode": {
+      "type": "tuple",
+      "desc": " The parameter's previous evaluation modes.",
+      "readonly": true
+    },
+    "readOnly": {
+      "type": "bool",
+      "desc": " Get or set the parameter's read only status. When True the parameter cannot be modified through the UI, only scripting.",
+      "readonly": false
+    },
+    "startSection": {
+      "type": "bool",
+      "desc": " Get or set the parameter's separator status. When True a visible separator is drawn between this parameter and the ones preceding it. Can only be set on Custom Parameters.",
+      "readonly": false
+    },
+    "style": {
+      "type": "str",
+      "desc": " Describes the behavior and contents of the custom parameter. Example 'Float', 'Int', 'Pulse', 'XYZ', etc.",
+      "readonly": true
+    },
+    "subLabel": {
+      "type": "tuple",
+      "desc": " Returns the names of the sub-label.",
+      "readonly": true
+    },
+    "val": {
+      "type": "tuple",
+      "desc": " Get or set the constant values of the parameter only. To get the parameter's current values, regardless of the Parameter Modes (constant, expression, export or bound), use the eval() method described below. op('geo1').parGroup.t.val # the constant values op('geo1').parGroup.t.eval() # the evaluated parameter op('geo1').parGroup.t.val = (1,2,3) op('geo1').parGroup.t = (1,2,3) #equivalent to above, more concise form When setting this member, the parameter will also be placed in constant mode. See mode member below. To set a menu value by its index, use the menuIndex member as described below.",
+      "readonly": false
+    },
+    "valid": {
+      "type": "bool",
+      "desc": " True if the referenced parameter currently exists, False if it has been deleted.",
+      "readonly": true
+    },
+    "index": {
+      "type": "int",
+      "desc": " The parameter's order in the list.",
+      "readonly": true
+    },
+    "sequence": {
+      "type": "Sequence | None",
+      "desc": " The Sequence this parGroup is a part of. None if not in a sequence.",
+      "readonly": true
+    },
+    "sequenceBlock": {
+      "type": "SequenceBlock | None",
+      "desc": " The SequenceBlock this parGroup belongs to. None if not in a sequence.",
+      "readonly": true
+    },
+    "blockIndex": {
+      "type": "int",
+      "desc": " The index of the parGroup within its SequenceBlock. None if not in a sequence.",
+      "readonly": true
+    },
+    "sequenceIndex": {
+      "type": "int",
+      "desc": " The index of the parGroup's SequenceBlock in its Sequence. None if not in a sequence.",
+      "readonly": true
+    },
+    "size": {
+      "type": "int",
+      "desc": " Get or set the parameter's vector size.",
+      "readonly": false
+    },
+    "maxSize": {
+      "type": "int",
+      "desc": " Returns the maximum number of Par elements for this ParGroup",
+      "readonly": true
+    },
+    "defaultSize": {
+      "type": "int",
+      "desc": " Returns the default number of Par elements for this ParGroup.",
+      "readonly": true
+    },
+    "suffixes": {
+      "type": "list",
+      "desc": " Returns a list of suffixes used to name the Par elements of this ParGroup.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "copy": {
+      "signature": "copy(ParGroup)",
+      "desc": " Copy the specified parameter. ParGroup - The parameter to copy.op('geo1').parGroup.t.copy( op('geo2').parGroup.t )"
+    },
+    "destroy": {
+      "signature": "destroy()",
+      "desc": " Destroy the parameter referenced by this ParGroup. An exception will be raised if the parameter has already been destroyed. Only custom and sequential parameters can be destroyed. Destroying a sequential parameter will destroy its entire block. Note: When any parameter is destroyed, any existing parameter objects will be invalid and should be re-fetched."
+    },
+    "eval": {
+      "signature": "eval()",
+      "desc": " Evaluate a parameter group. This value may be derived by the parameter group's constant value, expression, or export, dependent on its mode. a = op('geo1').parGroup.t.eval()"
+    },
+    "evalExport": {
+      "signature": "evalExport()",
+      "desc": " Evaluate the export portions of a parameter, if it contains any. This will ignore any expressions, etc. a = op('geo1').parGroup.t.evalExport()"
+    },
+    "evalExpression": {
+      "signature": "evalExpression()",
+      "desc": " Evaluate the expression portions of a parameter, if it contains any. This will ignore any exports, etc. a = op('geo1').parGroup.t.evalExpression() To evaluate an arbitrary expression string, that is not inside a parameter, see OP.evalExpression."
+    },
+    "evalNorm": {
+      "signature": "evalNorm()",
+      "desc": " Similar to eval() but the returns the normalized slider values."
+    },
+    "evalOPs": {
+      "signature": "evalOPs()",
+      "desc": " Evaluate each parameter as a series of operators. This is useful for a custom parameter that specifies a list of operator paths for example. a = op('base1').parGroup.Paths.evalOPs()"
+    },
+    "pars": {
+      "signature": "pars(pattern)",
+      "desc": " Returns a (possibly empty) list of parameter objects that match the pattern. pattern - Is a string following the Pattern Matching rules, specifying which parameters to return.# translate parameters newlist = op('geo1').parGroup.t.pars('t?')"
+    },
+    "reset": {
+      "signature": "reset()",
+      "desc": " Resets the parameter group to its default state. Returns true if anything was changed. op('geo1').parGroup.t.reset()"
+    },
+    "isSameParGroup": {
+      "signature": "isSameParGroup(parGroup : ParGroup)",
+      "desc": "ParGroup)→ bool: True if the provided parGroup is the same ParGroup on the same operator. Because op('container1').parGroup.x == op('container2').parGroup.x compares values and op('container1').parGroup.x is op('container1').parGroup.x is always False (because of TouchDesigner internals), you must use isParGroup to compare ParGroup objects. Similarly op('container2').par.Myfloat in op('container2').customPars will return unreliable results. parGroup - The ParGroup to compare identity with."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

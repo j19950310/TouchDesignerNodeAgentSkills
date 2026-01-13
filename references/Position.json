@@ -1,0 +1,42 @@
+{
+  "name": "Position",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "x": {
+      "type": "float",
+      "desc": " Gets or sets the X component of the position.",
+      "readonly": false
+    },
+    "y": {
+      "type": "float",
+      "desc": " Gets or sets the Y component of the position.",
+      "readonly": false
+    },
+    "z": {
+      "type": "float",
+      "desc": " Gets or sets the Z component of the position.",
+      "readonly": false
+    }
+  },
+  "methods": {
+    "translate": {
+      "signature": "translate(x, y, z)",
+      "desc": " Translates the position by the specified values. x, y, z - The values to translate by.p.translate(5, 2, 0)"
+    },
+    "scale": {
+      "signature": "scale(x, y, z)",
+      "desc": " Scales each component of the position by the specified values. x, y, z - The values to scale each component of the position by.p.scale(1, 2, 1)"
+    },
+    "copy": {
+      "signature": "copy()",
+      "desc": " Returns a new position that is a copy of the position. newV = v.copy()"
+    },
+    "abs": {
+      "signature": "abs(TDU.Position)",
+      "desc": " Returns a new position with all 3 components being the absolute value of the given position's components. p2 = abs(p1)"
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

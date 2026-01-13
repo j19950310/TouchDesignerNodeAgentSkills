@@ -1,0 +1,15 @@
+{
+  "name": "SequenceCollection",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "owner": {
+      "type": "OP",
+      "desc": " The OP to which this object belongs.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

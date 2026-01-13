@@ -1,0 +1,35 @@
+{
+  "name": "DatexecuteDAT",
+  "inherits": "DAT",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [
+    {
+      "name": "onTableChange",
+      "args": "dat",
+      "desc": ""
+    },
+    {
+      "name": "onRowChange",
+      "args": "dat, rows",
+      "desc": ""
+    },
+    {
+      "name": "onColChange",
+      "args": "dat, cols",
+      "desc": ""
+    },
+    {
+      "name": "onCellChange",
+      "args": "dat, cells, prev",
+      "desc": ""
+    },
+    {
+      "name": "onSizeChange",
+      "args": "dat",
+      "desc": ""
+    }
+  ],
+  "parameters": {}
+}

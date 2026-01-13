@@ -1,0 +1,124 @@
+{
+  "name": "TubeSOP",
+  "inherits": "SOP",
+  "summary": "The Tube SOP generates open or closed tubes, cones, or pyramids along the X, Y or Z axes. It outputs as meshes, polygons or simply a tube Primitive. tubeSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Tube": [
+      {
+        "label": "Primitive Type",
+        "name": "type",
+        "desc": "Select from the following types. For information on the different types, see the Geometry category articles. Using the 'Primitive' primitive type is not recommended when using instancing.\n\nPrimitive prim -Polygon poly -Mesh mesh -NURBS nurbs -Bezier bezier -"
+      },
+      {
+        "label": "Connectivity",
+        "name": "surftype",
+        "desc": "This option is used to select the type of surface, when using a Mesh Primitive Type.\n\nRows rows - Creates horizontal lines.Columns cols - Creates vertical lines.Rows and Columns rowcol - Both Rows and Columns. Looks like Quads in wire frame display, but all polygons are open (if the primitive type is polygon).Triangles triangles - Build the grid with Triangles.Quadrilaterals quads - Generates sides composed of quadrilaterals (default).Alternating Triangles alttriangles - Generates triangles that are opposed; similar to the Triangles option."
+      },
+      {
+        "label": "Orientation",
+        "name": "orient",
+        "desc": "Primary axis of tube (long axis).\n\nX Axis x -Y Axis y -Z Axis z -"
+      },
+      {
+        "label": "Orient Bounds",
+        "name": "orientbounds",
+        "desc": "Available only when an input is connected to the Tube SOP to set bounds for the tube. When Orient Bounds = On it will rotate the geometry to match the orientation of the input SOP used for bounds."
+      },
+      {
+        "label": "Modify Bounds",
+        "name": "modifybounds",
+        "desc": "Enabled only when an input is connected to the Tube SOP to set bounds for the tube. Turn Modify Bounds = On to enable the transform parameters below to further modify the position, scale, radius and height of the bounds."
+      },
+      {
+        "label": "Rotate Order",
+        "name": "rord",
+        "desc": "Sets the order in which the rotations are applied.\n\nRx Ry Rz xyz -Rx Rz Ry xzy -Ry Rx Rz yxz -Ry Rz Rx yzx -Rz Rx Ry zxy -Rz Ry Rx zyx -"
+      },
+      {
+        "label": "Center",
+        "name": "t",
+        "desc": "Location of the tube center from the object origin.\n\nX tx -Y ty -Z tz -"
+      },
+      {
+        "label": "Rotate",
+        "name": "r",
+        "desc": "These three fields rotate the Tube along the X, Y, and Z axes.\n\nRotate rx -Rotate ry -Rotate rz -"
+      },
+      {
+        "label": "Radius",
+        "name": "rad",
+        "desc": "The first field is the radius of the top of the tube and the second field represents the radius of the bottom of the tube.\n\nrad1 -rad2 -"
+      },
+      {
+        "label": "Height",
+        "name": "height",
+        "desc": "The height of the tube."
+      },
+      {
+        "label": "Reverse Anchors",
+        "name": "reverseanchors",
+        "desc": "Invert the direction of anchors."
+      },
+      {
+        "label": "Anchor U",
+        "name": "anchoru",
+        "desc": "Set the point in X about which the geometry is positioned, scaled and rotated."
+      },
+      {
+        "label": "Anchor V",
+        "name": "anchorv",
+        "desc": "Set the point in Y about which the geometry is positioned, scaled and rotated."
+      },
+      {
+        "label": "Anchor W",
+        "name": "anchorw",
+        "desc": "Set the point in Z about which the geometry is positioned, scaled and rotated."
+      },
+      {
+        "label": "Imperfect",
+        "name": "imperfect",
+        "desc": "This option applies only to Bezier and NURBS types. If selected, the tube is an approximated nonrational curve, otherwise it is a perfect rational curve."
+      }
+    ],
+    "Detail": [
+      {
+        "label": "Rows",
+        "name": "rows",
+        "desc": "Number of rows in tube."
+      },
+      {
+        "label": "Columns",
+        "name": "cols",
+        "desc": "Number of columns in tube."
+      },
+      {
+        "label": "U Order",
+        "name": "orderu",
+        "desc": "If a spline surface is selected, it is built at this order for U."
+      },
+      {
+        "label": "V Order",
+        "name": "orderv",
+        "desc": "If a spline surface is selected, it is built at this order for V."
+      },
+      {
+        "label": "End Caps",
+        "name": "cap",
+        "desc": "If selected, it adds faceted end caps to the ends of the tube."
+      },
+      {
+        "label": "Texture Coordinates",
+        "name": "texture",
+        "desc": "Adds UV texture coordinates to the sphere.\n\nOff off - No UV coordinates added to surface.Row & Columns rowcol - Adds vertex UV coordinates."
+      },
+      {
+        "label": "Compute Normals",
+        "name": "normals",
+        "desc": "Checking this option On will compute surface normals."
+      }
+    ]
+  }
+}

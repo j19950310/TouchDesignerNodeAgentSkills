@@ -1,0 +1,25 @@
+{
+  "name": "ProductEntry",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "licenseType": {
+      "type": "int",
+      "desc": " Returns the license type for this product entry on the dongle.",
+      "readonly": true
+    },
+    "updateDate": {
+      "type": "tuple[int, int, int]",
+      "desc": " The date the product entry is valid until. Returns a tuple in the form (YYYY, MM, DD).",
+      "readonly": true
+    },
+    "version": {
+      "type": "str",
+      "desc": " The version of TouchDesigner this dongle product entry is valid for.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

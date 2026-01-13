@@ -1,0 +1,24 @@
+{
+  "name": "Panes",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "current": {
+      "type": "td.Pane",
+      "desc": " The currently selected pane.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "createFloating": {
+      "signature": "createFloating(type=None, name=None, maxWidth=1920, maxHeight=1080, monitorSpanWidth=0.9, monitorSpanHeight=0.9)",
+      "desc": " Return a floating pane. type - (Keyword, Optional) Type of pane created. See Pane for examples. Defaults to Network Editor. name - (Keyword, Optional) Name of the pane. This value can be used to find the pane in ui.panes. maxWidth - (Keyword, Optional) Upper limit on the width of the created window. Specified in pixels. maxHeight - (Keyword, Optional) Upper limit on the height of the created window. Specified in pixels. monitorSpanWidth - (Keyword, Optional) Specifies window width as a portion of the monitor width. monitorSpanHeight - (Keyword, Optional) Specifies window height as a portion of the monitor height.Example p = ui.panes.createFloating(type=PaneType.NETWORKEDITOR, name=\"Output\") p.owner = op('/project1/base1')"
+    },
+    "len": {
+      "signature": "len(Panes)",
+      "desc": " Returns the total number of panes. a = len(ui.panes)"
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

@@ -1,0 +1,215 @@
+{
+  "name": "NoisePOP",
+  "inherits": "POP",
+  "summary": "The Noise POP affects every point with a noise field, which can be thought of as smooth, randomly-rising and falling values in 3D space. By default the Noise POP moves every point's P attribute a distance in X, Y and Z based on the point's position in the noise space. You can visualize the field by sending a Grid POP into a Noise POP. Turn on the toggle parameter Compute Point Normals to see proper shading. The Type menu lets you choose between Simplex, Perlin in 2-4 dimensions. Simplex has the least grid-like field appearance. The Period determines the approximate distance between two peaks in each dimension (if you set Harmonics to 0). Harmonics adds more detail by adding to the field another half-period noise field, and recursively for the number of \"harmonics\". Harmonic Spread is the ratio of period of one applied harmonic to the next. Furthermore the entire noise field can be translated, rotated or scaled via the Transform page. The noise field value averages 0 in X, Y and Z. The Amplitude and Exponent parameters affect the magnitude of the resulting value, and the Offset is added to the resulting noise values. Output attributes - On the Output page, you can output and name the raw noise values to an attribute named Noise by default. Because the Noise Size menu parameter on the Noise page defaults to Scalar, the Noise attribute is a single scalar float. If the Noise Size menu parameter is set to Vector, the Noise attribute is a 3-component float, or 4 if the Parameter Size is set to 4. On the Output page you can also output several math functions that are derived from the noise field, like Gradient and Curl. The Gradient is the rate-of-change of a scalar noise around each point in X Y and Z (aka the \"first order derivative\") and is a float3 named NoiseGradient Curl is an expression of how much the slope twists around each point. A 3D Curl is a float3 named NoiseCurl. A 2D Curl is float2 named NoiseCurl2 If Combine Operation is Add (default) or Multiply, a float3 noise is always applied to P, even though the noise may be set to scalar. With Combine Attribute Scope, the noise can be applied to any scalar or vector attribute (one component to 4 components), and output to any new or existing attribute. With Combine Entity you can instead combine the NoiseCurl with any attribute. With Noise Size set to Vector, changing the Parameters Size to 2, 3 or 4 gives you individual parameter controls of Amplitude, Exponent and Offset per X Y Z W dimension. To animate the noise, put something like absTime.seconds in any of the Translate or Translate 4D parameters on the Transform page. Per-point mapping of parameters - The Noise POP has a Map page, which allows every point to get a different value for Amplitude, Offset, Exponent, Period, Harmonic Spread and Harmonic Gain parameters. In this mechanism, a separate attribute in the input contains values that override (or add to / multiply by) the parameter value. See Mapping POP Attributes to Parameters. See also Random POP. noisePOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Noise": [
+      {
+        "label": "Noise Lookup Attribute",
+        "name": "noiselookupattrib",
+        "desc": "Point input attribute to use when computing the noise."
+      },
+      {
+        "label": "Type",
+        "name": "type",
+        "desc": "Determines the noise type.\n\nPerlin 2D (GPU) perlin2d -Perlin 3D (GPU) perlin3d -Perlin 4D (GPU) perlin4d -Simplex 2D (GPU) simplex2d -Simplex 3D (GPU) simplex3d -Simplex 4D (GPU) simplex4d -"
+      },
+      {
+        "label": "Noise Size",
+        "name": "noisesize",
+        "desc": "Number of noise components to compute.\n\n1 1 -2 2 -3 3 -4 4 -"
+      },
+      {
+        "label": "Seed",
+        "name": "seed",
+        "desc": "Numerical value that initializes the randomization."
+      },
+      {
+        "label": "Period",
+        "name": "period",
+        "desc": "Period (scale) of the noise field."
+      },
+      {
+        "label": "Harmonics",
+        "name": "harmon",
+        "desc": "The number of higher frequency components to layer on top of the base frequency. 0 harmonics give the base shape."
+      },
+      {
+        "label": "Harmonic Spread",
+        "name": "spread",
+        "desc": "The factor by which the frequency of a harmonic increases relative to the previous harmonic."
+      },
+      {
+        "label": "Harmonic Gain",
+        "name": "gain",
+        "desc": "Amplitude of the Harmonics layered on top of the base frequency."
+      },
+      {
+        "label": "Parameter Size",
+        "name": "parsize",
+        "desc": "Number of independent configurable parameter values.\n\n1 1 -2 2 -3 3 -4 4 -"
+      },
+      {
+        "label": "Amplitude",
+        "name": "amp",
+        "desc": "The noise values amplitude (a scale on the values output)."
+      },
+      {
+        "label": "Exponent",
+        "name": "exp",
+        "desc": "Sets the exponent. The internal value is raised by the power of the exponent"
+      },
+      {
+        "label": "Offset",
+        "name": "offset",
+        "desc": "Adds an offset to the resulting value."
+      },
+      {
+        "label": "Attribute Class",
+        "name": "attrclass",
+        "desc": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.\n\nPoint point -Vertex vertex -Primitive primitive -"
+      },
+      {
+        "label": "Group",
+        "name": "group",
+        "desc": "If there are input groups, specifying a group name in this field will cause this POP to act only upon the group specified."
+      }
+    ],
+    "Transform": [
+      {
+        "label": "Transform Order",
+        "name": "xord",
+        "desc": "Sets the overall transform order for the transformations.\n\nScale Rotate Translate srt -Scale Translate Rotate str -Rotate Scale Translate rst -Rotate Translate Scale rts -Translate Scale Rotate tsr -Translate Rotate Scale trs -"
+      },
+      {
+        "label": "Rotate Order",
+        "name": "rord",
+        "desc": "Sets the order of the rotations within the overall transform order.\n\nRx Ry Rz xyz -Rx Rz Ry xzy -Ry Rx Rz yxz -Ry Rz Rx yzx -Rz Rx Ry zxy -Rz Ry Rx zyx -"
+      },
+      {
+        "label": "Translate",
+        "name": "t",
+        "desc": "Translate the points through the noise space.\n\nTranslate tx -Translate ty -Translate tz -"
+      },
+      {
+        "label": "Rotate",
+        "name": "r",
+        "desc": "Rotate the points around the corresponding X, Y and Z axes. Angles are given in degrees.\n\nRotate rx -Rotate ry -Rotate rz -"
+      },
+      {
+        "label": "Scale",
+        "name": "s",
+        "desc": "These three fields scale the Source geometry in the three axes.\n\nScale sx -Scale sy -Scale sz -"
+      },
+      {
+        "label": "Pivot",
+        "name": "p",
+        "desc": "The pivot point for the transform rotates and scales.\n\nPivot px -Pivot py -Pivot pz -"
+      },
+      {
+        "label": "Translate 4D",
+        "name": "t4d",
+        "desc": "Translates the points through the 4th noise dimension."
+      }
+    ],
+    "Output": [
+      {
+        "label": "Noise",
+        "name": "noise",
+        "desc": "Enable the addition of the noise attribute.\n\nNoise noise -Noise Output Attribute Scope noiseoutputattscope - Output attribute scope for the noise, and based on the Noise Size parameter."
+      },
+      {
+        "label": "Gradient",
+        "name": "gradient",
+        "desc": "Whether to output the noise gradient.\n\nGradient gradient -Gradient Output Attribute Scope gradientoutputattrscope - Attribute Scope for the noise gradient output. Gradient is the rate of change of the noise function in X, Y and Z."
+      },
+      {
+        "label": "Curl 3D",
+        "name": "curl3d",
+        "desc": "Whether to output the 3D curl of the noise.\n\nCurl 3D curl3d -Curl 3D Output Attribute Scope curl3doutputattscope - Sets the attribute scope when outputting 3D curl noise"
+      },
+      {
+        "label": "Curl 2D",
+        "name": "curl2d",
+        "desc": "Whether to output the 2D curl of the noise.\n\nCurl 2D curl2d -Curl 2D Output Attribute Scope curl2doutputattscope - Sets the attribute scope when outputting 2D curl noise"
+      },
+      {
+        "label": "Combine Operation",
+        "name": "combineop",
+        "desc": "Specify how to combine the output value with the combine attribute value.\n\nNone none -Add add -Multiply mult -Translate along Normal translatealongnormal -"
+      },
+      {
+        "label": "Combine Entity",
+        "name": "combineentity",
+        "desc": "Specify which computed value to use for the combine operation.\n\nNoise noise -Curl 3D curl3d -Curl 2D curl2d -"
+      },
+      {
+        "label": "Combine Attribute Scope",
+        "name": "combineattrscope",
+        "desc": "Input attribute scope for the combine operation."
+      },
+      {
+        "label": "Output Attribute Scope",
+        "name": "outputattrscope",
+        "desc": "Name of attribute to output (can choose components of attribute), can choose from menu.\n\nP P -N N -Color Color -Color.rgb Color.rgb -Tex Tex -PointScale PointScale -LineWidth LineWidth -"
+      },
+      {
+        "label": "Override Automatic Attribute",
+        "name": "overrideautoattr",
+        "desc": "Whether to override the kind of attribute automatically created based on the POP input and parameters. Allows to specify manually the type and number of components of the new attribute."
+      },
+      {
+        "label": "Attribute Type",
+        "name": "attrtype",
+        "desc": "The output attribute's data type, default float.\n\nfloat float -double double -int int -uint uint -Color color -Color (double) dcolor -Direction dir -Direction (double) ddir -"
+      },
+      {
+        "label": "Components",
+        "name": "attrnumcomps",
+        "desc": "The number of components in the new custom attribute.\n\n1 1 -2 2 -3 3 -4 4 -"
+      },
+      {
+        "label": "Default Value",
+        "name": "attrdefaultval",
+        "desc": "Default values of the output attribute components if they cannot be computed.\n\nDefault Value attrdefaultval0 - Default value(s) of the attribute.Default Value attrdefaultval1 - Default value(s) of the attribute.Default Value attrdefaultval2 - Default value(s) of the attribute.Default Value attrdefaultval3 - Default value(s) of the attribute."
+      },
+      {
+        "label": "Compute Point Normals",
+        "name": "computenormals",
+        "desc": "Whether to compute point normals as a post operation."
+      },
+      {
+        "label": "Mode",
+        "name": "mode",
+        "desc": "Selects the shape of the field.\n\nPerformance performance -Quality quality -"
+      }
+    ],
+    "Map": [
+      {
+        "label": "Mapping",
+        "name": "map",
+        "desc": "Start of Sequential Parameter Blocks for attribute-to-parameter mapping.\n\nOP map0op - Source OP for parameter mapping. The default of _in0 means the input POP.\n\n\n\nElement map0element - The attribute (or component of an attribute) that will be mapped to a parameter per-point.\n\n\n\nParameter map0parm - ⊞ - Parameter on the current POP that will be mapped from the Element (the attribute).\n\nperiod (Period) period -offset (Offset) offset -amp (Amplitude) amp -exp (Exponent) exp -spread (Harmonic Spread) spread -gain (Harmonic Gain) gain -\n\n\n\nCombine Operation map0combineop - ⊞ - Combine operation for attribute value with parameter value.\n\nSet set -Multiply mult -Add add -"
+      }
+    ],
+    "Common": [
+      {
+        "label": "Bypass",
+        "name": "bypass",
+        "desc": "Pass through the first input to the output unchanged."
+      },
+      {
+        "label": "Free Extra GPU Memory",
+        "name": "freeextragpumem",
+        "desc": "Free memory that has accumulated when output memory has grown and shrunk."
+      },
+      {
+        "label": "Delete Input Attributes",
+        "name": "delinputattrs",
+        "desc": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch."
+      }
+    ]
+  }
+}

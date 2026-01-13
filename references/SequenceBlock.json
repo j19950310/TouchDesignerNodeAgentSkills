@@ -1,0 +1,50 @@
+{
+  "name": "SequenceBlock",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "index": {
+      "type": "int",
+      "desc": " The numeric index of the block.",
+      "readonly": true
+    },
+    "owner": {
+      "type": "OP",
+      "desc": " The OP to which this object belongs.",
+      "readonly": true
+    },
+    "par": {
+      "type": "ParCollection",
+      "desc": " An intermediate parameter collection object, from which a specific sequence parameter can be found. Names do not include sequence info prefix. n.seq.Info.blocks[2].par.Tx # raises exception if not found n.seq.Info.blocks[2].parGroup['Tx'] #returns None if not found",
+      "readonly": true
+    },
+    "parGroup": {
+      "type": "ParGroupCollection",
+      "desc": " An intermediate parameter collection object, from which a specific sequence parameter group can be found. Names do not include sequence info prefix. n.seq.Info.blocks[2].par.T # raises exception if not found n.seq.Info.blocks[2].parGroup['T'] #returns None if not found",
+      "readonly": true
+    },
+    "name": {
+      "type": "str",
+      "desc": " Get or set the sequence block name parameter value. This is implemented as a specifically named parameter in each block. The name is also used to identify a block by string via Sequence[<block name>].",
+      "readonly": false
+    },
+    "namePar": {
+      "type": "Par | None",
+      "desc": " The parameter defining the name for this block, or None if there isn't one.",
+      "readonly": true
+    },
+    "sequence": {
+      "type": "Sequence",
+      "desc": " The sequence object this block belongs to.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "destroy": {
+      "signature": "destroy()",
+      "desc": " Destroy the block of parameters."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

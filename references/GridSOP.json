@@ -1,0 +1,97 @@
+{
+  "name": "GridSOP",
+  "inherits": "SOP",
+  "summary": "The Grid SOP allows you to create grids and rectangles using polygons, a mesh, Bzier and NURBS surfaces, or multiple lines using open polygons. gridSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Primitive Type",
+        "name": "type",
+        "desc": "Select from the following types. For information on the different types, see the Geometry Types section. Depending on the primitive type chosen, some SOP options may not apply.\n\nPolygon poly -Mesh mesh -NURBS nurbs -Bezier bezier -"
+      },
+      {
+        "label": "Connectivity",
+        "name": "surftype",
+        "desc": "(Results only viewable for polygons and meshes).\n\nRows rows - Creates horizontal lines.Columns cols - Creates vertical lines.Rows and Columns rowcol - Both Rows and Columns. Looks like Quads in wireframe display, but all polygons are open (if the primitive type is polygon). Compare them in the Model Editor.Triangles triangles - Build the grid with Triangles.Quadrilaterals quads - Generates sides composed of quadrilaterals (default).Alternating Triangles alttriangles - Generates triangles that are opposed; similar to the Triangles option."
+      },
+      {
+        "label": "Orientation",
+        "name": "orient",
+        "desc": "Specifies on which plane the Grid is built.\n\nXY Plane xy -YZ Plane yz -ZX Plane zx -"
+      },
+      {
+        "label": "Modify Bounds",
+        "name": "modifybounds",
+        "desc": "Enabled only when an input is connected to the Grid SOP to set bounds for the grid. Turn Modify Bounds = On to enable the transform parameters below to further modify the position and scale of the bounds."
+      },
+      {
+        "label": "Size",
+        "name": "size",
+        "desc": "The X and Y scale of the grid.\n\nX sizex -Y sizey -"
+      },
+      {
+        "label": "Center",
+        "name": "t",
+        "desc": "Center of grid in X, Y, and Z.\n\nX tx -Y ty -Z tz -"
+      },
+      {
+        "label": "Reverse Anchors",
+        "name": "reverseanchors",
+        "desc": "Invert the direction of anchors."
+      },
+      {
+        "label": "Anchor U",
+        "name": "anchoru",
+        "desc": "Set the point in X about which the geometry is positioned, scaled and rotated."
+      },
+      {
+        "label": "Anchor V",
+        "name": "anchorv",
+        "desc": "Set the point in Y about which the geometry is positioned, scaled and rotated."
+      },
+      {
+        "label": "Rows",
+        "name": "rows",
+        "desc": "The number of rows and columns. Rows are horizontal lines; Columns are vertical lines. Two rows by two columns makes a square or rectangle. For example, one row and two columns makes a single line if Connectivity is set to Rows.\t\nFor NURBS and Bzier surfaces, the Rows & Cols refer to the surface hull construction, and as such, the number of Rows and Cols should not be less than the Order in U or V."
+      },
+      {
+        "label": "Columns",
+        "name": "cols",
+        "desc": "The number of rows and columns. Rows are horizontal lines; Columns are vertical lines. Two rows by two columns makes a square or rectangle. For example, one row and two columns makes a single line if Connectivity is set to Rows.\t\nFor NURBS and Bzier surfaces, the Rows & Cols refer to the surface hull construction, and as such, the number of Rows and Cols should not be less than the Order in U or V."
+      },
+      {
+        "label": "U Order",
+        "name": "orderu",
+        "desc": "U Order Degree of spline basis +1 in the U parametric direction."
+      },
+      {
+        "label": "V Order",
+        "name": "orderv",
+        "desc": "V Order Degree of spline basis +1 in the V parametric direction."
+      },
+      {
+        "label": "End Point Interpolate in U",
+        "name": "interpu",
+        "desc": "End-point interpolate in U Extends the surface to touch the end point in the U direction."
+      },
+      {
+        "label": "End Point Interpolate in V",
+        "name": "interpv",
+        "desc": "End-point interpolate in V Extends the surface to touch the end point in the V direction."
+      },
+      {
+        "label": "Texture Coordinates",
+        "name": "texture",
+        "desc": "This adds uv coordinates to the geometry created by the Grid SOP.\n\nOff off - No uv coordinates added.Row & Columns rowcol - uv coordinates added based on Rows and Columns in the geometry."
+      },
+      {
+        "label": "Compute Normals",
+        "name": "normals",
+        "desc": "Checking this option On will compute surface normals."
+      }
+    ]
+  }
+}

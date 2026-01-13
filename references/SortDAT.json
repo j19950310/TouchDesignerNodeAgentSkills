@@ -1,0 +1,79 @@
+{
+  "name": "SortDAT",
+  "inherits": "DAT",
+  "summary": "The Sort DAT will sort table DAT data by row or column. sortDAT_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Sort": [
+      {
+        "label": "Sort",
+        "name": "sortmethod",
+        "desc": "Determines how the table will be sorted.\n\nRows (Specify Column Name) colname - Sort rows using the column specified under the Name parameter.Rows (Specify Column Index) colindex - Sort rows using the column specified under the Index parameter.Rows (Preserve Input Order) colpreserve - Uses the current ordering of the input. This sorting allows parameters such as Preserve First, Unique Output, and Reverse Output to be applied to the original input.Columns (Specify Row Name) rowname - Sort columns using the row specified under the Name parameter.Columns (Specify Row Index) rowindex - Sort columns using the row specified under the Index parameter.Columns (Preserve Input Order) rowpreserve - Uses the current ordering of the input. This sorting allows parameters such as Preserve First, Unique Output, and Reverse Output to be applied to the original input."
+      },
+      {
+        "label": "Name",
+        "name": "name",
+        "desc": "When using Sort Specify Row/Column Name, specify the name in this parameter. If the sort name does not find a match, the output will be unsorted."
+      },
+      {
+        "label": "Index",
+        "name": "index",
+        "desc": "When using Sort Specify Row/Column Index, specify the index in this parameter. If the sort index is -1 or out of bounds, the output will be unsorted."
+      },
+      {
+        "label": "Order",
+        "name": "order",
+        "desc": "Determines the type of sorting.\n\nAlphabetical alpha - Use alphabetical sorting. Numbers are treated as characters, sorted by their ASCII values.Alphabetical with Numbers alphanum - Use alphanumerical sorting.Numbers nums - Use numerical sorting. Characters are all treated as 0, incoming order is preserved.Random random - Randomly sorts the table, uses random Seed parameter below."
+      },
+      {
+        "label": "Seed",
+        "name": "seed",
+        "desc": "The random seed when Sort Order is set to Random."
+      },
+      {
+        "label": "Ignore Case",
+        "name": "ignorecase",
+        "desc": "Ignores case sensitivity when Sort Order is set to Alphabetical or Alphabetical with Numbers."
+      },
+      {
+        "label": "Preserve First",
+        "name": "preservefirst",
+        "desc": "Does not resort the first row or column (depending if Sort is set to Rows or Columns)."
+      },
+      {
+        "label": "Unique Output",
+        "name": "unique",
+        "desc": "Remove duplicate rows/column entries in the sorted row/column.\n\nOff off -Single Row/Col single -Entire Rows/Cols entire -"
+      },
+      {
+        "label": "Reverse Output",
+        "name": "reverse",
+        "desc": "Reverses the sort order."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Language",
+        "name": "language",
+        "desc": "Select how the DAT decides which script language to operate on.\n\nInput input - The DAT uses the inputs script language.Node node - The DAT uses it's own script language."
+      },
+      {
+        "label": "Edit/View Extension",
+        "name": "extension",
+        "desc": "Select the file extension this DAT should expose to external editors.\n\ndat dat - various common file extensions.frag frag -glsl glsl -html html -md md -py py -rtf rtf -tsv tsv -txt txt -vert vert -xml xml -From Language languageext - pick extension from DATs script language.Custom Extension customext - Specify a custom extension."
+      },
+      {
+        "label": "Custom Extension",
+        "name": "customext",
+        "desc": "Specifiy the custom extension."
+      },
+      {
+        "label": "Word Wrap",
+        "name": "wordwrap",
+        "desc": "Enable Word Wrap for Node Display.\n\nInput input - The DAT uses the inputs setting.On on - Turn on Word Wrap.Off off - Turn off Word Wrap."
+      }
+    ]
+  }
+}

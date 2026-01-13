@@ -1,0 +1,15 @@
+{
+  "name": "VideostreamoutTOP",
+  "inherits": "TOP",
+  "summary": "",
+  "members": {
+    "streamURL": {
+      "type": "str",
+      "desc": " The URL to connect to this operator's stream.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

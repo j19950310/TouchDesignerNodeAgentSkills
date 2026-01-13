@@ -1,0 +1,70 @@
+{
+  "name": "Camera",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "dir": {
+      "type": "tdu.Position",
+      "desc": " Get or set the direction of the camera as a vector that points towards the target. Up is considered to be (0,1,0).",
+      "readonly": false
+    },
+    "pivot": {
+      "type": "tdu.Position",
+      "desc": " Get or set the 3D point in space where the camera will pivot around or towards.",
+      "readonly": false
+    },
+    "position": {
+      "type": "tdu.Position",
+      "desc": " Get or set the 3D point in space where the camera is located.",
+      "readonly": false
+    }
+  },
+  "methods": {
+    "blendCamera": {
+      "signature": "blendCamera(targetCamera, blendFactor)",
+      "desc": " Returns a camera that is blended with the given camera using the blendFactor. The camera position is blended using linear interpolation, while the rotation is blended using spherical linear interpolation. targetCamera - A second camera that is the blend target. blendfactor - A blend value between 0 and 1.\""
+    },
+    "dolly": {
+      "signature": "dolly()",
+      "desc": " Move the camera away or towards the pivot point."
+    },
+    "frameBounds": {
+      "signature": "frameBounds()",
+      "desc": " Set the camera to frame the given bounding box. Returns the width of the framed scene that can be used when setting up orthographic projections."
+    },
+    "look": {
+      "signature": "look()",
+      "desc": " Pivot the camera around its position."
+    },
+    "move3D": {
+      "signature": "move3D()",
+      "desc": " Move the camera using data from a 3D mouse."
+    },
+    "pan": {
+      "signature": "pan()",
+      "desc": " Pan the camera in a 2D plane facing the pivot point."
+    },
+    "setTransform": {
+      "signature": "setTransform()",
+      "desc": " Set the camera view matrix."
+    },
+    "track": {
+      "signature": "track()",
+      "desc": " Move the camera up/down in the Y-Axis or left/right."
+    },
+    "transform": {
+      "signature": "transform()",
+      "desc": " Get the camera view matrix."
+    },
+    "tumble": {
+      "signature": "tumble()",
+      "desc": " Rotate the camera around the pivot point."
+    },
+    "walk": {
+      "signature": "walk()",
+      "desc": " Move the camera forward/back along in the ZX plane and rotate around its position."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

@@ -1,0 +1,50 @@
+{
+  "name": "ProgressiveUnloader",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "active": {
+      "type": "bool",
+      "desc": " Returns true if progressive unloading is underway",
+      "readonly": true
+    },
+    "remainingNodes": {
+      "type": "float",
+      "desc": " Returns the remaining nodes to be unloaded. Returns 0 if progressiveUnload() has not been called at all for this component",
+      "readonly": true
+    },
+    "nodesUnloaded": {
+      "type": "float",
+      "desc": " Returns the number of unloaded nodes. Returns 0 if progressiveUnload() has not been called at all for this component",
+      "readonly": true
+    },
+    "lastFrameUnloadTime": {
+      "type": "float",
+      "desc": " Returns the unload time (in milliseconds) of the latest frame. Returns 0 if progressiveUnload() has not been called at all for this component",
+      "readonly": true
+    },
+    "averageFrameUnloadTime": {
+      "type": "float",
+      "desc": " Returns the average unload time (in milliseconds) across all previous frames. Returns nan if progressiveUnload() has not been called at all for this component",
+      "readonly": true
+    },
+    "gpuMemUnloaded": {
+      "type": "float",
+      "desc": " Returns the total gpuMemory (in MB) that has been unloaded. Returns 0 if progressiveUnload() has not been called at all for this component",
+      "readonly": true
+    },
+    "elapsedFrames": {
+      "type": "float",
+      "desc": " Returns the elapsed frames since progressive unloading started. Returns 0 if progressiveUnload() has not been called at all for this component",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "kill": {
+      "signature": "kill()",
+      "desc": " Terminate the progressive unloading operation."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

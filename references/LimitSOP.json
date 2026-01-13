@@ -1,0 +1,186 @@
+{
+  "name": "LimitSOP",
+  "inherits": "SOP",
+  "summary": "The Limit SOP creates geometry from samples fed to it by CHOPs. It creates geometry at every point in the sample. Different types of geometry can be created using the Output Type parameter on the Channels Page. limitSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Channels": [
+      {
+        "label": "CHOP",
+        "name": "chop",
+        "desc": "Specifies which CHOP Network / CHOP contains the sample data to fetch."
+      },
+      {
+        "label": "Rotate Order",
+        "name": "rord",
+        "desc": "Specifies the order in which the Rotate Channel X / Y / Z channels are applied.\n\nRx Ry Rz xyz -Rx Rz Ry xzy -Ry Rx Rz yxz -Ry Rz Rx yzx -Rz Rx Ry zxy -Rz Ry Rx zyx -"
+      },
+      {
+        "label": "X Channel",
+        "name": "chanx",
+        "desc": "Channels used to specify the point's positions, tx."
+      },
+      {
+        "label": "Y Channel",
+        "name": "chany",
+        "desc": "Channels used to specify the point's positions, ty."
+      },
+      {
+        "label": "Z Channel",
+        "name": "chanz",
+        "desc": "Channels used to specify the point's positions, tz."
+      },
+      {
+        "label": "Rotate Channel X",
+        "name": "chanrx",
+        "desc": "Channels used to specify the rotational data of the geomtery created at each point. Only used when Output Type is \"Polygon at Each Point\" or \"Primitive Circle at Each Point\"."
+      },
+      {
+        "label": "Rotate Channel Y",
+        "name": "chanry",
+        "desc": "Channels used to specify the rotational data of the geomtery created at each point. Only used when Output Type is \"Polygon at Each Point\" or \"Primitive Circle at Each Point\"."
+      },
+      {
+        "label": "Rotate Channel Z",
+        "name": "chanrz",
+        "desc": "Channels used to specify the rotational data of the geomtery created at each point. Only used when Output Type is \"Polygon at Each Point\" or \"Primitive Circle at Each Point\"."
+      },
+      {
+        "label": "Radius Channel",
+        "name": "chanrad",
+        "desc": "Uniformly controls the radius of the geometry created at each point. The Radius channels are multiplied with the Radius parameter on the Output Page."
+      },
+      {
+        "label": "Radius Channel X",
+        "name": "chanradx",
+        "desc": "Channels that control the radius on the respective axis. The Radius channels are multiplied with the Radius parameter on the Output Page."
+      },
+      {
+        "label": "Radius Channel Y",
+        "name": "chanrady",
+        "desc": "Channels that control the radius on the respective axis. The Radius channels are multiplied with the Radius parameter on the Output Page."
+      },
+      {
+        "label": "Radius Channel Z",
+        "name": "chanradz",
+        "desc": "Channels that control the radius on the respective axis. The Radius channels are multiplied with the Radius parameter on the Output Page."
+      },
+      {
+        "label": "Alpha Channel",
+        "name": "chanalpha",
+        "desc": "Controls the point alpha, giving you alpha control of any geometry created at those points.\t\nNote: If using a Copy SOP, turn on the Use Template Point Attributes option in the Copy SOP's Attributes Page to allow the geometry to inherit the point attributes."
+      },
+      {
+        "label": "Red Channel",
+        "name": "chanr",
+        "desc": "These channels control the point color, or the color of any geometry created at those points."
+      },
+      {
+        "label": "Green Channel",
+        "name": "chang",
+        "desc": "These channels control the point color, or the color of any geometry created at those points."
+      },
+      {
+        "label": "Blue Channel",
+        "name": "chanb",
+        "desc": "These channels control the point color, or the color of any geometry created at those points."
+      },
+      {
+        "label": "Texture W",
+        "name": "texturew",
+        "desc": "Controls the w texture-offset for the point(s) This is most often used as a frame-offset or time-offset, expressed in # of frames from the current frame or frame 1 of an image sequence."
+      }
+    ],
+    "Custom": [
+      {
+        "label": "Custom Attribute",
+        "name": "customattr",
+        "desc": "Sequence of custom attributes to be added to the geometry created.\n\nName customattr0name - Specify the name of the custom attribute, for example pscale, age, or any custom name.\n\n\n\nChannel Zero customattr0chan0 - Select which channel to assign to the [0] index of the attribute. ie. pscale[0]\n\n\n\nChannel One customattr0chan1 - Select which channel to assign to the [1] index of the attribute. ie. pscale[1]\n\n\n\nChannel Two customattr0chan2 - Select which channel to assign to the [2] index of the attribute. ie. pscale[2]\n\n\n\nChannel Three customattr0chan3 - Select which channel to assign to the [3] index of the attribute. ie. pscale[3]"
+      }
+    ],
+    "Output": [
+      {
+        "label": "Output Type",
+        "name": "output",
+        "desc": "The type of geometry the Limit SOP produces from its sample data.\n\nPolygonal Line line - Creates a point for each sample and connects them with a polygonal line.Polygon at Each Point polys - Places a polygon at each sample point. Number of points in polygon defined by Divisions.Primitive Circle at Each Point circles - Places a primitive circle at each sample point.Sphere at Each Point spheres - Places a primitive sphere at each smaple point.Poly Sphere at Each Point polyspheres - Places a polygonal sphere at each sample point. Sphere's frequency defined by Divisions.Tubes tubes - Creates a tube down the path. Tubes cross-section defined by Divisions.Strips strips - Creates a strip down the path. Number of points in strip defined by Divisions."
+      },
+      {
+        "label": "Divisions",
+        "name": "divisions",
+        "desc": "Only works on the following Output Types.\t\nPolygon at Each Point - Number of points per polygon.\nPoly Sphere at Each Point - Frequency of each Polygonal Sphere.\nTubes - Number of points in cross-section of the tube.\nStrips - Number of points in cross-section of the strip."
+      },
+      {
+        "label": "Radius",
+        "name": "rad",
+        "desc": "Radius of geometry created. Disabled for \"Polygonal Line\"."
+      },
+      {
+        "label": "Smooth Flip",
+        "name": "flipsmooth",
+        "desc": "Dynamically controls the twist of each instance of geometry on a series of points to avoid frame-by-frame flipping, which can sometimes occur when geometry is oriented along a path."
+      },
+      {
+        "label": "Limit",
+        "name": "dolimit",
+        "desc": "Creates a bounding box for the position of the output geometry. Drop down menu determines behavior when outside bounded region.\n\nOff off - Bounding region off.Clamp clamp - Clamps position to specified value.Loop loop - Loops position between bounded region.Zigzag zigzag - Zigzags position back and forth between bounded region."
+      },
+      {
+        "label": "X Limit",
+        "name": "xlimit",
+        "desc": "Parameters to set edges of bounding region when Limit is active.\n\nxlimitmin -xlimitmax -"
+      },
+      {
+        "label": "Y Limit",
+        "name": "ylimit",
+        "desc": "Parameters to set edges of bounding region when Limit is active.\n\nylimitmin -ylimitmax -"
+      },
+      {
+        "label": "Z Limit",
+        "name": "zlimit",
+        "desc": "Parameters to set edges of bounding region when Limit is active.\n\nzlimitmin -zlimitmax -"
+      },
+      {
+        "label": "Apply Texture",
+        "name": "texture",
+        "desc": "Applys u, v, and w texture coordinates to the created geometry."
+      },
+      {
+        "label": "Scale",
+        "name": "texscale",
+        "desc": "Scales the texture coordinates a specific amount.\n\ntexscale1 -texscale2 -"
+      },
+      {
+        "label": "Offset",
+        "name": "texoffset",
+        "desc": "Offsets the texture coordinates a specific amount.\n\ntexoffset1 -texoffset2 -"
+      },
+      {
+        "label": "Orient to Path",
+        "name": "orient",
+        "desc": "If this option is selected, the object will be oriented along the path. To see what the path looks like, change the Output Type to \"Polygonal Line\". When the Output Type is \"Polygon/Primitive Circle at Each Point\", the positive Z axis of each object will be pointing down the path. When the Output Type is \"Tubes/Strips\" then the cross-section of the geometry created will be pointing down the path."
+      },
+      {
+        "label": "Lookat Object",
+        "name": "lookat",
+        "desc": "Orient to Path must be checked for Lookat Object to have any effect. This allows you to orient your geometry by naming the object you would like it to Look At, or point to. Once you have designated this object to look at, it will continue to face that object, even if you move it. The Look At parameter points the each piece of geometry at the other object's origin individually."
+      },
+      {
+        "label": "Rotate Polys",
+        "name": "dorotate",
+        "desc": "Rotate the geometry at each point using the Rotate parameter (below). Only works for Output Type is \"Polygon/Primitive Circle at Each Point\".\n\nOff off - Do not rotate polys. Rotate parameter is greyed out.On on - Add value of Rotate to polys equally.Cumulative cum - Add value of Rotate to polys cumulatively (ie. increasing with each poly)."
+      },
+      {
+        "label": "Rotate",
+        "name": "rotate",
+        "desc": "Rotation channels rx, ry, and rz for Rotate Polys parameter.\n\nX rotatex -Y rotatey -Z rotatez -"
+      },
+      {
+        "label": "Compute Normals",
+        "name": "normals",
+        "desc": "Computes normals for the geometry created."
+      }
+    ]
+  }
+}

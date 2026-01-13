@@ -1,0 +1,30 @@
+{
+  "name": "DattoCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {
+    "inputCell": {
+      "type": "Cell",
+      "desc": " The current input cell being evaluated. From the cell you can get its row, column and value. e.g. me.inputCell.val or use the specific members listed below.",
+      "readonly": true
+    },
+    "inputCol": {
+      "type": "int",
+      "desc": " The current input colunn being evaluated.",
+      "readonly": true
+    },
+    "inputRow": {
+      "type": "int",
+      "desc": " The current input row being evaluated.",
+      "readonly": true
+    },
+    "inputTable": {
+      "type": "OP",
+      "desc": " The current input DAT being evaluated.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

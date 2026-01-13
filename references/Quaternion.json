@@ -1,0 +1,87 @@
+{
+  "name": "Quaternion",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "x": {
+      "type": "float",
+      "desc": " Get or set the x component of the quaternion.",
+      "readonly": false
+    },
+    "y": {
+      "type": "float",
+      "desc": " Get or set the y component of the quaternion.",
+      "readonly": false
+    },
+    "z": {
+      "type": "float",
+      "desc": " Get or set the z component of the quaternion.",
+      "readonly": false
+    },
+    "w": {
+      "type": "float",
+      "desc": " Get or set the w component of the quaternion.",
+      "readonly": false
+    }
+  },
+  "methods": {
+    "lerp": {
+      "signature": "lerp(q2, factor)",
+      "desc": " Returns the linear interpolation of the quaternion with another quaternion and an interpolation factor. The quaternion argument can be anything from which a quaternion can be derived ie. (x,y,z,w), Matrix, etc. The interpolation factor must be between 0 and 1. q3 = q.lerp(q2, factor)"
+    },
+    "length": {
+      "signature": "length()",
+      "desc": " Returns the length of the quaternion. l = q.length()"
+    },
+    "cross": {
+      "signature": "cross(q2)",
+      "desc": " Returns the cross product of the quaternion and argument. The quaternion argument can be anything from which a quaternion can be derived ie. (x,y,z,w), Matrix, etc. l = q.cross(q2)"
+    },
+    "rotate": {
+      "signature": "rotate(vec)",
+      "desc": " Rotates a vector using the current quaternion. Returns a new vector. v2 = q.rotate(v1)"
+    },
+    "slerp": {
+      "signature": "slerp(q2, factor)",
+      "desc": " Returns the spherical interpolation of the quaternion with another quaternion and an interpolation factor. The quaternion argument can be anything from which a quaternion can be derived ie. (x,y,z,w), Matrix, etc. q3 = q.slerp(q2, factor)"
+    },
+    "eulerAngles": {
+      "signature": "eulerAngles(order='xyz')",
+      "desc": " Returns euler angles in degrees as a tuple (i.e. pitch as x, yaw as y, roll as z) from current quaternion and a rotation order. The 'order' argument can be set to any valid rotation order which by default is set to 'xyz'. r = q.eulerAngles(order='xyz')"
+    },
+    "fromEuler": {
+      "signature": "fromEuler(order='xyz')",
+      "desc": " Returns and set the current quaternion from euler angles in degrees as a 3 inputs argument (i.e. pitch as x, yaw as y, roll as z). The 'order' argument can be set to any valid rotation order which by default is set to 'xyz'. r = q.fromEuler(order='xyz')"
+    },
+    "axis": {
+      "signature": "axis()",
+      "desc": " Returns the rotation axis vector of the quaternion. v = q.axis()"
+    },
+    "dot": {
+      "signature": "dot(q2)",
+      "desc": " Returns the dot product of the quaternion and the argument. The quaternion argument can be anything from which a quaternion can be derived ie. (x,y,z,w), Matrix, etc. l = q.dot(q2)"
+    },
+    "exp": {
+      "signature": "exp()",
+      "desc": " Returns the exponential of the quaternion as a new quaternion. q2 = q.exp()"
+    },
+    "copy": {
+      "signature": "copy()",
+      "desc": " Creates a copy of the quaternion with separate values."
+    },
+    "log": {
+      "signature": "log()",
+      "desc": " Returns the natural logarithm of the current quaternion as a new quaternion. l = q.log()"
+    },
+    "inverse": {
+      "signature": "inverse()",
+      "desc": " Invert the quaternion in place. q.inverse()"
+    },
+    "angle": {
+      "signature": "angle()",
+      "desc": " Returns the rotation angle (in degrees) of the quaternion. a = q.angle()"
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

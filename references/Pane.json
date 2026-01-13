@@ -1,0 +1,98 @@
+{
+  "name": "Pane",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "owner": {
+      "type": "COMP",
+      "desc": " Get or set the component this pane points to.",
+      "readonly": false
+    },
+    "id": {
+      "type": "int",
+      "desc": " A unique numeric identifier.",
+      "readonly": true
+    },
+    "link": {
+      "type": "int",
+      "desc": " Get or set the numeric link index.",
+      "readonly": false
+    },
+    "enable": {
+      "type": "bool",
+      "desc": " Get or set mouse and keyboard interactivity on the pane.",
+      "readonly": false
+    },
+    "maximize": {
+      "type": "bool",
+      "desc": " Enable or disable the pane maximize state.",
+      "readonly": false
+    },
+    "name": {
+      "type": "str",
+      "desc": " Get or set the pane name.",
+      "readonly": false
+    },
+    "ratio": {
+      "type": "float",
+      "desc": " Get or set the split proportion of the pane, if the pane was previously split.",
+      "readonly": false
+    },
+    "bottomLeft": {
+      "type": "Coords",
+      "desc": " The coordinates of the bottom left corner, expressed as both x/y and u/v in a named tuple.",
+      "readonly": true
+    },
+    "topRight": {
+      "type": "Coords",
+      "desc": " The coordinates of the top right corner, expressed as both x/y and u/v in a named tuple.",
+      "readonly": true
+    },
+    "open": {
+      "type": "bool",
+      "desc": " Returns True if the Pane is currently open.",
+      "readonly": true
+    },
+    "type": {
+      "type": "PaneType",
+      "desc": " The enumerated type of the pane. Example: NetworkEditor. The enumeration is called PaneType and consists of: PaneType.NETWORKEDITOR PaneType.PANEL PaneType.GEOMETRYVIEWER PaneType.TOPVIEWER PaneType.CHOPVIEWER PaneType.ANIMATIONEDITOR PaneType.PARAMETERS PaneType.TEXTPORT",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "changeType": {
+      "signature": "changeType(paneType)",
+      "desc": " Change the pane to the specified type. Will return a new Pane object that represents the Pane. After being called, the current Pane instance will no longer be valid. paneType - The type of pane to change this pane to.p = ui.panes[0] p = p.changeType(PaneType.TOPVIEWER) # note: must re-assign p to new object."
+    },
+    "close": {
+      "signature": "close()",
+      "desc": " Close the pane."
+    },
+    "floatingCopy": {
+      "signature": "floatingCopy()",
+      "desc": " Return a floating copy of the pane."
+    },
+    "splitBottom": {
+      "signature": "splitBottom()",
+      "desc": " Split the bottom portion of the pane into a new pane."
+    },
+    "splitLeft": {
+      "signature": "splitLeft()",
+      "desc": " Split the left portion of the pane into a new pane."
+    },
+    "splitRight": {
+      "signature": "splitRight()",
+      "desc": " Split the right portion of the pane into a new pane."
+    },
+    "splitTop": {
+      "signature": "splitTop()",
+      "desc": " Split the top portion of the pane into a new pane."
+    },
+    "tearAway": {
+      "signature": "tearAway()",
+      "desc": " Detach the pane into a floating window. Returns True if successful."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

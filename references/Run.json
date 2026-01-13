@@ -1,0 +1,60 @@
+{
+  "name": "Run",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "active": {
+      "type": "bool",
+      "desc": " Get or set whether or not this script will execute once its target frame is reached.",
+      "readonly": false
+    },
+    "group": {
+      "type": "str",
+      "desc": " Get or set the group label associated with this script.",
+      "readonly": false
+    },
+    "isCell": {
+      "type": "bool",
+      "desc": " Returns true when the source is a cell, from a Cell.run() call.",
+      "readonly": true
+    },
+    "isDAT": {
+      "type": "bool",
+      "desc": " Returns true when the source is a DAT, from a DAT.run() call.",
+      "readonly": true
+    },
+    "isString": {
+      "type": "bool",
+      "desc": " Returns true when the source is a string, from a td module run() call",
+      "readonly": true
+    },
+    "path": {
+      "type": "OP",
+      "desc": " The operator location from which this script will execute.",
+      "readonly": true
+    },
+    "remainingFrames": {
+      "type": "int",
+      "desc": " Get or set the remaining number of frames before the execution will occur.",
+      "readonly": false
+    },
+    "remainingMilliseconds": {
+      "type": "int",
+      "desc": " Get or set the remaining number of milliseconds before the execution will occur.",
+      "readonly": false
+    },
+    "source": {
+      "type": "DAT | Cell | str",
+      "desc": " The source of the run. It will be either a DAT, cell, or string.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "kill": {
+      "signature": "kill()",
+      "desc": " Kill this run before it executes, and remove it from the global runs list, located in the td Module."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

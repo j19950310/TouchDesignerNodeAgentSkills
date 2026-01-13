@@ -1,0 +1,9 @@
+{
+  "name": "CplusplusSOP",
+  "inherits": "SOP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

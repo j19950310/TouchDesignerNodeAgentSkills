@@ -1,0 +1,238 @@
+{
+  "name": "UI",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "clipboard": {
+      "type": "str",
+      "desc": " Get or set the operating system clipboard text contents.",
+      "readonly": false
+    },
+    "colors": {
+      "type": "Colors",
+      "desc": " Access to the application colors.",
+      "readonly": true
+    },
+    "dpiBiCubicFilter": {
+      "type": "bool",
+      "desc": " Get or set the global DPI scale filtering mode of TouchDesigner windows. True means bi-cubic, False means linear.",
+      "readonly": false
+    },
+    "masterVolume": {
+      "type": "float",
+      "desc": " Get or set the master audio output volume. A value of 0 is no output, while a value of 1 is full output.",
+      "readonly": false
+    },
+    "options": {
+      "type": "Options",
+      "desc": " Access to the application options.",
+      "readonly": true
+    },
+    "panes": {
+      "type": "Panes",
+      "desc": " Access to the set of all panes.",
+      "readonly": true
+    },
+    "performMode": {
+      "type": "bool",
+      "desc": " Get or set Perform Mode. Set to True to go into Perform Mode, False to go into Designer Mode.",
+      "readonly": false
+    },
+    "preferences": {
+      "type": "Preferences",
+      "desc": " Access to the application preferences, which can also be access through the Preferences Dialog.",
+      "readonly": true
+    },
+    "redrawMainWindow": {
+      "type": "bool",
+      "desc": " Get or set whether the main window should redraw. The main window is either the main network editor, or the perform window.",
+      "readonly": false
+    },
+    "rolloverOp": {
+      "type": "OP | None",
+      "desc": " Operator currently under the mouse in a network editor.",
+      "readonly": true
+    },
+    "rolloverPar": {
+      "type": "Par | None",
+      "desc": " Parameter currently under the mouse in a parameter dialog.",
+      "readonly": true
+    },
+    "rolloverParGroup": {
+      "type": "ParGroup | None",
+      "desc": " ParGroup currently under the mouse in a parameter dialog.",
+      "readonly": true
+    },
+    "rolloverPanel": {
+      "type": "PanelCOMP | None",
+      "desc": " returns the panel currently under the mouse.",
+      "readonly": true
+    },
+    "rolloverPage": {
+      "type": "Page | None",
+      "desc": " returns the Page currently under the mouse in a parameter dialog.",
+      "readonly": true
+    },
+    "rollover": {
+      "type": "Par | ParGroup | Page | OP | PanelCOMP | None",
+      "desc": " combines the other rollover members into one test, reporting the TD object under the mouse. Because there is some overlap, priority is in the following order: Par | ParGroup | Page | OP | Panel. Note: Panel and OP tests both return a PanelCOMP, so to tell the difference between rolling over a PanelCOMP operator in a network and rolling over an active Panel, you may have to use the specific rolloverPanel or rolloverOP methods.",
+      "readonly": true
+    },
+    "lastChopChannelSelected": {
+      "type": "Channel",
+      "desc": " Last CHOP channel selected via mouse.",
+      "readonly": true
+    },
+    "showPaletteBrowser": {
+      "type": "bool",
+      "desc": " Get or set display of the palette browser.",
+      "readonly": false
+    },
+    "status": {
+      "type": "str",
+      "desc": " Get or set the status message. ui.status = 'Operation Complete'",
+      "readonly": false
+    },
+    "undo": {
+      "type": "Undo",
+      "desc": " The Undo object, which provides access to application undo functions.",
+      "readonly": true
+    },
+    "windowWidth": {
+      "type": "int",
+      "desc": " Get the app window width.",
+      "readonly": true
+    },
+    "windowHeight": {
+      "type": "int",
+      "desc": " Get the app window height.",
+      "readonly": true
+    },
+    "windowX": {
+      "type": "int",
+      "desc": " Get the app window X position.",
+      "readonly": true
+    },
+    "windowY": {
+      "type": "int",
+      "desc": " Get the app window Y position.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "copyOPs": {
+      "signature": "copyOPs(listOfOPs)",
+      "desc": " Copy a list of operators to the operator clipboard. All operators must be children of the same component. listOfOPs - A list containing one or more OPs to be copied.ui.copyOPs( op('geo1').selected )"
+    },
+    "pasteOPs": {
+      "signature": "pasteOPs(COMP, x=None, y=None)",
+      "desc": " Copy the contents of the operator clipboard into the specified component. COMP - The destination to receive the operators. x - Optional network coordinates at which to paste the operators. y - see xl = ui.pasteOPs( op('geo2') )"
+    },
+    "messageBox": {
+      "signature": "messageBox(title, message, buttons=['Ok'])",
+      "desc": " This method will open a message dialog box with the specified message. Returns the index of the button clicked. title - Specifies the window title. message - Specifies the content of the dialog. buttons - (Keyword, Optional) Specifies a list button labels to show in the dialog.# basic usage ui.messageBox('Warning', 'Have a nice day.') # specify options and report result a = ui.messageBox('Please select:', 'Buttons:', buttons=['a', 'b', 'c']) ui.messageBox('Results', 'You selected item: ' + str(a)) # pick a node from their paths ui.messageBox('Please select:', 'Nodes:', buttons=parent().children) # pick a node from their first names (list comprehension) ui.messageBox('Please select:', 'Nodes:', buttons=[x.name for x in parent().children]) # pick a cell ui.messageBox('Please select:', 'Cells:', buttons=op('table1').cells('*','*'))"
+    },
+    "refresh": {
+      "signature": "refresh()",
+      "desc": " Update and redraw all viewports, nodes, UI elements etc immediately. This update is otherwise done once per frame at the end of all script executions. For example, if the current frame is manually changed during a script, a call to refresh will cause all dependent data to update immediately. for i in range(100): ui.status = str(i) ui.refresh()"
+    },
+    "chooseFile": {
+      "signature": "chooseFile(load=True, start=None, fileTypes=None, title=None, asExpression=False)",
+      "desc": " Open a dialog box for loading or saving a file. Returns the filename selected or None if the dialog is cancelled. load - (Keyword, Optional) If set to True, the dialog will be a Load dialog, otherwise it's a Save dialog. start - (Keyword, Optional) If provided, specifies an initial folder location and/or filename selection. fileTypes - (Keyword, Optional) If provided, specifies a list of file extensions that can be used as filters. Otherwise '*.*' is the only filter. asExpression - (Keyword, Optional) If set to true, the results are provided as an expression, suitable for a Parameter expression or as input to an eval() call. App Class member constants such as samplesFolder may be included in the result. title (Keyword, Optional) If provided, will override the default window title.a = ui.chooseFile(start='python_examples.toe', fileTypes=['toe'], title='Select a toe') # specify extension a = ui.chooseFile(fileTypes=tdu.fileTypes['image'], title='Select an image') # any support image extension path = ui.chooseFile(load=False,fileTypes=['txt'],title='Save table as:') if (path): op('table1').save(path)"
+    },
+    "chooseFolder": {
+      "signature": "chooseFolder(title='Select Folder', start=None, asExpression=False)",
+      "desc": " Open a dialog box for selecting a folder. Returns the folder selected or None if the dialog is cancelled. title - (Keyword, Optional) If provided, specifies the window title. start - (Keyword, Optional) If provided, specifies an initial folder location and/or filename selection. asExpression - (Keyword, Optional) If set to true, the results are provided as an expression, suitable for a Parameter expression or as input to an eval() call. App Class member constants such as samplesFolder may be included in the result.a = ui.chooseFolder() a = ui.chooseFolder(title='Select a folder location.')"
+    },
+    "viewFile": {
+      "signature": "viewFile(URL_or_path, showInFolder=False)",
+      "desc": " View a URL or file in the default external application. You can use ui.viewFile() to open a folder/directory in Windows Explorer or macOS Finder. URL_or_path - URL or path to launch.a = ui.viewFile('output.txt') showInFolder - Show file as selected in Explorer or macOS Finder instead of launching an external application.a = ui.viewFile('output.txt', showInFolder=True)"
+    },
+    "openBeat": {
+      "signature": "openBeat()",
+      "desc": " Open the Beat Dialog."
+    },
+    "openBookmarks": {
+      "signature": "openBookmarks()",
+      "desc": " Open the Bookmarks Dialog."
+    },
+    "openCOMPEditor": {
+      "signature": "openCOMPEditor(path)",
+      "desc": " Open component editor for the specific operator. path - Specifies the path to the operator. An OP can be passed in as well."
+    },
+    "openConsole": {
+      "signature": "openConsole()",
+      "desc": " Open the Console Window."
+    },
+    "openDialogHelp": {
+      "signature": "openDialogHelp(title)",
+      "desc": " Open help page for the specific dialog. title - Specifies the help page to open.ui.openDialogHelp('Window Placement Dialog')"
+    },
+    "openErrors": {
+      "signature": "openErrors()",
+      "desc": " Open the Errors Dialog."
+    },
+    "openExplorer": {
+      "signature": "openExplorer()",
+      "desc": " Open an Explorer window."
+    },
+    "openExportMovie": {
+      "signature": "openExportMovie(path)",
+      "desc": " Open the Export Movie Dialog. path - Specifies the operator content to export, optional.ui.openExportMovie('/project1/out1')"
+    },
+    "openImportFile": {
+      "signature": "openImportFile()",
+      "desc": " Open the Import File Dialog."
+    },
+    "openKeyManager": {
+      "signature": "openKeyManager()",
+      "desc": " Open the Key Manager Dialog."
+    },
+    "openMIDIDeviceMapper": {
+      "signature": "openMIDIDeviceMapper()",
+      "desc": " Open the MIDI Device Mapper Dialog."
+    },
+    "openNewProject": {
+      "signature": "openNewProject()",
+      "desc": " Open the New Project Dialog."
+    },
+    "openOperatorSnippets": {
+      "signature": "openOperatorSnippets(family=None, type=None, example=None)",
+      "desc": " Open the Operator Snippets window."
+    },
+    "openPaletteBrowser": {
+      "signature": "openPaletteBrowser()",
+      "desc": " Open the Palette."
+    },
+    "openPerformanceMonitor": {
+      "signature": "openPerformanceMonitor()",
+      "desc": " Open the Performance Monitor Dialog."
+    },
+    "openPreferences": {
+      "signature": "openPreferences()",
+      "desc": " Open the Preferences Dialog."
+    },
+    "openSearch": {
+      "signature": "openSearch()",
+      "desc": " Open the Search Replace Dialog."
+    },
+    "openTextport": {
+      "signature": "openTextport()",
+      "desc": " Open the Textport."
+    },
+    "openVersion": {
+      "signature": "openVersion()",
+      "desc": " Open a dialog displaying current version information. See also: App.version"
+    },
+    "openWindowPlacement": {
+      "signature": "openWindowPlacement()",
+      "desc": " Open the Window Placement Dialog."
+    },
+    "findEditDAT": {
+      "signature": "findEditDAT(filename)",
+      "desc": " Given an external filename, finds the corresponding DAT thats update from this filename if any.."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

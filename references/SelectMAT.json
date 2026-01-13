@@ -1,0 +1,191 @@
+{
+  "name": "SelectMAT",
+  "inherits": "MAT",
+  "summary": "The Select MAT gets another material from any location in the project. selectMAT_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Select": [
+      {
+        "label": "Select MAT",
+        "name": "selectmat",
+        "desc": "The path to the MAT being selected."
+      }
+    ],
+    "Deform": [
+      {
+        "label": "Deform",
+        "name": "dodeform",
+        "desc": "Enables deforms on this material."
+      },
+      {
+        "label": "Get Bone Data:",
+        "name": "deformdata",
+        "desc": "Specifies where the deform bone data will be obtained.\n\nFrom a SOP sop -From another MAT mat -From a DeformIn MAT deformin -"
+      },
+      {
+        "label": "SOP with Capture Data",
+        "name": "targetsop",
+        "desc": "Specifies the SOP that contains the deform capture attributes."
+      },
+      {
+        "label": "pCaptPath Attrib",
+        "name": "pcaptpath",
+        "desc": "Specifies the name of the pCaptPath attribute to use. When your geometry has been put through a Bone Group SOP, the attributes will be split into names like pCaptPath0, pCaptPath1. You can only render 1 bone group at a time, so this should match the group you are rendering with this material."
+      },
+      {
+        "label": "pCaptData Attrib",
+        "name": "pcaptdata",
+        "desc": "Much like pCaptPath Attrib."
+      },
+      {
+        "label": "Skeleton Root Path",
+        "name": "skelrootpath",
+        "desc": "Specifies the path to the COMP where the root of the skeleton is located."
+      },
+      {
+        "label": "MAT",
+        "name": "mat",
+        "desc": "When obtaining deform data from a MAT or a Deform In MAT, this is where that MAT is specified."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Blending (Transparency)",
+        "name": "blending",
+        "desc": "This toggle enables and disables blending. However see the wiki article Transparency."
+      },
+      {
+        "label": "Blend Operation",
+        "name": "blendop",
+        "desc": "Add add -Subtract subtract -Reverse Subtract revsubtract -Minimum minimum -Maximum maximum -"
+      },
+      {
+        "label": "Source Color *",
+        "name": "srcblend",
+        "desc": "This value is multiplied by the color value of the pixel that is being written to the Color-Buffer (also know as the Source Color).\n\nZero zero -Dest Color dcol -One Minus Dest Color omdcol -Source Alpha sa -One Minus Source Alpha omsa -Dest Alpha da -One Minus Dest Alpha omda -Source Alpha Saturate sas -One one -Constant Color constantcol -One Minus Constant Color omconstantcol -Constant Alpha constanta -One Minus Constant Alpha omconstanta -"
+      },
+      {
+        "label": "Destination Color *",
+        "name": "destblend",
+        "desc": "This value is multiplied by the color value of the pixel currently in the Color-Buffer (also known as the Destination Color).\n\nOne one -Src Color scol -One Minus Src Color omscol -Source Alpha sa -One Minus Source Alpha omsa -Dest Alpha da -One Minus Dest Alpha omda -Zero zero -Dest Color dcol -One Minus Dest Color omdcol -Source Alpha Saturate sas -Constant Color constantcol -One Minus Constant Color omconstantcol -Constant Alpha constanta -One Minus Constant Alpha omconstanta -"
+      },
+      {
+        "label": "Separate Alpha Function",
+        "name": "separatealphafunc",
+        "desc": "This toggle enables and disables separate blending options for the alpha values."
+      },
+      {
+        "label": "Alpha Blend Operation",
+        "name": "blendopa",
+        "desc": "Add add -Subtract subtract -Reverse Subtract revsubtract -Minimum minimum -Maximum maximum -"
+      },
+      {
+        "label": "Source Alpha *",
+        "name": "srcblenda",
+        "desc": "This value is multiplied by the alpha value of the pixel that is being written to the Color-Buffer (also know as the Source Alpha).\n\nZero zero -Dest Color dcol -One Minus Dest Color omdcol -Source Alpha sa -One Minus Source Alpha omsa -Dest Alpha da -One Minus Dest Alpha omda -Source Alpha Saturate sas -One one -Constant Color constantcol -One Minus Constant Color omconstantcol -Constant Alpha constanta -One Minus Constant Alpha omconstanta -"
+      },
+      {
+        "label": "Destination Alpha *",
+        "name": "destblenda",
+        "desc": "This value is multiplied by the alpha value of the pixel currently in the Color-Buffer (also known as the Destination Alpha).\n\nOne one -Src Color scol -One Minus Src Color omscol -Source Alpha sa -One Minus Source Alpha omsa -Dest Alpha da -One Minus Dest Alpha omda -Zero zero -Dest Color dcol -One Minus Dest Color omdcol -Source Alpha Saturate sas -Constant Color constantcol -One Minus Constant Color omconstantcol -Constant Alpha constanta -One Minus Constant Alpha omconstanta -"
+      },
+      {
+        "label": "Blend Constant Color",
+        "name": "blendconstant",
+        "desc": "Blend Constant Color blendconstantr -Blend Constant Color blendconstantg -Blend Constant Color blendconstantb -"
+      },
+      {
+        "label": "Blend Constant Alpha",
+        "name": "blendconstanta",
+        "desc": ""
+      },
+      {
+        "label": "Legacy Alpha Behavior",
+        "name": "legacyalphabehavior",
+        "desc": ""
+      },
+      {
+        "label": "Post-Mult Color by Alpha",
+        "name": "postmultalpha",
+        "desc": "Multiplies the color by alpha after all other operations have taken place."
+      },
+      {
+        "label": "Point Color Pre-Multiply",
+        "name": "pointcolorpremult",
+        "desc": "Already Pre-Multiplied By Alpha alreadypremult -Pre-Multiply By Alpha in Shader premultinshader -"
+      },
+      {
+        "label": "Depth Test",
+        "name": "depthtest",
+        "desc": "Enables and disables the Depth-Test. If the depth-test is disabled, depths values aren't written to the Depth-Buffer."
+      },
+      {
+        "label": "Depth Test Function",
+        "name": "depthfunc",
+        "desc": "The depth value of the pixel being drawn is compared to the depth value currently in the depth-buffer using this function. If the test passes then the pixel is drawn to the Frame-Buffer. If the test fails the pixel is discarded and no changes are made to the Frame-Buffer.\n\nLess Than less -Less Than or Equal lessorequal -Equal equal -Greater Than greater -Greater Than or Equal greaterorequal -Not Equal notequal -Always always -"
+      },
+      {
+        "label": "Write Depth Values",
+        "name": "depthwriting",
+        "desc": "If Write Depth Values is on, pixels that pass the depth-test will write their depth value to the Depth-Buffer. If this isn't on then no changes will be made to the Depth-Buffer, regardless of if the pixels drawn pass or fail the depth-test."
+      },
+      {
+        "label": "Discard Pixels Based on Alpha",
+        "name": "alphatest",
+        "desc": "This enables or disables the pixel alpha test."
+      },
+      {
+        "label": "Keep Pixels with Alpha",
+        "name": "alphafunc",
+        "desc": "This menu works in conjunction with the Alpha Threshold parameter below in determining which pixels to keep based on their alpha value.\n\nLess Than less -Less Than or Equal lessorequal -Greater Than greater -Greater Than or Equal greaterorequal -"
+      },
+      {
+        "label": "Alpha Threshold",
+        "name": "alphathreshold",
+        "desc": "This value is what the pixel's alpha is compared to to determine if the pixel should be drawn. Pixels with alpha greater than the Alpha Threshold will be drawn. Pixels with alpha less than or equal to the Alpha Threshold will not be drawn."
+      },
+      {
+        "label": "Wire Frame",
+        "name": "wireframe",
+        "desc": "Enables and disables wire-frame rendering with the option of OpenGL Tesselated or Topology based wireframes.\n\nOff off -OpenGL Tesselated Wire Frame tesselated -Topology Wire Frame topology -"
+      },
+      {
+        "label": "Line Width",
+        "name": "wirewidth",
+        "desc": "This value is the width that the wires will be. This value is in pixels."
+      },
+      {
+        "label": "Cull Face",
+        "name": "cullface",
+        "desc": "Selects which faces to render.\n\nUse Render Setting userender - Use the render settings found in the Render or Render Pass TOP.Neither neither - Do not cull any faces, render everything.Back Faces backfaces - Cull back faces, render front faces.Front Faces frontfaces - Cull front faces, render back faces.Both Faces bothfaces - Cull both faces, render nothing."
+      },
+      {
+        "label": "Polygon Depth Offset",
+        "name": "polygonoffset",
+        "desc": "Turns on the polygon offset feature."
+      },
+      {
+        "label": "Offset Factor",
+        "name": "polygonoffsetfactor",
+        "desc": ""
+      },
+      {
+        "label": "Offset Units",
+        "name": "polygonoffsetunits",
+        "desc": ""
+      },
+      {
+        "label": "Parameter Color Space",
+        "name": "parmcolorspace",
+        "desc": "Controls how all color parameters on this node are interpreted. The color values as treated as being in the selected color space, and are converted to the Working Color Space before they are used as part of the node's operation. Note that this does not change the color space of the node itself, as that is always in the Working Color Space.\n\nsRGB srgb - sRGB color space, with sRGB transfer function. Considered an SDR color space with respect to Reference White.\nsRGB - Linear srgblinear - sRGB color space, with linear transfer function. Considered an SDR color space with respect to Reference White.\nRec.601 (NTSC) rec601ntsc - Rec.601 with NTSC primaries color space, with Rec.601 transfer function. Considered an SDR color space with respect to Reference White.\nRec.709 rec709 - Rec.709 color space, with Rec.709 (same as Rec.2020) transfer function. Considered an SDR color space with respect to Reference White.\nRec.2020 rec2020 - Rec.2020 color space, with Rec.2020 (same as Rec.709) transfer function. Considered an HDR color space with respect to Reference White.\nDCI-P3 dcip3 - DCI-P3 color space, with D65 white point and 2.6 gamma transfer function. Considered an HDR color space with respect to Reference White.\nDCI-P3 (D60) dcip3d60 - DCI-P3 \"D60 sim\" color space, with D60 white point, and 2.6 gamma transfer function. Considered an HDR color space with respect to Reference White.\nDisplay-P3 (D65) displayp3d65 - Display-P3 color space, with D65 white point, and sRGB gamma transfer function. Considered an HDR color space with respect to Reference White.\nACES2065-1 aces2065-1 - ACES 2065-1 (also known as ACES AP0) color space, with a linear gamma transfer function. Considered an HDR color space with respect to Reference White.\nACEScg acescg - ACEScg (also known as ACES AP1) color space, with a linear gamma transfer function. Considered an HDR color space with respect to Reference White.\nPassthrough passthrough - When selected, the color values will be used as-is in the operation, without any modification or attempt to convert them into the Working Color Space."
+      },
+      {
+        "label": "Parameter Reference White",
+        "name": "parmreferencewhite",
+        "desc": "When converting a parameter color value to the Working Color Space, this controls how it should be treated with respect to Reference White. If the Working Color Space is the same Reference White, then no adjustment is done. If they are different, then the Reference White level (brightness) of this color will be adjusted to the range expected by the Working Color Space. For example if the project is set to have a SDR Reference White of 120 nits, and the HDR Reference White is 80 nits, then a color of (1, 1, 1), which is 120 nits in the SDR color space, will be converted to be (1.5, 1.5, 1.5), which is 120 nits still in the HDR Working Color Space.\n\nDefault For Color Space default - Will use either the SDR or the HDR Reference White, based on the color space selected.\nUse Parent Panel useparent - Will use the Reference White that the parent panel has selected. If the top-level panel also has 'Use Parent' selected, then 'UI Reference White' will be used.\nStandard (SDR) sdr - Will treat the Parameter Color Space as SDR for it's reference white value.\nHigh (HDR) hdr - Will treat the Parameter Color Space as HDR for it's reference white value.\nUI ui - Will treat the Parameter Color Space as UI for it's reference white value. This uses the 'UI Reference White Nits' value for it's brightness."
+      }
+    ]
+  }
+}

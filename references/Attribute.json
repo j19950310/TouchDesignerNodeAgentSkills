@@ -1,0 +1,64 @@
+{
+  "name": "Attribute",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "owner": {
+      "type": "OP",
+      "desc": " The OP to which this object belongs.",
+      "readonly": true
+    },
+    "name": {
+      "type": "str",
+      "desc": " The name of this attribute.",
+      "readonly": true
+    },
+    "size": {
+      "type": "int",
+      "desc": " The number of values associated with this attribute. For example, a normal attribute has a size of 3.",
+      "readonly": true
+    },
+    "type": {
+      "type": "float | int | str | tuple | TDU.Position | TDU.Vector",
+      "desc": " The type associated with this attribute: float, integer, string, tuple, Position, or Vector.",
+      "readonly": true
+    },
+    "default": {
+      "type": "float | int | str | tuple | TDU.Position | TDU.Vector",
+      "desc": " The default values associated with this attribute. Dependent on the type of attribute, it may return a float, integer, string, tuple, Position, or Vector.",
+      "readonly": true
+    },
+    "isArray": {
+      "type": "bool",
+      "desc": " True if the attribute is an an array.",
+      "readonly": true
+    },
+    "arraySize": {
+      "type": "int",
+      "desc": " The size of the array for array attributes, 0 otherwise.",
+      "readonly": true
+    },
+    "numMatCols": {
+      "type": "int",
+      "desc": " The number of columns for matrix attributes, 0 otherwise.",
+      "readonly": true
+    },
+    "numMatRows": {
+      "type": "int",
+      "desc": " The number of rows for matrix attributes, 0 otherwise.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "destroy": {
+      "signature": "destroy()",
+      "desc": " Destroy the attribute referenced by this object. n = scriptOP.pointAttribs['N'].destroy()"
+    },
+    "vals": {
+      "signature": "vals(delayed=False)",
+      "desc": " Returns the attribute values as a list. delayed - (Keyword, Optional) If set to True, the download results will be delayed until the next call to vals(), avoiding stalling the GPU waiting for the result immediately."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

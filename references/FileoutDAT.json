@@ -1,0 +1,24 @@
+{
+  "name": "FileoutDAT",
+  "inherits": "DAT",
+  "summary": "",
+  "members": {
+    "writeCount": {
+      "type": "int",
+      "desc": " The number of times data has been written. This can be used to create an incrementing filename.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "sendBytes": {
+      "signature": "sendBytes(*messages)",
+      "desc": " Write one or more sequence of bytes. No terminators are appended. message - Messages can any combination of strings, byte arrays, or individual single-byte numeric values. To serialize non-byte values (example floats or integers) there are several python modules such as pickle or struct.n.sendBytes( 'TYPE', 23, 255, 12, 0x34, b'\\x01\\x00\\x02\\x00\\x03\\x00\\x00\\x00' )"
+    },
+    "send": {
+      "signature": "send(*messages , terminator=' ')",
+      "desc": " Used to write strings into the file. messages - One or more strings to write into the file. terminator - (Keyword, Optional) Specifies how the message is to be terminated. If no append terminator is specified, a null character will automatically be appended to the message. To send no terminator, use terminator=.The number of bytes sent is returned. n.send('Hello', 'World', terminator='\\r\\n') # send two strings with windows style newline termination."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

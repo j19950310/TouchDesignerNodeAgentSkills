@@ -1,0 +1,110 @@
+{
+  "name": "SpringCHOP",
+  "inherits": "CHOP",
+  "summary": "The Spring CHOP creates vibrations influenced by the input channels, as if a mass was attached to a spring. It acts as if, for every channel, there is a mass at the end of a spring, affected by a distance from the actual position (the output of the channel at the previous frame) to the desired position (the input channel at the current frame). When the distance (output - input) is zero, there is no force and therefore no movement. Alternately, when Input Effect is force, the input is used as a force on the spring/mass, and the CHOP reacts to this force plus the force of the spring/mass. In this case, the mass would always stabilize at value 0 if the input is a force of 0. The damping acts to make the spring system lose energy, so that higher damping makes everything come to rest sooner. Its behavior is best understood by feeding it a chop that steps from one constant value to another in sequence, then playing with the constants. springCHOP_Class",
+  "members": {
+    "chanIndex": {
+      "type": "int",
+      "desc": " me.chanIndex can be used in any parameter to give a different value for each channel being generated, for example [3, 4, 5][me.chanIndex].",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Spring": [
+      {
+        "label": "Spring Constant",
+        "name": "springk",
+        "desc": "The strength of the spring. Larger spring constants produce higher frequency oscillations."
+      },
+      {
+        "label": "Mass",
+        "name": "mass",
+        "desc": "The mass of the object on the end of the spring. Higher masses will produce lower frequency oscillations, have higher amplitudes, and be more resistant to damping."
+      },
+      {
+        "label": "Damping Constant",
+        "name": "dampingk",
+        "desc": "The amount of damping (resistance) applied to the spring action. Higher damping causes oscillations to die off more quickly."
+      },
+      {
+        "label": "Input Effect",
+        "name": "method",
+        "desc": "Determines whether the input channel(s) represents a position or a force.\n\nPosition disp -Force force -"
+      },
+      {
+        "label": "Intial Conditions from Channel",
+        "name": "condfromchan",
+        "desc": "If On, the initial position and velocity are calculated from the values at the beginning of the channel."
+      },
+      {
+        "label": "Initial Position",
+        "name": "initpos",
+        "desc": "The initial position of the mass attached to the spring."
+      },
+      {
+        "label": "Initial Speed",
+        "name": "initspeed",
+        "desc": "The initial velocity of the mass attached to the spring."
+      },
+      {
+        "label": "Intial Conditions from Channel",
+        "name": "condfromchan",
+        "desc": "If On, the initial position and velocity are calculated from the values at the beginning of the channel."
+      },
+      {
+        "label": "Reset",
+        "name": "reset",
+        "desc": "While On resets the spring effect of the CHOP."
+      },
+      {
+        "label": "Reset Pulse",
+        "name": "resetpulse",
+        "desc": "Instantly reset the spring effect."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page. See Pattern Matching."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      },
+      {
+        "label": "Rename from",
+        "name": "commonrenamefrom",
+        "desc": "The channel pattern to rename. See Pattern Matching."
+      },
+      {
+        "label": "Rename to",
+        "name": "commonrenameto",
+        "desc": "The replacement pattern for the names. The default parameters do not rename the channels. See Pattern Replacement.\t\nExample:\n\nChannel Names: c[1-10:2] ambient\nRename From: c* ambient\nRename To: b[1-5] ambThis example fetches channels c1 c3 c5 c7 c9 and ambient.\t\t\t\nThey are then renamed to to b1 b2 b3 b4 b5 and amb.\t\t\t\nSee the Rename CHOP for a further description of rename patterns."
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Preferences",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "defaults": {
+      "type": "dict",
+      "desc": " A dictionary of preferences with their default values.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "save": {
+      "signature": "save()",
+      "desc": " Save preference values to disk. Unless saved, changes to preferences will be lost, next time application is started."
+    },
+    "resetToDefaults": {
+      "signature": "resetToDefaults()",
+      "desc": " Reset all preferences to their default values."
+    },
+    "load": {
+      "signature": "load()",
+      "desc": " Restore preference values from disk."
+    },
+    "len": {
+      "signature": "len(Preferences)",
+      "desc": " Returns the total number of preferences. a = len(ui.preferences)"
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

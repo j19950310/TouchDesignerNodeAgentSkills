@@ -1,0 +1,14 @@
+{
+  "name": "OpviewerCOMP",
+  "inherits": "COMP",
+  "summary": "",
+  "members": {},
+  "methods": {
+    "isViewable": {
+      "signature": "isViewable(path)",
+      "desc": " Returns true if this operator can view the specified operator without recursion issues.\" path - Path to the specfied operator. An operator can be supplied as well."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

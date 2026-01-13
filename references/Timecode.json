@@ -1,0 +1,92 @@
+{
+  "name": "Timecode",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "countdown": {
+      "type": "tdu.Timecode",
+      "desc": " Return a Timecode Object of the difference between the length and the current time. If a custom length is not specified then it will use a default: 23:59:59:ff for SMPTE and 99:59:59:ff.",
+      "readonly": true
+    },
+    "dropFrame": {
+      "type": "bool",
+      "desc": " True if the Timecode is drop-frame, False otherwise.",
+      "readonly": true
+    },
+    "fps": {
+      "type": "float",
+      "desc": " Get or set the framerate (in frames per second) of the Timecode.",
+      "readonly": false
+    },
+    "frame": {
+      "type": "int",
+      "desc": " The Timecode frame: 0 to fps-1",
+      "readonly": true
+    },
+    "hour": {
+      "type": "int",
+      "desc": " The Timecode hour: 0 to 99 if non-SMPTE, 0 to 23 otherwise.",
+      "readonly": true
+    },
+    "minute": {
+      "type": "int",
+      "desc": " The Timecode minute: 0 to 59.",
+      "readonly": true
+    },
+    "second": {
+      "type": "int",
+      "desc": " The Timecode second: 0 to 59.",
+      "readonly": true
+    },
+    "negative": {
+      "type": "bool",
+      "desc": " True if the Timecode is negative, and False otherwise. Always False if the Timecode is following SMPTE standard.",
+      "readonly": false
+    },
+    "smpte": {
+      "type": "bool",
+      "desc": " True if the Timecode is SMPTE standard, and False otherwise. SMPTE Timecodes cannot be negative and cannot exceed 24 hours.",
+      "readonly": false
+    },
+    "text": {
+      "type": "str",
+      "desc": " Get the text format of the Timecode.",
+      "readonly": true
+    },
+    "totalFrames": {
+      "type": "int",
+      "desc": " The total number of Timecode frames, which is calculated from the hour, minute, second, frame values. Whether or not the Timecode is drop frame will also affect the value.",
+      "readonly": true
+    },
+    "totalSeconds": {
+      "type": "float",
+      "desc": " The total number of Timecode seconds, which is calculated from the hour, minute, second, frame values. Whether or not the Timecode is drop frame will also affect the value.",
+      "readonly": true
+    },
+    "cycle": {
+      "type": "bool",
+      "desc": " Get or set whether the timecode cycles. True if the Timecode cycles when the timecode value reaches the custom length (ie. specified with setLength()). If False then the timecode value will hold the last value (ie. length).",
+      "readonly": false
+    }
+  },
+  "methods": {
+    "setComponents": {
+      "signature": "setComponents(hour, minute, second, frame, negative=False, fps=None)",
+      "desc": " Set the Timecode from individual time components. hour - The new hour value. minute - The new minute value. second - The new second value. frame - The new frame value. negative (Keyword, Optional) - Whether the new Timecode is negative. False by default. fps (Keyword, Optional) - The Timecode's FPS. If not specified then the FPS will not change. autoDropFrame - (Keyword, Optional) When enabled, will automatically calculate drop-frames for fractional rates (eg. 29.97). True by default.n.setComponents(12, 22, 33, 45, negative=True, fps=60) -> new Timecode will be -12:22:33:45."
+    },
+    "setString": {
+      "signature": "setString(timecodeStr, fps=None)",
+      "desc": " Set the Timecode from a string formated as [-]hh:mm:ss:ff. timecodeStr - The string in the format: [-]hh:mm:ss:ff. fps (Keyword, Optional) - The Timecode's FPS. If not specified then the FPS will not change.n.setString('01:01:00:00', fps=60)"
+    },
+    "setTotalFrames": {
+      "signature": "setTotalFrames(totalFrames, fps=None)",
+      "desc": " Set the Timecode to a single integer value representing the new total frames. totalFrames - The new total frame value. fps (Keyword, Optional) - The Timecode's FPS. If not specified then the FPS will not change.n.setTotalFrames(120, fps=60) # new Timecode will be 00:00:02:00"
+    },
+    "setLength": {
+      "signature": "setLength(length)",
+      "desc": " Set Timecode to a custom length. Useful in conjunction with countdown. length - The new length, either a total frame value or a Timecode Object. Must be above 0.n.setLength(600) # sets the length to 10 seconds for a Timecode with 60 FPS."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

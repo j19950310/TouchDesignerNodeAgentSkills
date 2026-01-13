@@ -1,0 +1,125 @@
+{
+  "name": "TubePOP",
+  "inherits": "POP",
+  "summary": "The Tube POP creates rows and columns of points in a cylinder or tube shape. The points can be connected with a variety of primitives using the Connectivity menu. The bottom and top of the tube each have a radius parameter allowing for a tapered tube, in addition to the height parameter. The Connectivity menu lets you output triangles, alternating triangles, quads, lines, line strips, point primitives or no primitives (None, only points). You specify number of rows and columns. Columns refers to the divisions around the circles, Rows to the divisions along the sides. In the Connectivity menu you can create lines and line strips along Rows, Columns or both merged together. The tube is symmetric around an axis, Y by default, but the tube can be post-rotated and post-translated using the Rotate and Translate parameters. Anchor will line up the left, center or right side of the tube to X=0, Y=0 or Z=0. The Details page lets you make a partial cylinder by specifying arcs with any starting/ending angle. The End Caps toggle will add triangles or quads to fill the end caps and make the tube a closed volume, which still preserves the Dimension since no points are added or removed, only primitives are added. Dimension: When the tube is passed to other POPs it cannot be known for certain how many rows and columns were specified. However the Tube POP (and other generator POPs) output its Dimensions as metadata to all POPs connected to it, indicating its organizations of points in the points list. A tube has dimensions numCols numRows, which can be used by built-in attributes like _Dim[] or by GLSL code. You can output point or vertex normals (creating the N attribute), and you can output point or vertex texture coordinates (Tex attribute). The Tube POP takes an input which will cause the starting tube to have the same bounding box as the bounding box of the input. Then turning on Modify Bounds lets you further transform the tube. See also Grid POP, Sphere POP, Torus POP, Revolve POP, Dimension tubePOP_Class",
+  "members": {},
+  "methods": {},
+  "parameters": {
+    "Tube": [
+      {
+        "label": "Connectivity",
+        "name": "surftype",
+        "desc": "Determines the primitive used to connect the points.\n\nNone none -Point Primitives points -Rows rows - Number of rows in the matrix - 2, 3 or 4.Columns cols - Number of columnsRows and Columns rowcol -Triangles triangles -Alternating Triangles alttriangles -Quadrilaterals quads -"
+      },
+      {
+        "label": "Line Type",
+        "name": "linetype",
+        "desc": "Specifies whether lines should be made of line strip primitives or lines primitives.\n\nLine Strip linestrip -Lines lines -"
+      },
+      {
+        "label": "Orientation",
+        "name": "orient",
+        "desc": "Sets the axis for the tube.\n\nX Axis x -Y Axis y -Z Axis z -"
+      },
+      {
+        "label": "Modify Bounds",
+        "name": "modifybounds",
+        "desc": "Available only when an input is connected to the POP to set bounds for the POP. When Modify Bounds is On the parameters below will further modify the shape of the POP."
+      },
+      {
+        "label": "Radius",
+        "name": "rad",
+        "desc": "Cylindrical radius.\n\nRadius radx -Radius rady -"
+      },
+      {
+        "label": "Height",
+        "name": "height",
+        "desc": "The height of the tube."
+      },
+      {
+        "label": "Columns",
+        "name": "cols",
+        "desc": ""
+      },
+      {
+        "label": "Rows",
+        "name": "rows",
+        "desc": ""
+      },
+      {
+        "label": "Anchor U",
+        "name": "anchoru",
+        "desc": "Puts the left side, the middle or the right side at the origin 0."
+      },
+      {
+        "label": "Anchor V",
+        "name": "anchorv",
+        "desc": "Puts the bottom side, the middle or the top side at the origin 0."
+      },
+      {
+        "label": "Anchor W",
+        "name": "anchorw",
+        "desc": "Puts the back side, the middle or the front side at the origin 0."
+      },
+      {
+        "label": "Translate",
+        "name": "t",
+        "desc": "Translate the points in the three axes.\n\nTranslate tx -Translate ty -Translate tz -"
+      },
+      {
+        "label": "Rotate",
+        "name": "r",
+        "desc": "Rotate the points around the corresponding X, Y and Z axes. Angles are given in degrees.\n\nRotate rx -Rotate ry -Rotate rz -"
+      },
+      {
+        "label": "Uniform Scale",
+        "name": "scale",
+        "desc": "Specifies a uniform scale factor in all axes."
+      },
+      {
+        "label": "Normal",
+        "name": "normal",
+        "desc": "Choose whether to create a normal attribute and the attribute class of the normal attribute.\n\nNone none -Point pointNormals -Vertex vertNormals -"
+      },
+      {
+        "label": "Texture Coordinates",
+        "name": "texture",
+        "desc": "Sets the attribute class where the texture coordinates should be created.\n\nNone none -Point point -Vertex vert -"
+      }
+    ],
+    "Detail": [
+      {
+        "label": "U Closed",
+        "name": "closedu",
+        "desc": "Enable closed geometry in U direction."
+      },
+      {
+        "label": "Angle U",
+        "name": "angleu",
+        "desc": "The angle the tube covers along U.\n\nAngle U beginangleu -Angle U endangleu -"
+      },
+      {
+        "label": "End Caps",
+        "name": "endcaps",
+        "desc": "Enable addition of end caps"
+      }
+    ],
+    "Common": [
+      {
+        "label": "Bypass",
+        "name": "bypass",
+        "desc": "Pass through the first input to the output unchanged."
+      },
+      {
+        "label": "Free Extra GPU Memory",
+        "name": "freeextragpumem",
+        "desc": "Free memory that has accumulated when output memory has grown and shrunk."
+      },
+      {
+        "label": "Delete Input Attributes",
+        "name": "delinputattrs",
+        "desc": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch."
+      }
+    ]
+  }
+}

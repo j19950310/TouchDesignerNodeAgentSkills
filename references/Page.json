@@ -1,0 +1,185 @@
+{
+  "name": "Page",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "name": {
+      "type": "bool",
+      "desc": " Get or set the name of the page.",
+      "readonly": false
+    },
+    "owner": {
+      "type": "OP",
+      "desc": " The OP to which this object belongs.",
+      "readonly": true
+    },
+    "parGroups": {
+      "type": "list",
+      "desc": " A list of parameter groups on this page. A ParGroup is the set of parameters on one line.",
+      "readonly": true
+    },
+    "pars": {
+      "type": "list",
+      "desc": " The list of parameters on this page.",
+      "readonly": true
+    },
+    "index": {
+      "type": "int",
+      "desc": " The numeric index of this page.",
+      "readonly": true
+    },
+    "isCustom": {
+      "type": "bool",
+      "desc": " Boolean for whether this page is custom or not.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "appendOP": {
+      "signature": "appendOP(name, label=None, order=None, replace=True)",
+      "desc": " Create a node reference type parameter. This parameter will accept references to any operator. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendCOMP": {
+      "signature": "appendCOMP(name, label=None, order=None, replace=True)",
+      "desc": " Create a COMP node reference type parameter. This parameter will only accept references to COMPs, and will refuse operators of other families. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendObject": {
+      "signature": "appendObject(name, label=None, order=None, replace=True)",
+      "desc": " Create a 3D Object COMP node reference type parameter. This parameter will only accept references to 3D Object COMPs, and will refuse operators of other families. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendPanelCOMP": {
+      "signature": "appendPanelCOMP(name, label=None, order=None, replace=True)",
+      "desc": " Create a Panel COMP node reference type parameter. This parameter will only accept references to Panel COMPs, and will refuse operators of other families. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendTOP": {
+      "signature": "appendTOP(name, label=None, order=None, replace=True)",
+      "desc": " Create a TOP node reference type parameter. This parameter will only accept references to TOPs, and will refuse operators of other families. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendCHOP": {
+      "signature": "appendCHOP(name, label=None, order=None, replace=True)",
+      "desc": " Create a CHOP node reference type parameter. This parameter will only accept references to CHOPs, and will refuse operators of other families. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendSOP": {
+      "signature": "appendSOP(name, label=None, order=None, replace=True)",
+      "desc": " Create a SOP node reference type parameter. This parameter will only accept references to SOPs, and will refuse operators of other families. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendPOP": {
+      "signature": "appendPOP(name, label=None, order=None, replace=True)",
+      "desc": " Create a POP node reference type parameter. This parameter will only accept references to POPs, and will refuse operators of other families. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendMAT": {
+      "signature": "appendMAT(name, label=None, order=None, replace=True)",
+      "desc": " Create a MAT node reference type parameter. This parameter will only accept references to MATs, and will refuse operators of other families. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendDAT": {
+      "signature": "appendDAT(name, label=None, order=None, replace=True)",
+      "desc": " Create a DAT node reference type parameter. This parameter will only accept references to DATs, and will refuse operators of other families. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendInt": {
+      "signature": "appendInt(name, label=None, size=1, order=None, replace=True)",
+      "desc": " Create a integer type parameter. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. size - (Keyword, Optional) Set the number of values associated with the parameter. When greater than 1, the parameter will be shown as multiple float fields without a slider and multiple parameters will be created with the index of the parameter appended to the parameter name, starting at 1. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendFloat": {
+      "signature": "appendFloat(name, label=None, size=1, order=None, replace=True)",
+      "desc": " Create a float type parameter. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. size - (Keyword, Optional) Set the number of values associated with the parameter. When greater than 1, the parameter will be shown as multiple float fields without a slider and multiple parameters will be created with the index of the parameter appended to the parameter name, starting at 1. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendXY": {
+      "signature": "appendXY(name, label=None, order=None, replace=True)",
+      "desc": " Create a XY position type parameter. Similar to creating a float parameter with size=2, but with more appropriate default naming. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendXYZ": {
+      "signature": "appendXYZ(name, label=None, order=None, replace=True)",
+      "desc": " Create a XYZ position type parameter. Similar to creating a float parameter with size=3, but with more appropriate default naming. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendXYZW": {
+      "signature": "appendXYZW(name, label=None, order=None, replace=True)",
+      "desc": " Create a XYZW position type parameter. Similar to creating a float parameter with size=4, but with more appropriate default naming. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendWH": {
+      "signature": "appendWH(name, label=None, order=None, replace=True)",
+      "desc": " Create a WH size type parameter. Similar to creating a float parameter with size=2, but with more appropriate default naming. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendUV": {
+      "signature": "appendUV(name, label=None, order=None, replace=True)",
+      "desc": " Create a UV 2D texture type parameter. Similar to creating a float parameter with size=2, but with more appropriate default naming. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendUVW": {
+      "signature": "appendUVW(name, label=None, order=None, replace=True)",
+      "desc": " Create a UVW 3D texture type parameter. Similar to creating a float parameter with size=3, but with more appropriate default naming. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendRGB": {
+      "signature": "appendRGB(name, label=None, order=None, replace=True)",
+      "desc": " Create a RGB color type parameter. Similar to creating a float parameter with size=3, but with more appropriate default naming. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendRGBA": {
+      "signature": "appendRGBA(name, label=None, order=None, replace=True)",
+      "desc": " Create a RGBA color type parameter. Similar to creating a float parameter with size=4, but with more appropriate default naming. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendStr": {
+      "signature": "appendStr(name, label=None, order=None, replace=True)",
+      "desc": " Create a string type parameter. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendStrMenu": {
+      "signature": "appendStrMenu(name, label=None, order=None, replace=True)",
+      "desc": " Create a menu type parameter. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendMenu": {
+      "signature": "appendMenu(name, label=None, order=None, replace=True)",
+      "desc": " Create a menu type parameter. Returns the created parameter group object. To set the actual menu entries, use the Par members: .menuNames and .menuLabels. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendFile": {
+      "signature": "appendFile(name, label=None, order=None, replace=True)",
+      "desc": " Create a file reference type parameter. Has built-in functionality to open a new file picker window. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendFileSave": {
+      "signature": "appendFileSave(name, label=None, order=None, replace=True)",
+      "desc": " Create a file save reference type parameter. Has built-in functionality to open a new file picker window. Returns the created parameter objects. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendFolder": {
+      "signature": "appendFolder(name, label=None, order=None, replace=True)",
+      "desc": " Create a folder reference type parameter. Has built-in functionality to open a new folder picker window. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendPulse": {
+      "signature": "appendPulse(name, label=None, order=None, replace=True)",
+      "desc": " Create a pulse button type parameter. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendMomentary": {
+      "signature": "appendMomentary(name, label=None, order=None, replace=True)",
+      "desc": " Create a momentary button type parameter. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendToggle": {
+      "signature": "appendToggle(name, label=None, order=None, replace=True)",
+      "desc": " Create a toggle button type parameter. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendPython": {
+      "signature": "appendPython(name, label=None, order=None, replace=True)",
+      "desc": " Create a python expression parameter. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendParGroup": {
+      "signature": "appendParGroup(name, parGroup=None, label=None, order=None, replace=True)",
+      "desc": " Create a parGroup with attributes copied from an existing parameter. Returns the created parameter group object. name - The name of the parameter. Built-in names can be used as they will be automatically adjusted to match proper custom name casing (begin with uppercase letter followed by lowercase letters and numbers only). parGroup - (Keyword, Optional) The parameter group to copy attributes from. If none specified, a default parameter created. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendHeader": {
+      "signature": "appendHeader(name, label=None, order=None, replace=True)",
+      "desc": " Create a header parameter. Returns the created parameter group object. Only the value will be shown, not its label. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "appendSequence": {
+      "signature": "appendSequence(name, label=None, order=None, replace=True)",
+      "desc": " Create a Sequence header parameter. Returns the created parameter group object. name - The name of the parameter. label - (Keyword, Optional) The displayed label of the parameter, default will use the name argument. order - (Keyword, Optional) Specify the display order of the parameter, default is highest. replace - (Keyword, Optional) By default, replaces parameter with fresh attributes. If False, it errors if the parameter already exists."
+    },
+    "destroy": {
+      "signature": "destroy()",
+      "desc": " Destroy the page this object refers to, and all its parameters."
+    },
+    "sort": {
+      "signature": "sort(*pars)",
+      "desc": " Reorder custom parameter groups or parameters in specified order. n = op('base1') page = n.appendCustomPage('Custom1') page.appendFloat('Value') page.appendFloat('Speed') page.appendFloat('Color') page.sort('Speed','Color','Value')"
+    },
+    "resetPars": {
+      "signature": "resetPars()",
+      "desc": " Resets all the parameters in the page. Returns true if anything was changed. op('geo1').pages[0].resetPars() op('player').customPages['Setup'].resetPars()"
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

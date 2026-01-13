@@ -1,0 +1,30 @@
+{
+  "name": "Mesh",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "closedU": {
+      "type": "bool",
+      "desc": " Returns True if the mesh is closed in U, False otherwise.",
+      "readonly": true
+    },
+    "closedV": {
+      "type": "bool",
+      "desc": " Returns True if the mesh is closed in V, False otherwise.",
+      "readonly": true
+    },
+    "numRows": {
+      "type": "int",
+      "desc": " Number of rows in the mesh.",
+      "readonly": true
+    },
+    "numCols": {
+      "type": "int",
+      "desc": " Number of columns in the mesh.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

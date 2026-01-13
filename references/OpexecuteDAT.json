@@ -1,0 +1,9 @@
+{
+  "name": "OpexecuteDAT",
+  "inherits": "DAT",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

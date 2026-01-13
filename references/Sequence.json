@@ -1,0 +1,81 @@
+{
+  "name": "Sequence",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "blockSize": {
+      "type": "int",
+      "desc": " Get or set the sequence blocksize, which is the number of ParGroups in the block.",
+      "readonly": false
+    },
+    "blocks": {
+      "type": "list[SequenceBlock]",
+      "desc": " The set of all blocks in this sequence. A block is a set of parameters which can be repeated in an operator. See SequenceBlock class.",
+      "readonly": true
+    },
+    "maxBlocks": {
+      "type": "int | None",
+      "desc": " The maximum number of blocks allowed in the sequence, or None if limitless.",
+      "readonly": true
+    },
+    "name": {
+      "type": "str",
+      "desc": " Get or set the sequence name, which affects all its parameter names.",
+      "readonly": false
+    },
+    "blockName": {
+      "type": "str",
+      "desc": " Get the base name of the block name parameter. By default this is 'blockname' for builtin sequences and 'Blockname' for custom sequences.",
+      "readonly": true
+    },
+    "numBlocks": {
+      "type": "int",
+      "desc": " Get or set the total number of parameter blocks in this sequence.",
+      "readonly": false
+    },
+    "owner": {
+      "type": "OP",
+      "desc": " The OP to which this object belongs.",
+      "readonly": true
+    },
+    "blockPars": {
+      "type": "list",
+      "desc": " An intermediate parameter collection object, from which specific sequence parameters can be found. Returns a list of one parameter from each block. n.seq.Info.blockPars.Tx n.seq.Info.blockPars.Tx[3] #Par from 4th block. n.seq.Info.blockPars['Tx'] #returns None if not found.",
+      "readonly": true
+    },
+    "blockParGroups": {
+      "type": "list",
+      "desc": " An intermediate parGroup collection object, from which specific sequence parameter groups can be found. Returns a list of one parGroup from each block. n.seq.Info.blockParGroups.T n.seq.Info.blockParGroups.T[3] #ParGroup from 4th block. n.seq.Info.blockParGroups['T'] #returns None if not found.",
+      "readonly": true
+    },
+    "sequencePar": {
+      "type": "Par",
+      "desc": " The main sequence parameter defining this sequence.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "destroyBlock": {
+      "signature": "destroyBlock(block)",
+      "desc": " Destroy the block of parameters at the given location. block - The index of the existing block to destroy."
+    },
+    "insertBlock": {
+      "signature": "insertBlock(block : SequenceBlock)",
+      "desc": "SequenceBlock)→ SequenceBlock: Insert a block of parameters at the given location. block - The index of the new block to insert. Returns the newly created block."
+    },
+    "moveBlock": {
+      "signature": "moveBlock(blockFrom, blockTo, num=1)",
+      "desc": " Move one or more blocks of parameters to the given location. blockFrom - The index or name of the new block to move. SequenceBlock objects also accepted. blockTo - The index or name of the new block to move. SequenceBlock objects also accepted. num - (Keyword, Optional) The number of blocks to move."
+    },
+    "reorderBlocks": {
+      "signature": "reorderBlocks(*indexes : int)",
+      "desc": "int)→ None: Reorder the specified blocks, leaving the rest in place. indexes - Integer indexes of the blocks to reorder, in their new order.n.seq.Info.reorderBlocks(1,0) # swaps position of first two blocks"
+    },
+    "sortBlocks": {
+      "signature": "sortBlocks(key=lambda Block, baseName=\"\", reverse=False)",
+      "desc": " Sorts the blocks based on the given key function or baseName parameter. If both are provided, an exception will be raised. key - A function that is passed every block in the sequence and which returns a sortable value. By default it evaluates the block's name parameter, if defined, otherwise it sorts by the first parameter of the block. baseName - If specified, sort by the values of the parameter with this name. reverse - If True, reverses the order of the sort.n.seq.Info.sortBlocks(reverse=True) # just reverse current order n.seq.Info.sortBlocks(baseName='Value') # sort by the evaluation of <code>Value</code> parameters in each block n.seq.Info.sortBlocks(key=lambda block: block.par.Key) # sort by the evaluation of <code>Key</code> parameters in each block n.seq.Info.sortBlocks(key=lambda block: block.par.X + block.par.Y) # sort on the sum of X and Y parameters in each block n.seq.Info.sortBlocks(key=lambda block: (block.par.X, block.par.Y)) # sort by X parameter, then Y parameter within that."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

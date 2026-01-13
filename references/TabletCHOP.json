@@ -1,0 +1,137 @@
+{
+  "name": "TabletCHOP",
+  "inherits": "CHOP",
+  "summary": "The Tablet CHOP gets the Wacom tablet X and Y values, and also gets pen tip pressure, X tilt and Y tilt, and the various pen buttons. Two pens can be used to output one set of channels for each pen. The Tablet CHOP will initialize/install when the CHOP is created. It supports the simultaneous use of two devices (Stylus Pen, Airbrush or 4D Mouse) on the same tablet, with the \"1st Pen\" folder controlling the parameters of the primary device (the first one activated), and the \"2nd Pen\" folder controlling the parameters of the other device. Put a channel name in a parameter to create that channel. The range of all axes is -1.0 to 1.0. The values of the Button parameters are 0 for Button Up and 1 for Button Down. All axis and button channels are active when the Active state is On. In most parameter fields of this CHOP, if you put a channel name in the parameter, it will attempt to read that parameter and output the channel. Otherwise no channel is created. For advice on setting up the tablet and tuning the sensitivity of the pen and tablet, please read the Wacom Intuos article. tabletCHOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "1st Pen": [
+      {
+        "label": "X Coordinate",
+        "name": "xcoord",
+        "desc": "The channel name for the movement of the pen in the x direction."
+      },
+      {
+        "label": "Y Coordinate",
+        "name": "ycoord",
+        "desc": "The channel name for the movement of the pen in the y direction."
+      },
+      {
+        "label": "Pressure",
+        "name": "pressure",
+        "desc": "The channel name for the pressure reported by the pen."
+      },
+      {
+        "label": "X Tilt",
+        "name": "xtilt",
+        "desc": "The channel name for the tilt of the pen in the x direction."
+      },
+      {
+        "label": "Y Tilt",
+        "name": "ytilt",
+        "desc": "The channel name for the tilt of the pen in the y direction."
+      },
+      {
+        "label": "Finger Wheel",
+        "name": "tanpressure",
+        "desc": "The channel name for a finger rollar wheel if available."
+      },
+      {
+        "label": "Thumb Wheel",
+        "name": "zcoord",
+        "desc": "The channel name for a thumb rollar wheel if available."
+      },
+      {
+        "label": "Rotation",
+        "name": "rotation",
+        "desc": "The channel name for the rotation the pen is reporting."
+      },
+      {
+        "label": "Button 1",
+        "name": "button1",
+        "desc": "The channel name for the button reported as Button 1."
+      },
+      {
+        "label": "Button 2",
+        "name": "button2",
+        "desc": "The channel name for the button reported as Button 2."
+      },
+      {
+        "label": "Button 3",
+        "name": "button3",
+        "desc": "The channel name for the button reported as Button 3."
+      },
+      {
+        "label": "Button 4",
+        "name": "button4",
+        "desc": "The channel name for the button reported as Button 4."
+      },
+      {
+        "label": "Button 5",
+        "name": "button5",
+        "desc": "The channel name for the button reported as Button 5."
+      }
+    ],
+    "2nd Pen": [],
+    "Channel": [
+      {
+        "label": "Active",
+        "name": "active",
+        "desc": "While On, the pen movement will be output from and the CHOP will cook every frame. When set to Off it will not cook and the values will not be updated. While Playing will capture pen events only when the Timeline is playing forward.\n\nOff off -On on -While Playing play -"
+      },
+      {
+        "label": "Sample Rate",
+        "name": "rate",
+        "desc": "The sample rate of the channels, in samples per second."
+      },
+      {
+        "label": "Extend Left",
+        "name": "left",
+        "desc": "The left extend conditions (before/after range).\n\nHold hold - Hold the current value of the channel.Slope slope - Continue the slope before the start of the channel.Cycle cycle - Cycle the channel repeatedly.Mirror mirror - Cycle the channel repeatedly, mirroring every other cycle.Default Value default - Use the constant value specified in the Default Value parameter"
+      },
+      {
+        "label": "Extend Right",
+        "name": "right",
+        "desc": "The right extend conditions (before/after range).\n\nHold hold - Hold the current value of the channel.Slope slope - Continue the slope after the end of the channel.Cycle cycle - Cycle the channel repeatedly.Mirror mirror - Cycle the channel repeatedly, mirroring every other cycle.Default Value default - Use the constant value specified in the Default Value parameter"
+      },
+      {
+        "label": "Default Value",
+        "name": "defval",
+        "desc": "The value used for the Default Value extend condition."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      }
+    ]
+  }
+}

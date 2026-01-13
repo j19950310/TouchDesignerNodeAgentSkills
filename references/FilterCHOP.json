@@ -1,0 +1,150 @@
+{
+  "name": "FilterCHOP",
+  "inherits": "CHOP",
+  "summary": "The Filter CHOP smooths or sharpens the input channels. It filters by combining each sample and a range of its neighbor samples to set the new value of that sample. Each filter type uses its own weighting factors for the neighboring samples. The Filter Width determines the number of neighbors to use. The default Gaussian filter nicely smooths out data, typically with a Filter Width around .3 seconds. The Box Filter is interesting when your inputs are step changes to new values: the values linearly interpolate to the new value. It is useful to follow the Filter CHOP with a Trail CHOP and connect the filtered and pre-filtered signal to its inputs. If you want to pass one or more channels in, each with multi-samples, and you want to filter each sample as if each sample was its own filter, turn on the Filter per Sample parameter. For a similar, more-abrupt effect, see the Lag CHOP. The Filter CHOP can filter both motion and sound, but other CHOPs are more appropriate for filtering sound (see the Audio Filter CHOP, Band EQ CHOP, and Parametric EQ CHOP). filterCHOP_Class",
+  "members": {
+    "chanIndex": {
+      "type": "int",
+      "desc": " me.chanIndex can be used in any parameter to give a different value for each channel being generated, for example [3, 4, 5][me.chanIndex].",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Filter": [
+      {
+        "label": "Type",
+        "name": "type",
+        "desc": "There are seven types of filters:\n\nGaussian gauss - This filter has a Gaussian (normal or \"bell\" curve) shape that smooths the channel. It acts as a low pass filter. The wider the filter, the lower the cutoff frequency, resulting in smoother data.Left Half Gaussian halfgauss - This produces a lag on the channel. If the input channels represent values over time, this filter is seen as only using samples back in time from the current sample. For time-data, this is more realistic as you can't look ahead in time. (Maybe some day.) It has a half-bell shape.Box box - This filter is box-shaped, meaning that each neighbor sample it uses has the same weighting factor. It can produce unwanted steps in the output channel because the effect of the samples at the extremes of the filter don't fade out as the window slides over the samples. It low-pass filters data, similar to the Gaussian filter.NOTE: When using Gaussian or Box filtering, the channel is delayed by half the filter size (i.e. a Filter Size of 30 samples will delay the output by 15 samples). To eliminate this delay, use either a Left Half Gaussian or a Left Half Box filter. Applying a Sharpen or Edge Detect filter always delays the output by half the filter size. Applying a Despike filter will delay the output by the full filter size.Left Half Box halfbox - This filter produces a lag on the data, uses only samples back in time, and otherwise acts like a box filter.Edge Detect edge - This filter detects \"edges\", sharp changes in the input channels. It acts as a high pass filter. As the filter width is increased, more low frequencies are added.Sharpen sharpen - This filter sharpens all high frequencies. It is the sum of the edge detect result and the original data.De-spike despike - This filter removes \"spikes\" (samples more than `Spike Tolerance' above or below the expected sample value). The filter width allows you to eliminate spikes that are several samples long. Wide filters will remove wide spikes (spikes of several samples) and small filters will only remove narrow spikes (one or two samples in length).Ramp Preserve ramp - This filter attempts to output an increasing ramp that increases at the 'Ramp Rate' parameter rate. The input channel to the Filter CHOP should be increasing at this rate, with possibly some errors/noise in it. The Ramp Preserve will ignore the input channel unless the difference between the input value and the current ramp value is larger than 'Ramp Tolerance' parameter. When the difference becomes greater than the tolerance, the ramp will reset to start at the current input value.One Euro oneeuro - This filter is good for filtering noisy signals while maintaining high precision and resposiveness."
+      },
+      {
+        "label": "Effect",
+        "name": "effect",
+        "desc": "The extent to which the filter affects the channel (0 - not at all, 1 - maximum effect)."
+      },
+      {
+        "label": "Filter Width",
+        "name": "width",
+        "desc": "The amount of surrounding samples used in the calculation of the current sample. It is expressed in the Units."
+      },
+      {
+        "label": "Filter Width Unit",
+        "name": "widthunit",
+        "desc": "Choose between using Samples, Frames, or Seconds as the units for this parameter."
+      },
+      {
+        "label": "Spike Tolerance",
+        "name": "spike",
+        "desc": "For the De-spike filter type, this is the amount that a sample can differ from its neighbours without being considered a spike."
+      },
+      {
+        "label": "Ramp Tolerance",
+        "name": "ramptolerance",
+        "desc": "When using a Ramp Preserve filter, if the input value deviates from the current output ramp value by this much, then the ramp will reset to the new input value. Otherwise the Ramp Preserve will continue climbing at the specified 'Ramp Rate'."
+      },
+      {
+        "label": "Ramp Rate",
+        "name": "ramprate",
+        "desc": "When using a Ramp Preserve filter, this is the rate that the CHOP's output channel will increase. Only if the input channel value deviates from the desired output value by 'Ramp Tolerance' amount will the CHOP instead output the input channel value."
+      },
+      {
+        "label": "Number of Passes",
+        "name": "passes",
+        "desc": "The number of times the filter is applied to the channel."
+      },
+      {
+        "label": "Cutoff Frequency (Hz)",
+        "name": "cutoff",
+        "desc": "Decrease it if slow speed jitter is a problem."
+      },
+      {
+        "label": "Speed Coefficient",
+        "name": "speedcoeff",
+        "desc": "Increase if high speed lag is a problem."
+      },
+      {
+        "label": "Slope Cutoff Frequency (Hz)",
+        "name": "slopecutoff",
+        "desc": "Avoids high derivative bursts caused by jitter."
+      },
+      {
+        "label": "Slope Down Reset",
+        "name": "slopedownreset",
+        "desc": "When On resets (bypasses) the filter effect when the downward slope exceeds the Slope Down Max value to the right."
+      },
+      {
+        "label": "Slope Down Max",
+        "name": "slopedownmax",
+        "desc": "Set the maximum value of the slope downwards beyond which the filter resets when the toggle to the left is On."
+      },
+      {
+        "label": "Slope Up Reset",
+        "name": "slopeupreset",
+        "desc": "When On resets (bypasses) the filter effect when the upward slope exceeds the Slope Up Max value to the right."
+      },
+      {
+        "label": "Slope Up Max",
+        "name": "slopeupmax",
+        "desc": "Set the maximum value of the slope upwards beyond which the filter resets when the toggle to the left is On."
+      },
+      {
+        "label": "Reset",
+        "name": "reset",
+        "desc": "When On resets (bypasses) the filter effect."
+      },
+      {
+        "label": "Reset Pulse",
+        "name": "resetpulse",
+        "desc": "Instantly resets the filter effect."
+      },
+      {
+        "label": "Filter per Sample",
+        "name": "filterpersample",
+        "desc": "Applies the filter to each sample of the channel instead of across the whole channel. Useful for working with multi-sample channels."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page. See Pattern Matching."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      },
+      {
+        "label": "Rename from",
+        "name": "commonrenamefrom",
+        "desc": "The channel pattern to rename. See Pattern Matching."
+      },
+      {
+        "label": "Rename to",
+        "name": "commonrenameto",
+        "desc": "The replacement pattern for the names. The default parameters do not rename the channels. See Pattern Replacement.\t\nExample:\n\nChannel Names: c[1-10:2] ambient\nRename From: c* ambient\nRename To: b[1-5] ambThis example fetches channels c1 c3 c5 c7 c9 and ambient.\t\t\t\nThey are then renamed to to b1 b2 b3 b4 b5 and amb.\t\t\t\nSee the Rename CHOP for a further description of rename patterns."
+      }
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "name": "ResampleCHOP",
+  "inherits": "CHOP",
+  "summary": "The Resample CHOP resamples an input's channels to a new sample rate and/or start/end interval. In all cases, the entire input interval is resampled to match the output interval. Resample does a simple linear interpolation of the Time Slice in Time Slicing mode. Only the sample rate can be changed. resampleCHOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Resample": [
+      {
+        "label": "Method",
+        "name": "method",
+        "desc": "The resample method to apply to the channels:\n\nSame Rate, New Interval strech - Stretches or compresses the channels like the Stretch CHOP.New Rate, Same Time Range preserve - Changes the sample rate without changing the time-length of the CHOP.New Rate, Same Index Range index - Changes the sample rate without changing the number of samples in the CHOP.New Rate, New Interval newint - Changes both the sample rate and stretches/compresses the CHOP."
+      },
+      {
+        "label": "Sample Rate",
+        "name": "rate",
+        "desc": "The new sample rate."
+      },
+      {
+        "label": "Unit Values",
+        "name": "relative",
+        "desc": "Determines how the Start/End parameters are interpreted.\n\nAbsolute abs - The value is the new start/end position.Relative to Start/End rel - The value is a shift from the old start/end position.Relative to Current Frame cur -"
+      },
+      {
+        "label": "Start",
+        "name": "start",
+        "desc": "The CHOP's new start position."
+      },
+      {
+        "label": "Start Unit",
+        "name": "startunit",
+        "desc": ""
+      },
+      {
+        "label": "End",
+        "name": "end",
+        "desc": "The CHOP's new end position."
+      },
+      {
+        "label": "End Unit",
+        "name": "endunit",
+        "desc": ""
+      },
+      {
+        "label": "Quaternion Blend",
+        "name": "quatrot",
+        "desc": "Uses quaternions to blend between samples."
+      },
+      {
+        "label": "Interpolation",
+        "name": "interp",
+        "desc": "The interpolation method to use when resampling:\n\nNo Interpolation nointerp - Use the value of the nearest sample.Linear linear - Use linear interpolation between samples when the output has more samples. Averages all samples near the new sample when the output has fewer samples.Cubic cubic - Cubically interpolates between samples, for smoother curves than Linear. This method is not recommended for channels with sharp changes.Pulse Preserve edge - A linear interpolation that recognizes single sample pulses and preserves their height and one-sample width. A pulse is a non-zero value proceeded and followed by zero-value samples.Repeat Samples edge - This interpolation provides better spaced results when the lengths are integer multiples of original."
+      },
+      {
+        "label": "Constant Area",
+        "name": "constarea",
+        "desc": "If enabled, keeps the area under the channel constant by scaling the values of the channel."
+      },
+      {
+        "label": "Correct for Cycles",
+        "name": "correct",
+        "desc": "If enabled, compensates for cyclic channels (such as angles) by always choosing the shortest step between samples, like 360 to 0 for angles."
+      },
+      {
+        "label": "Cycle Length",
+        "name": "cyclelen",
+        "desc": "The length of the cycle. 360 is typical for angles."
+      },
+      {
+        "label": "Use Last Frame Only",
+        "name": "uselastframe",
+        "desc": "Trim to the input CHOP's last frame and perform the resample on that"
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page. See Pattern Matching."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      },
+      {
+        "label": "Rename from",
+        "name": "commonrenamefrom",
+        "desc": "The channel pattern to rename. See Pattern Matching."
+      },
+      {
+        "label": "Rename to",
+        "name": "commonrenameto",
+        "desc": "The replacement pattern for the names. The default parameters do not rename the channels. See Pattern Replacement.\t\nExample:\n\nChannel Names: c[1-10:2] ambient\nRename From: c* ambient\nRename To: b[1-5] ambThis example fetches channels c1 c3 c5 c7 c9 and ambient.\t\t\t\nThey are then renamed to to b1 b2 b3 b4 b5 and amb.\t\t\t\nSee the Rename CHOP for a further description of rename patterns."
+      }
+    ]
+  }
+}

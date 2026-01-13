@@ -1,0 +1,65 @@
+{
+  "name": "SysInfo",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "numCPUs": {
+      "type": "int",
+      "desc": " The number of CPUs/cores on the system.",
+      "readonly": true
+    },
+    "ram": {
+      "type": "float",
+      "desc": " Amount of available RAM memory.",
+      "readonly": true
+    },
+    "numMonitors": {
+      "type": "int",
+      "desc": " The number of monitors.",
+      "readonly": true
+    },
+    "xres": {
+      "type": "int",
+      "desc": " The system's current monitor resolution width.",
+      "readonly": true
+    },
+    "yres": {
+      "type": "int",
+      "desc": " The system's current monitor resolution height.",
+      "readonly": true
+    },
+    "tfs": {
+      "type": "str",
+      "desc": " The path to the TFS directory.",
+      "readonly": true
+    },
+    "MIDIInputs": {
+      "type": "list[str]",
+      "desc": " A list of all MIDI Input device names.",
+      "readonly": true
+    },
+    "MIDIOutputs": {
+      "type": "list[str]",
+      "desc": " A list of all MIDI Output device names.",
+      "readonly": true
+    },
+    "GPUName": {
+      "type": "str",
+      "desc": " The name of the selected GPU.",
+      "readonly": true
+    },
+    "GPUID": {
+      "type": "str",
+      "desc": " The UUID of the selected GPU.",
+      "readonly": true
+    },
+    "GPUPlatformID": {
+      "type": "str",
+      "desc": " The OS identifier of the selected GPU.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

@@ -1,0 +1,131 @@
+{
+  "name": "SerialDAT",
+  "inherits": "DAT",
+  "summary": "The Serial DAT is used for serial communication through an external port, using the RS-232 protocol. These ports are usually a 9 pin connector, or a USB port on new machines. (Using a USB port requires a USB-to-serial adapter and driver.) All of a computer's available serial ports can be found in the Device Manager in the Windows operating system under Computer –> Manage -> Devices -> Serial… -> COM ports. Their names begin with 'COM'. Example: COM1, COM2, COM3. To send bytes out this connection, see the send methods in the serialDAT_Class, or in Tscript the send Command. See also Arduino and Serial CHOP. serialDAT_Class",
+  "members": {},
+  "methods": {
+    "sendBytes": {
+      "signature": "sendBytes(*messages)",
+      "desc": " Send one or more sequence of bytes. No terminators are appended. messages - Messages can any combination of strings, byte arrays, or individual single-byte numeric values. To serialize non-byte values (example floats or integers) there are several python modules such as pickle or struct.n.sendBytes( 'TYPE', 23, 255, 12, 0x34, b'\\x01\\x00\\x02\\x00\\x03\\x00\\x00\\x00' )"
+    },
+    "send": {
+      "signature": "send(*messages , terminator=' ')",
+      "desc": " Send a sequence of strings through this connection. messages - One or more strings to write into the file. terminator - (Keyword, Optional) Specifies how the message is to be terminated. If no append terminator is specified, a null character will automatically be appended to the message. To send no terminator, use terminator=.The number of bytes sent is returned. n.send('Hello', 'World', terminator='\\r\\n') #send two strings with windows style newline termination."
+    }
+  },
+  "callbacks": [
+    {
+      "name": "onReceive",
+      "args": "dat, rowIndex, message, bytes",
+      "desc": ""
+    }
+  ],
+  "parameters": {
+    "Connect": [
+      {
+        "label": "Active",
+        "name": "active",
+        "desc": "This check box enables the serial connection."
+      },
+      {
+        "label": "Row/Callback Format",
+        "name": "format",
+        "desc": "Interpret the incoming data as binary or ASCII data. If the format is Per Byte, one row is appended for each binary byte received. If the format is Per Line, one row is appended for each null or newline delimited message received.\n\nOne Per Byte perbyte - (formerly called 'binary').One Per Line perline - (formerly called 'Ascii') null/newln delimited.One Per Message permessage - Full incoming msg."
+      },
+      {
+        "label": "Port",
+        "name": "port",
+        "desc": "Selects the COM port that the serial connection will use.  Default port names 1 through 8 are available in the popup menu, though any name can be manually entered in this field."
+      },
+      {
+        "label": "Baud Rate",
+        "name": "baudrate",
+        "desc": "The maximum number of bits of information, including \"control\" bits, that are transmitted per second. Check your input device's default baud rate and set accordingly.\n\n1200 1200 -2400 2400 -9600 9600 -19200 19200 -38400 38400 -57600 57600 -115200 115200 -230400 230400 -460800 460800 -921600 921600 -1382400 1382400 -"
+      },
+      {
+        "label": "Data Bits",
+        "name": "databits",
+        "desc": "This parameter sets the number of data bits sent in each. Data bits are transmitted \"backwards\". Backwards refers to the order of transmission, which is from least significant bit (LSB) to most significant bit (MSB). To interpret the data bits, you must read from right to left.\n\n6 6 -7 7 -8 8 -9 9 -"
+      },
+      {
+        "label": "Parity",
+        "name": "parity",
+        "desc": "This parameter can be set to none, even, or odd. The optional parity bit follows the data bits and is included as a simple means of error checking. Parity bits work by specifying ahead of time whether the parity of the transmission is to be even or odd. If the parity is set to be odd, the transmitter will then set the parity bit in such a way as to make an odd number of 1's among the data bits and the parity bit.\n\nEven even -Odd odd -None none -"
+      },
+      {
+        "label": "Stop Bits",
+        "name": "stopbits",
+        "desc": "The last part of transmission packet consists of 1 or 2 Stop bits. The connection will now wait for the next Start bit.\n\n1 1 -2 2 -"
+      },
+      {
+        "label": "DTR",
+        "name": "dtr",
+        "desc": "The DTR (data-terminal-ready) flow control. (Windows Only).\n\nDisable disable - Disables the line when device is opened.Enable enable - Enables the line when device is opened.Handshake handshake - Enables handshaking with the device."
+      },
+      {
+        "label": "RTS",
+        "name": "rts",
+        "desc": "The RTS (request-to-send) flow control. (Windows Only).\n\nDisable disable - Disables the line when device is opened.Enable enable - Enables the line when device is opened.Handshake handshake - Enables RTS handshaking.Toggle toggle - Line high only when bytes available."
+      }
+    ],
+    "Received Data": [
+      {
+        "label": "Callbacks DAT",
+        "name": "callbacks",
+        "desc": "The Callbacks DAT will execute once for each message received."
+      },
+      {
+        "label": "Execute from",
+        "name": "executeloc",
+        "desc": "Determines the location the script is run from.\n\nCurrent Node current - The script is executed from the current node location.Callbacks DAT callbacks - The script is executed from the location of the DAT specified in the Callbacks DAT parameter.Specified Operator op - The script is executed from the component specified in the Component parameter below."
+      },
+      {
+        "label": "From Operator",
+        "name": "fromop",
+        "desc": "The path that the script will be executed from if the Execute From parameter is set to Specified Operator."
+      },
+      {
+        "label": "Clamp Output",
+        "name": "clamp",
+        "desc": "The DAT is limited to 100 messages by default but with Clamp Output, this can be set to anything including unlimited."
+      },
+      {
+        "label": "Maximum Lines",
+        "name": "maxlines",
+        "desc": "Limits the number of messages, older messages are removed from the list first."
+      },
+      {
+        "label": "Clear Output",
+        "name": "clear",
+        "desc": "Deletes all lines except the heading. To clear with a script command, here is an example: opparm -c /serial1 clear"
+      },
+      {
+        "label": "Bytes Column",
+        "name": "bytes",
+        "desc": "Outputs the raw bytes of the message in a separate column."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Language",
+        "name": "language",
+        "desc": "Select how the DAT decides which script language to operate on.\n\nInput input - The DAT uses the inputs script language.Node node - The DAT uses it's own script language."
+      },
+      {
+        "label": "Edit/View Extension",
+        "name": "extension",
+        "desc": "Select the file extension this DAT should expose to external editors.\n\ndat dat - various common file extensions.From Language language - pick extension from DATs script language.Custom Extension custom - Specify a custom extension."
+      },
+      {
+        "label": "Custom Extension",
+        "name": "customext",
+        "desc": "Specifiy the custom extension."
+      },
+      {
+        "label": "Word Wrap",
+        "name": "wordwrap",
+        "desc": "Enable Word Wrap for Node Display.\n\nInput input - The DAT uses the inputs setting.On on - Turn on Word Wrap.Off off - Turn off Word Wrap."
+      }
+    ]
+  }
+}

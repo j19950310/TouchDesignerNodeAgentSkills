@@ -1,0 +1,190 @@
+{
+  "name": "ListAttribute",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "text": {
+      "type": "str",
+      "desc": " Get or set contents.",
+      "readonly": false
+    },
+    "textColor": {
+      "type": "tuple[float, float, float, float]",
+      "desc": " Get or set text color. In the form of a tuple (r, g, b, a).",
+      "readonly": false
+    },
+    "textJustify": {
+      "type": "JustifyType",
+      "desc": " Get or set text justification. Value is one of: JustifyType.TOPLEFT, JustifyType.TOPCENTER, JustifyType.TOPRIGHT, JustifyType.CENTERLEFT, JustifyType.CENTER, JustifyType.CENTERRIGHT, JustifyType.BOTTOMLEFT, JustifyType.BOTTOMCENTER, JustifyType.BOTTOMRIGHT",
+      "readonly": false
+    },
+    "textOffsetX": {
+      "type": "float",
+      "desc": " Get or set horizontal text offset.",
+      "readonly": false
+    },
+    "textOffsetY": {
+      "type": "float",
+      "desc": " Get or set vertical text offset.",
+      "readonly": false
+    },
+    "wordWrap": {
+      "type": "bool",
+      "desc": " Get or set word wrapping.",
+      "readonly": false
+    },
+    "help": {
+      "type": "str",
+      "desc": " Get or set help string when rolling over the cell.",
+      "readonly": false
+    },
+    "bgColor": {
+      "type": "tuple[float, float, float, float]",
+      "desc": " Get or set background color. In the form of a tuple (r, g, b, a).",
+      "readonly": false
+    },
+    "fontFace": {
+      "type": "str",
+      "desc": " Get or set font face. Example 'verdana'.",
+      "readonly": false
+    },
+    "fontFile": {
+      "type": "str",
+      "desc": " Get or set font file. VFS embedded files supported as well.",
+      "readonly": false
+    },
+    "fontBold": {
+      "type": "bool",
+      "desc": " Get or set whether or not text is rendered in bold font.",
+      "readonly": false
+    },
+    "fontItalic": {
+      "type": "bool",
+      "desc": " Get or set whether or not text is rendered italicized.",
+      "readonly": false
+    },
+    "fontSizeX": {
+      "type": "float",
+      "desc": " Get or set font horizontal size.",
+      "readonly": false
+    },
+    "fontSizeY": {
+      "type": "float",
+      "desc": " Get or set font vertical size. If not specified, uses fontSizeX.",
+      "readonly": false
+    },
+    "sizeInPoints": {
+      "type": "bool",
+      "desc": " Get or set text size units. When True size is in points, when False it is in pixels.",
+      "readonly": false
+    },
+    "top": {
+      "type": "TOP",
+      "desc": " Get or set background image TOP.",
+      "readonly": false
+    },
+    "topFill": {
+      "type": "FillMode",
+      "desc": " Get or set background TOP fit. Values: FillMode.STRETCH, FillMode.HORIZONTAL, FillMode.VERTICAL, FillMode.BEST, FillMode.NATIVE, FillMode.OUTSIDE.",
+      "readonly": false
+    },
+    "topBorderInColor": {
+      "type": "tuple[float, float, float, float]",
+      "desc": " Get or set inside top color. In the form of a tuple (r, g, b, a).",
+      "readonly": false
+    },
+    "topBorderOutColor": {
+      "type": "tuple[float, float, float, float]",
+      "desc": " Get or set outside top color. In the form of a tuple (r, g, b, a).",
+      "readonly": false
+    },
+    "bottomBorderInColor": {
+      "type": "tuple[float, float, float, float]",
+      "desc": " Get or set inside bottom color. In the form of a tuple (r, g, b, a).",
+      "readonly": false
+    },
+    "bottomBorderOutColor": {
+      "type": "tuple[float, float, float, float]",
+      "desc": " Get or set outside bottom color. In the form of a tuple (r, g, b, a).",
+      "readonly": false
+    },
+    "leftBorderInColor": {
+      "type": "tuple[float, float, float, float]",
+      "desc": " Get or set inside left color. In the form of a tuple (r, g, b, a).",
+      "readonly": false
+    },
+    "leftBorderOutColor": {
+      "type": "tuple[float, float, float, float]",
+      "desc": " Get or set outside left color. In the form of a tuple (r, g, b, a).",
+      "readonly": false
+    },
+    "rightBorderInColor": {
+      "type": "tuple[float, float, float, float]",
+      "desc": " Get or set inside right color. In the form of a tuple (r, g, b, a).",
+      "readonly": false
+    },
+    "rightBorderOutColor": {
+      "type": "tuple[float, float, float, float]",
+      "desc": " Get or set outside right color. In the form of a tuple (r, g, b, a).",
+      "readonly": false
+    },
+    "colWidth": {
+      "type": "float",
+      "desc": " Get or set column width, expressed in pixels.",
+      "readonly": false
+    },
+    "colStretch": {
+      "type": "bool",
+      "desc": " Get or set column stretchiness. When True, colWidth specifies minimum width.",
+      "readonly": false
+    },
+    "rowHeight": {
+      "type": "float",
+      "desc": " Get or set row height, expressed in pixels.",
+      "readonly": false
+    },
+    "rowStretch": {
+      "type": "bool",
+      "desc": " Get or set row stretchiness. When True, rowWidth specifies minimum width.",
+      "readonly": false
+    },
+    "rowIndent": {
+      "type": "float",
+      "desc": " Get or set row indent, expressed in pixels.",
+      "readonly": false
+    },
+    "editable": {
+      "type": "bool",
+      "desc": " Get or set whether or not contents are editable. When True, contents can be edited by clicking on the cell.",
+      "readonly": false
+    },
+    "draggable": {
+      "type": "bool",
+      "desc": " Get or set whether or not cell is draggable.",
+      "readonly": false
+    },
+    "focus": {
+      "type": "bool",
+      "desc": " Returns True if the cell/row/column/table is currently being edited.",
+      "readonly": true
+    },
+    "radio": {
+      "type": "bool",
+      "desc": " Returns true if the mouse last selected the cell/row/column/table.",
+      "readonly": true
+    },
+    "rollover": {
+      "type": "bool",
+      "desc": " Returns true if the mouse is currently over the cell/row/column/table.",
+      "readonly": true
+    },
+    "select": {
+      "type": "bool",
+      "desc": " Returns true if the mouse is currently pressed over the cell/row/column/table.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

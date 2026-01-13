@@ -1,0 +1,20 @@
+{
+  "name": "AttribItr",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "name": {
+      "type": "",
+      "desc": " The name of the attribute this list contains.",
+      "readonly": true
+    },
+    "owner": {
+      "type": "",
+      "desc": " The node this attribute came from.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

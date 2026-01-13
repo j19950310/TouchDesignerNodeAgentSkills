@@ -1,0 +1,20 @@
+{
+  "name": "AttribList",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "name": {
+      "type": "str",
+      "desc": " The name of the attribute this list contains.",
+      "readonly": true
+    },
+    "owner": {
+      "type": "OP",
+      "desc": " The node this attribute came from.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

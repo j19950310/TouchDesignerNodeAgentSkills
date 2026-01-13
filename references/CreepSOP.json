@@ -1,0 +1,37 @@
+{
+  "name": "CreepSOP",
+  "inherits": "SOP",
+  "summary": "The Creep SOP lets you deform and animate Source Input (input0) geometry along the surface of the Path Input (input1) geometry. creepSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Reset",
+        "name": "reset",
+        "desc": "Reset's the creep state based on Reset Method parameter below."
+      },
+      {
+        "label": "Reset Method",
+        "name": "resetmethod",
+        "desc": "The Source Input is Translated, Rotated and Scaled so as to complete the given options listed below.\n\nFill path fillpath - Values are computed that stretch or shrink the input geometry to the full length and width of the Path Input geometry. These values are placed in the nine transform fields at the bottom of the SOP.Keep proportions keepproportions - Similar to above, but the values are initialized so as to minimize distortion of object geometry."
+      },
+      {
+        "label": "Translate",
+        "name": "t",
+        "desc": "Translate the Source Input Creep geometry on the surface of the Path Input.\n\nX tx - Translate the Source Input along the Path Input's U parameterY ty - Translate the Source Input along the Path Input's V parameterZ tz - Translate the Source Input along the Path Input's W parameter (elevation above/below Path)"
+      },
+      {
+        "label": "Rotate",
+        "name": "r",
+        "desc": "Rotate the Source Input creep geometry on the surface of the Path Input.\n\nX rx - Rotate the Source Input along the Path Input's U parameterY ry - Rotate the Source Input along the Path Input's V parameterZ rz - Rotate the Source Input along the Path Input's W parameter"
+      },
+      {
+        "label": "Scale",
+        "name": "s",
+        "desc": "Scale the Source Input creep geometry on the surface of the Path Input.\n\nX sx -Y sy -Z sz -"
+      }
+    ]
+  }
+}

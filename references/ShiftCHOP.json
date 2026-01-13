@@ -1,0 +1,100 @@
+{
+  "name": "ShiftCHOP",
+  "inherits": "CHOP",
+  "summary": "The Shift CHOP time-shifts a CHOP, changing the start and end of the CHOP's interval. However, the contents of the channels remain the same. Each channel can be shifted a different amount by using the $C variable in the Scroll parameter or the Start/End parameters. An optional second input, the Start/End Reference, is used to align the first input CHOP relative to another reference CHOP. This outputs the channels of the first CHOP only, and the shifts are based on the interval of the second CHOP. It is useful for making several CHOPs match up to the same time. shiftCHOP_Class",
+  "members": {
+    "chanIndex": {
+      "type": "int",
+      "desc": " me.chanIndex can be used in any parameter to give a different value for each channel being generated, for example [3, 4, 5][me.chanIndex].",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Shift": [
+      {
+        "label": "Reference",
+        "name": "reference",
+        "desc": "The start or the end of the channels can be used as the reference position. The channels are shifted by altering the reference position.\n\nStart Position refstart - Uses the start of the CHOP to do the aligning.End Position refend - Uses the end of the CHOP to do the aligning."
+      },
+      {
+        "label": "Unit Values",
+        "name": "relative",
+        "desc": "Determines how the Start and End parameters are to be interpreted:\n\nAbsolute abs - The Start/End parameters are the actual start/end position. It is used, for example, to shift the CHOP to start at 0 seconds.Relative to Start/End rel - The Start/End parameters are a shift relative to the input CHOP's start/end position.Relative to Current Frame cur - Ignore the Start/End parameters and use the current frame as the new start position."
+      },
+      {
+        "label": "Start",
+        "name": "start",
+        "desc": "The start of the interval, absolute or relative to the input CHOP."
+      },
+      {
+        "label": "Start Unit",
+        "name": "startunit",
+        "desc": ""
+      },
+      {
+        "label": "End",
+        "name": "end",
+        "desc": "The end of the interval, absolute or relative to the input CHOP."
+      },
+      {
+        "label": "End Unit",
+        "name": "endunit",
+        "desc": ""
+      },
+      {
+        "label": "Scroll Offset",
+        "name": "scroll",
+        "desc": "Without changing the length of the CHOP, you can scroll the channels within its range, and scroll each channel a different amount. By using $C in the parameter, you can make the scroll amount dependent on the channel index."
+      },
+      {
+        "label": "Scroll Offset Unit",
+        "name": "scrollunit",
+        "desc": ""
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page. See Pattern Matching."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      },
+      {
+        "label": "Rename from",
+        "name": "commonrenamefrom",
+        "desc": "The channel pattern to rename. See Pattern Matching."
+      },
+      {
+        "label": "Rename to",
+        "name": "commonrenameto",
+        "desc": "The replacement pattern for the names. The default parameters do not rename the channels. See Pattern Replacement.\t\nExample:\n\nChannel Names: c[1-10:2] ambient\nRename From: c* ambient\nRename To: b[1-5] ambThis example fetches channels c1 c3 c5 c7 c9 and ambient.\t\t\t\nThey are then renamed to to b1 b2 b3 b4 b5 and amb.\t\t\t\nSee the Rename CHOP for a further description of rename patterns."
+      }
+    ]
+  }
+}

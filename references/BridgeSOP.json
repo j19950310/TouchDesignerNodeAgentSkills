@@ -1,0 +1,86 @@
+{
+  "name": "BridgeSOP",
+  "inherits": "SOP",
+  "summary": "The Bridge SOP is useful for skinning trimmed surfaces, holes, creating highly controllable joins between arms and body, branches or tube intersections. The Bridge SOP is similar to the Skin SOP but with much greater control over the resulting surface. Given a set of profiles (i.e. curves on surface) and/or spatial faces, the Bridge SOP builds a NURBS skin with specified tangent and curvature characteristics. The precision of the resulting surface is highly dependent on the number of required cross-sections and on the quality of the profile extraction. High precisions will generate a very dense surface with, potentially, many multiple knots. In general, the higher the order of the curve, the better the fit the Bridge SOP will be able to provide. However, it is generally better to stick to cubics (order 4) curves, as the software is optimized for cubics. Because the Bridge SOP can join both a set of spatial curves and trim curves, it can be used much like the Skin SOP and/or the Fillet SOP. However, bridging trimmed surfaces is more expensive than bridging carved surfaces. You will usually need a Trim, Bridge, or Profile SOP after a Project SOP. Note: To texture-map the resulting skin, use an Orthographic projection rather than a Spline-based projection. This results in better continuity across the surfaces. bridgeSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Group",
+        "name": "group",
+        "desc": "The Group edit field allows you to enter profile groups for profiles and/or faces to bridge. This is optional if you have regular geometric curves or surfaces, however, you must enter something here in order for Bridge to work with profile curves. For example *.0 will Bridge the 0th (first) profiles of all incoming primitives.\t\t\nNote: Always specify the curves on surface if you want the Bridge SOP bridge curves on surfaces; otherwise it will attempt to bridge free-floating curves."
+      },
+      {
+        "label": "Bridge",
+        "name": "bridge",
+        "desc": "Allows bridging of subgroups of N primitives or patterns of primitives.\n\nAll Primitives all -Groups of N Primitives group -Skip Every Nth Primitive skip -"
+      },
+      {
+        "label": "N",
+        "name": "inc",
+        "desc": "Determines the pattern of primitives to bridge using this SOP."
+      },
+      {
+        "label": "Order",
+        "name": "order",
+        "desc": "Sets the spline order for both profile extraction and skinning operations."
+      }
+    ],
+    "Surface Properties": [
+      {
+        "label": "Min X-Sections",
+        "name": "isodivs",
+        "desc": "The minimum number of cross-sections in the resulting skin. If you create a high-density surface, TouchDesigner's level of detail may display the surface less smoothly than it actually is. You can increase the level of detail by adjusting the viewdisplay options (e.g. viewdisplay -l 1.5 SOPmain.persp1 ) for the Viewport.\t\nProduction Tip: If, in generating a smooth surface, you create an extremely complex surface, some of the complexity can be removed without damaging the appearance of the surface by appending a Refine SOP, and using its Unrefine option. In the Refine SOP, set the First U parameter to zero and, in the Unrefine option's parameters, set the U value close to the order of the surface created in the Bridge SOP."
+      },
+      {
+        "label": "Use",
+        "name": "frenet",
+        "desc": "Specifies the type of normal to use for computing direction:\n\nThe Frenet Frame of the Face frenet - The Frenet Frame of the face. This option uses a local coordinate system on the curve to compute the direction.The Normal of the Face normal - The Normal of the face."
+      },
+      {
+        "label": "Circular Arc Fillet",
+        "name": "circular",
+        "desc": "Tells TouchDesigner to try to generate a round fillet rather than a free-form fillet. Only the sign (positive or negative) of the tangent scales is used; the scale magnitude is ignored when building a circular fillet.\t\nThe radius of the fillet is computed automatically and adjusted according to the distance between the rails (curves and/or profiles) and their tangents."
+      },
+      {
+        "label": "Rotate Tangents",
+        "name": "rotatet",
+        "desc": "The scaling and rotation parameters contain three fields. The rotation fields (degrees) apply further rotation to the tangents, while the scale parameter further scales the tangents.\n\nrotatet1 - Applies to the first face in the input.rotatet2 - Applies to all intermediate faces.rotatet3 - Applies to the last face in the input."
+      },
+      {
+        "label": "Scale  Tangents",
+        "name": "scalet",
+        "desc": "The scaling and rotation parameters contain three fields. The rotation fields (degrees) apply further rotation to the tangents, while the scale parameter further scales the tangents.\n\nscalet1 - Applies to the first face in the input.scalet2 - Applies to all intermediate faces.scalet3 - Applies to the last face in the input."
+      },
+      {
+        "label": "Use Curvature",
+        "name": "curvature",
+        "desc": "Takes curvature into consideration as well."
+      },
+      {
+        "label": "Scale Curvatures",
+        "name": "scalec",
+        "desc": "Further scaling of the curvature.\t\nNote: If the resulting skin bulges too greatly, you can achieve a smooth resulting transition between surfaces by disabling the Preserve Tangent & Preserve Curvature Magnitude parameters, and manually tweaking the Tangent Scales and the Curvature Scales. In general, avoid tweaking the Rotations of the Tangents unless you wish to deform the resulting surface.\t\t\t\nIf the bridge bulges on one side but not the other, try increasing the Min. Number of Cross sections in the bridge.\n\n\nscalec1 -scalec2 -scalec3 -"
+      }
+    ],
+    "Profile Extraction": [
+      {
+        "label": "Divisions per Span",
+        "name": "sdivs",
+        "desc": "Number of 2-D points evaluated in each span."
+      },
+      {
+        "label": "Tolerance",
+        "name": "tolerance",
+        "desc": "Precision of 2-D fitting algorithm."
+      },
+      {
+        "label": "Preserve Sharp Corners",
+        "name": "csharp",
+        "desc": "Enables or disables fitting of sharp turns. If cracks appear in the resulting skin, Preserve Sharp Corners is usually a good solution; however, it may add additional knots which can create undesirable \"ripples\" in some cases.\t\nIf this option is disabled, fewer isoparms are generated and the surface may not follow the contours of the profile curves perfectly unless the profile curves were built using the Preserve Sharp Corners option."
+      }
+    ]
+  }
+}

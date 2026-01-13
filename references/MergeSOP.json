@@ -1,0 +1,9 @@
+{
+  "name": "MergeSOP",
+  "inherits": "SOP",
+  "summary": "The Merge SOP merges geometry from multiple SOPs. You can merge SOPs by wiring them into the Merge SOP, and/or you can specify the names in the SOPs parameter, where you can include wildcard Pattern Matching to merge large sets of SOPs with similar names. mergeSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

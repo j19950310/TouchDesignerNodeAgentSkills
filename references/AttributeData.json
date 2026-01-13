@@ -1,0 +1,20 @@
+{
+  "name": "AttributeData",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "owner": {
+      "type": "OP",
+      "desc": " The OP to which this object belongs.",
+      "readonly": true
+    },
+    "val": {
+      "type": "float | int | str | tuple | TDU.Position | TDU.Vector",
+      "desc": " The set of values contained within this object. Dependent on the type of attribute, it may return a float, integer, string, tuple, Position, or Vector. For example Normal attribute data is expressed as a Vector, while Position attribute data is expressed as a Position.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

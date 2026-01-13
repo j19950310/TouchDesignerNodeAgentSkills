@@ -1,0 +1,67 @@
+{
+  "name": "SpriteSOP",
+  "inherits": "SOP",
+  "summary": "The Sprite SOP creates geometry (quad sprites) at point positions defined by the CHOP referenced in the XYZ CHOP parameter. spriteSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "XYZ CHOP",
+        "name": "xyzchop",
+        "desc": "A CHOP with 3 channels is required to specify the X, Y, and Z position of the quad to be generated. Each sample creates 1 quad. The created quads are centered at the points defined by each sample."
+      },
+      {
+        "label": "Camera",
+        "name": "camera",
+        "desc": "The geometry will always face the Camera COMP specified here."
+      },
+      {
+        "label": "Width CHOP",
+        "name": "widthchop",
+        "desc": "A 1 channel CHOP can be specified to set the width of the quad at that sample."
+      },
+      {
+        "label": "Color CHOP",
+        "name": "colorchop",
+        "desc": "A 3 channel CHOP can be specified to set the R, G, and B color values of the quad at that sample."
+      },
+      {
+        "label": "Alpha CHOP",
+        "name": "alphachop",
+        "desc": "A 1 channel CHOP can be specified to set the alpha of the quad at that sample."
+      },
+      {
+        "label": "Perspective Width",
+        "name": "perspectivewidth",
+        "desc": "The width of the geometry created. This parameter only has an effect when the Use Constant Width is less that 1.0."
+      },
+      {
+        "label": "Use Constant Width",
+        "name": "constantwidth",
+        "desc": "This blends between using Perspective Width and Constant Width. When Use Constant Width = 0, width is determined only by Perspective Width, when Use Constant Width = 1, width is determined only by Constant Width parameters below."
+      },
+      {
+        "label": "Constant Width Near",
+        "name": "constantwidthnear",
+        "desc": "The width used for quads located at a position Constant Width Falloff Start or closer."
+      },
+      {
+        "label": "Constant Width Far",
+        "name": "constantwitdhfar",
+        "desc": "The width used for quads located at a position Constant Width Falloff End or farther."
+      },
+      {
+        "label": "Constant Width Falloff Start",
+        "name": "falloffstart",
+        "desc": "At this position the or closer the geometry uses the Constant Width Near parameter for its width."
+      },
+      {
+        "label": "Constant Width Falloff End",
+        "name": "falloffend",
+        "desc": "At this position the or farther the geometry uses the Constant Width Far parameter for its width.\nNOTE: Inbetween Falloff Start and Falloff End the width is determined using a half-cosine falloff between the two values."
+      }
+    ]
+  }
+}

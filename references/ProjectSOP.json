@@ -1,0 +1,114 @@
+{
+  "name": "ProjectSOP",
+  "inherits": "SOP",
+  "summary": "The Project SOP creates curves on surface (also known as trim or profile curves) by projecting a 3D face onto a spline surface, much like a light casts a 2D shadow onto a 3D surface. There are two projection methods: along a vector, or by mapping the face directly onto the parametric space of the surface. You will usually need a Trim SOP, Bridge SOP, or Profile SOP after a Project SOP. For example, in the case of a Trim SOP we might have: Use a Trim SOP to cut a hole in the projected surface (as shown above). Use a Bridge SOP to skin the profile curve to another profile curve. Use a Profile SOP to extract the curve on surface or remap its position. If you end up with a profile curve that is not visible, it may still exist. Confirm a profile curve's existence by clicking on the SOP's info pop-up (using middle-mouse button).",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Face Group",
+        "name": "facegroup",
+        "desc": "The group of faces to be projected onto the spline surfaces. Accepts patterns, as described in Pattern Matching."
+      },
+      {
+        "label": "Surface Group",
+        "name": "surfgroup",
+        "desc": "The group of surfaces to project faces onto. Accepts patterns, as described in Pattern Matching."
+      },
+      {
+        "label": "Cycle Type",
+        "name": "cycle",
+        "desc": "Select the method use to project the 3D faces onto the 3D spline surfaces.\n\nAll on Each Surface in Sequence allseq - If projected parametrically, the spatial relationship between the faces will be preserved. For example, if the text \"hello\" is projected parametrically and in sequence, the letters will appear on the surface naturally, side by side. Sequence is not applicable if projecting along a vector.All on Each Surface Overlapping allover - If projected parametrically, the spatial relationship between the faces is not preserved, so they will appear overlapped in the area of the domain chosen for projection. Overlapping is not applicable if projecting along a vector.One per Surface oneeach - Each face is projected onto a surface in the order in which the face and the surface appear in the input or in their respective groups.Cycled cycled - This is the same as One Per Surface, above, but starts the faces again if there are surfaces left."
+      }
+    ],
+    "Method": [
+      {
+        "label": "Method",
+        "name": "method",
+        "desc": "Select between projecting along a vector or parametrically using the parameters below.\n\nAlong Vector vector - The face is projected along a 3D vector and its image on the surface is converted into a curve on the surface. One spatial curve may generate several profiles depending on its position relative to the surface, the shape of the surface, and the chosen projection side. If the projected face does not intersect the surface at all, no profile curve will be generated.Parametrically parametric - The spatial size of the faces is mapped directly onto the domain of the spline surface. The resulting projection is sensitive to the parameterization of the surface and is likely to appear distorted. It is, however, the fastest of the two projection types and tends to behave well on surfaces with regular shapes and chord-length parameterizations."
+      },
+      {
+        "label": "Axis",
+        "name": "axis",
+        "desc": "The axis along which the four corners of the feature are projected onto the base. When adding the feature from the outside as a Vector paste.\n\nX xaxis - Cartesian axis X, Y, or Z.Y yaxis - Cartesian axis X, Y, or Z.Z zaxis - Cartesian axis X, Y, or Z.Face Normal fnorm - Projection axis occurs along each face's normal. Thus, each face could potentially have a different projection direction than the others. The option also works well for non-planar faces.Minimum Distance mindist - Projects the entire 3D face along the vectors of minimum distance to the surface. The projection resolution is given by the Divisions per Span value.User Defined: other - Enables the Vector fields immediately below to specify the X, Y, and Z components of the vector.Note: When the Minimum Distance option is selected, the Side button becomes disabled because it's irrelevant for this projection type."
+      },
+      {
+        "label": "Vector",
+        "name": "vector",
+        "desc": "The X, Y, and Z components of the projection vector if none of the main axes is chosen in the Axis parameter above.\n\nvector1 -vector2 -vector3 -"
+      },
+      {
+        "label": "Side",
+        "name": "projside",
+        "desc": "Select which sides of the geometry to project on, closest or farthest.\n\nClosest closest - Will project the face onto the closest part of the surface in either direction of projection vector. For example, if a curve being projected onto a tube is inside the tube, it will yield two profiles, one on each side of the tube; if the curve is outside the tube, it will project onto the side closest to it.Farthest farthest - The reverse of Closest. In the example above, Farthest would also yield two images if the curve is inside the tube, but it will choose the farthest side if the curve is outside the tube."
+      },
+      {
+        "label": "Divisions per Span",
+        "name": "sdivs",
+        "desc": "The number of points to be computed on the spatial face between successive spans. A span is the line connecting two consecutive CVs on a polygon, or the arc between two breakpoints on a spline curve. The projection tends to become more accurate as the number of divisions increases."
+      },
+      {
+        "label": "Ray Tolerance",
+        "name": "rtolerance",
+        "desc": "Controls the precision of the ray intersection with the surface. The ray is cast along the projection vector from every point of the 3-D curve."
+      },
+      {
+        "label": "Fit Tolerance",
+        "name": "ftolerance",
+        "desc": "Controls the 2-D fitting precision and is typically less than 0.01."
+      },
+      {
+        "label": "Max UV Gap (%)",
+        "name": "uvgap",
+        "desc": "This specifies what percentage of the size of the surface domain is acceptable for two separate profiles to be joined into a single curve."
+      },
+      {
+        "label": "Order",
+        "name": "order",
+        "desc": "The spline order of the resulting profile curve. The type of curve (Bzier or NURBS) is inherited from the spatial curve. The order, however, is not inherited because the spline order provides useful control over the quality of the fit. If the spatial face is a polygon, the profile will be a NURBS curve."
+      },
+      {
+        "label": "Preserve Sharp Corners",
+        "name": "csharp",
+        "desc": "Controls the precision with which sharp corners in the projection curve are interpolated. It should be on when the projection has areas of high changes in curvature."
+      },
+      {
+        "label": "Super Accurate Projection",
+        "name": "accurate",
+        "desc": "Use a very accurate yet expensive algebraic pruning algorithm to determine the intersection of the vector with the surface."
+      },
+      {
+        "label": "U from",
+        "name": "ufrom",
+        "desc": "Specifies which of the spatial coordinates - X, Y, or Z - must be mapped to the U parametric direction of the surface.\n\nX Coordinate uvx -Y Coordinate uvy -Z Coordinate uvz -"
+      },
+      {
+        "label": "V from",
+        "name": "vfrom",
+        "desc": "Specifies which of the spatial coordinates - X, Y, or Z - must be mapped to the V parametric direction of the surface.\n\nX Coordinate uvx -Y Coordinate uvy -Z Coordinate uvz -"
+      },
+      {
+        "label": "Map Profile to Range:",
+        "name": "userange",
+        "desc": "This option is on by default. It causes the profile to be scaled and translated to fit within the surface's domain ranges described below. If this option is off, the profile's coordinates are mapped onto the surface domain without any transformation; consequently, the profile will not be visible if its points are not inside the domain of the target surface.\nTypically, the projected face should not be mapped to the U/V range if it was previously extracted from the same surface using the Profile SOP with the Parametrically to XY option selected.\t\t\t\nThe extraction and re-projection tandem can be very useful in achieving the modeling goals currently attainable only with 3D curves. Such tasks include the ability to edit the points of a profile, joining, stitching, or filleting profiles together, carving or refining profiles, etc. By extracting a profile parametrically to XY, Touch creates a 3D face that is identical to the 2D profile but has an additional (constant) Z component.\t\t\t\nThe resulting 3D curve can be modeled using all the 3D tools available. Finally, the modeled 3D face can be reapplied onto the surface parametrically, making sure that the range mapping option is off."
+      },
+      {
+        "label": "U Range",
+        "name": "urange",
+        "desc": "Indicates in percentages what part of the U surface domain is the mapping area. A full range of 0-1 will cause the profiles to be mapped to the entire domain in the U parametric direction. The range is not restricted to the 0-1 interval.\n\nurange1 -urange2 -"
+      },
+      {
+        "label": "V Range",
+        "name": "vrange",
+        "desc": "Indicates in percentages what part of the V surface domain is the mapping area. A full range of 0-1 will cause the profiles to be mapped to the entire domain in the V parametric direction. The range is not restricted to the 0-1 interval.\n\nvrange1 -vrange2 -"
+      },
+      {
+        "label": "Mapping Type",
+        "name": "maptype",
+        "desc": "Select how to reposition and scale an existing profile to fit within the specified domain range.\n\nUniform unif - Mapping converts the spatial coordinates of the projection faces to (U,V) points in the domain of the surface without taking into account the parameterization of the surface.Chord Length chordlen - Mapping takes into account the surface parameterization and attempts to compute a projection best suited to the spatial and parametric determinants of the model.If the face is not mapped to range, it's vertices will be transferred to the profile without any transformation. Use this technique together with the parametric extraction in the Profile SOP to edit the points of a profile generated by a SOP other than Project: extract, edit the points, then project again."
+      }
+    ]
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "name": "Monitor",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "index": {
+      "type": "int",
+      "desc": " The monitor position in the list.",
+      "readonly": true
+    },
+    "isPrimary": {
+      "type": "bool",
+      "desc": " Returns true, if this monitor is the primary display.",
+      "readonly": true
+    },
+    "isAffinity": {
+      "type": "bool",
+      "desc": " Returns true, if this monitor is connected to the GPU that has been selected for GPU Affinity. Always True if GPU Affinity is not used.",
+      "readonly": true
+    },
+    "connectedGPUName": {
+      "type": "str",
+      "desc": " The name associated with this monitor's GPU.",
+      "readonly": true
+    },
+    "connectedGPUIndex": {
+      "type": "int",
+      "desc": " The index of this monitor's GPU.",
+      "readonly": true
+    },
+    "width": {
+      "type": "int",
+      "desc": " The width of the monitor area, measured in pixels.",
+      "readonly": true
+    },
+    "height": {
+      "type": "int",
+      "desc": " The height of the monitor area, measured in pixels.",
+      "readonly": true
+    },
+    "left": {
+      "type": "int",
+      "desc": " The position of left edge of the monitor area, measured in pixels.",
+      "readonly": true
+    },
+    "right": {
+      "type": "int",
+      "desc": " The position of right edge of the monitor area, measured in pixels.",
+      "readonly": true
+    },
+    "top": {
+      "type": "int",
+      "desc": " The position of top edge of the monitor area, measured in pixels.",
+      "readonly": true
+    },
+    "bottom": {
+      "type": "int",
+      "desc": " The position of bottom edge of the monitor area, measured in pixels.",
+      "readonly": true
+    },
+    "displayName": {
+      "type": "str",
+      "desc": " The unique display name associated with this monitor.",
+      "readonly": true
+    },
+    "description": {
+      "type": "str",
+      "desc": " A description of the monitor or its display adapter.",
+      "readonly": true
+    },
+    "dpiScale": {
+      "type": "float",
+      "desc": " The DPI Scaling factor the monitor is current set to.",
+      "readonly": true
+    },
+    "scaledWidth": {
+      "type": "int",
+      "desc": " The width of the monitor area, measured in points.",
+      "readonly": true
+    },
+    "scaledHeight": {
+      "type": "int",
+      "desc": " The height of the monitor area, measured in points.",
+      "readonly": true
+    },
+    "scaledLeft": {
+      "type": "int",
+      "desc": " The position of left edge of the monitor area, measured in points.",
+      "readonly": true
+    },
+    "scaledRight": {
+      "type": "int",
+      "desc": " The position of right edge of the monitor area, measured in points.",
+      "readonly": true
+    },
+    "scaledTop": {
+      "type": "int",
+      "desc": " The position of top edge of the monitor area, measured in points.",
+      "readonly": true
+    },
+    "scaledBottom": {
+      "type": "int",
+      "desc": " The position of bottom edge of the monitor area, measured in points.",
+      "readonly": true
+    },
+    "serialNumber": {
+      "type": "str",
+      "desc": " The serial number name associated with this monitor. May be blank.",
+      "readonly": true
+    },
+    "refreshRate": {
+      "type": "float",
+      "desc": " The refresh rate the monitor is currently running at.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

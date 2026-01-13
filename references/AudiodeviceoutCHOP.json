@@ -1,0 +1,9 @@
+{
+  "name": "AudiodeviceoutCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

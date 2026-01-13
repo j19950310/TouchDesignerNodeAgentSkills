@@ -1,0 +1,26 @@
+{
+  "name": "DongleList",
+  "inherits": "",
+  "summary": "",
+  "members": {},
+  "methods": {
+    "refreshDongles": {
+      "signature": "refreshDongles()",
+      "desc": " Refreshes the list of dongles connected to the system and their product codes."
+    },
+    "encrypt": {
+      "signature": "encrypt(firmCode, productCode, data)",
+      "desc": " Encrypts a string or byte array using a CodeMeter dongle with a given firm code and product code installed on it. If successful it returns a byte array with the encrypted data. firmCode - The firm code to use. It must be present on the dongle. productCode - The product code to use. It must be present on the dongle. data - A string or byte array to encrypt. Must be 16 bytes in size at least."
+    },
+    "decrypt": {
+      "signature": "decrypt(firmCode, productCode, data)",
+      "desc": " Decrypts a string or byte array using a CodeMeter dongle with a given firm code and product code installed on it. If successful it returns a byte array with the decrypted data. firmCode - The firm code to use. It must be present on the dongle. productCode - The product code to use. It must be present on the dongle. data - A string or byte array to decrypt. Must be 16 bytes in size at least."
+    },
+    "productCodeInstalled": {
+      "signature": "productCodeInstalled()",
+      "desc": " Returns True if the provided product code is installed on any of the connected dongles."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

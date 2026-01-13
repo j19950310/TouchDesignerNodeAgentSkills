@@ -1,0 +1,91 @@
+{
+  "name": "NetworkEditor",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "showBackdropCHOPs": {
+      "type": "bool",
+      "desc": " Enable or disable CHOP viewers as backdrops.",
+      "readonly": false
+    },
+    "showBackdropGeometry": {
+      "type": "bool",
+      "desc": " Enable or disable SOP and Geometry object viewers as backdrops.",
+      "readonly": false
+    },
+    "showBackdropTOPs": {
+      "type": "bool",
+      "desc": " Enable or disable TOP viewers as backdrops.",
+      "readonly": false
+    },
+    "showColorPalette": {
+      "type": "bool",
+      "desc": " Enable or disable display of the operator color palette selector.",
+      "readonly": false
+    },
+    "showDataLinks": {
+      "type": "bool",
+      "desc": " Enable or disable operator data links.",
+      "readonly": false
+    },
+    "showList": {
+      "type": "bool",
+      "desc": " Control display of operators as a list, or connected nodes.",
+      "readonly": false
+    },
+    "showNetworkOverview": {
+      "type": "bool",
+      "desc": " Enable or disable display of the network overview.",
+      "readonly": false
+    },
+    "showParameters": {
+      "type": "bool",
+      "desc": " Enable or disable display of the currently selected operator parameters.",
+      "readonly": false
+    },
+    "straightLinks": {
+      "type": "bool",
+      "desc": " Control display of operator links as straight or curved.",
+      "readonly": false
+    },
+    "x": {
+      "type": "float",
+      "desc": " Get or set the x coordinate of the network editor area, where 1 unit = 1 pixel when zoom = 1.",
+      "readonly": false
+    },
+    "y": {
+      "type": "float",
+      "desc": " Get or set the y coordinate of the network editor area, where 1 unit = 1 pixel when zoom = 1.",
+      "readonly": false
+    },
+    "zoom": {
+      "type": "float",
+      "desc": " Get or set the zoom factor of the network editor area, where a zoom factor of 1 draws each node at its unscaled resolution.",
+      "readonly": false
+    }
+  },
+  "methods": {
+    "fitWidth": {
+      "signature": "fitWidth(width)",
+      "desc": " Fit the network area to specified width, specified in node units. This affects the zoom factor. width - The width to fit to."
+    },
+    "fitHeight": {
+      "signature": "fitHeight(height)",
+      "desc": " Fit the network area to specified height, specified in node units. This affects the zoom factor. height - The height to fit to."
+    },
+    "home": {
+      "signature": "home(zoom=True, op=None)",
+      "desc": " Home all operators in the network. zoom - (Keyword, Optional) When true, the view will be scaled accordingly, otherwise the nodes will only be re-centered. op - (Keyword, Optional) If an operator is specified, the network will be homed around its location.p = ui.panes['pane1'] n = op('/project1') p.home(op=n) p = ui.panes[2] p.home(zoom=True)"
+    },
+    "homeSelected": {
+      "signature": "homeSelected(zoom=True)",
+      "desc": " Home all selected operators in the network. zoom - (Keyword, Optional) When true, the view will be scaled accordingly, otherwise the nodes will only be re-centered."
+    },
+    "placeOPs": {
+      "signature": "placeOPs(listOfOPs, inputIndex=None, outputIndex=None, delOP=None, undoName='Operators')",
+      "desc": " Use the mouse to place the specified operators in the pane. listOfOps - The list of operators to be placed. inputIndex - If specified, which input index to connect to. outputIndex - If specified, which output index to connect to. delOP - If specified, deletes that operator immediately after placing the listOfOPs. undoName - Describes the Undo operation."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

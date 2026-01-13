@@ -1,0 +1,140 @@
+{
+  "name": "NullMAT",
+  "inherits": "MAT",
+  "summary": "The Null MAT has no effect on the data. It is an instance of the MAT connected to its input. It doesn't do much but comes in handy when building networks. nullMAT_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Null": [],
+    "Deform": [
+      {
+        "label": "Deform",
+        "name": "dodeform",
+        "desc": "Enables deforms on this material."
+      },
+      {
+        "label": "Get Bone Data:",
+        "name": "deformdata",
+        "desc": "Specifies where the deform bone data will be obtained.\n\nFrom a SOP sop -From another MAT mat -From a DeformIn MAT deformin -"
+      },
+      {
+        "label": "SOP with Capture Data",
+        "name": "targetsop",
+        "desc": "Specifies the SOP that contains the deform capture attributes."
+      },
+      {
+        "label": "pCaptPath Attrib",
+        "name": "pcaptpath",
+        "desc": "Specifies the name of the pCaptPath attribute to use. When your geometry has been put through a Bone Group SOP, the attributes will be split into names like pCaptPath0, pCaptPath1. You can only render 1 bone group at a time, so this should match the group you are rendering with this material."
+      },
+      {
+        "label": "pCaptData Attrib",
+        "name": "pcaptdata",
+        "desc": "Much like pCaptPath Attrib."
+      },
+      {
+        "label": "Skeleton Root Path",
+        "name": "skelrootpath",
+        "desc": "Specifies the path to the COMP where the root of the skeleton is located."
+      },
+      {
+        "label": "MAT",
+        "name": "mat",
+        "desc": "When obtaining deform data from a MAT or a Deform In MAT, this is where that MAT is specified."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Blending(Transparency)",
+        "name": "blending",
+        "desc": "This toggle enables and disables blending. However see the wiki article Transparency."
+      },
+      {
+        "label": "Source Color *",
+        "name": "srcblend",
+        "desc": "This value is multiplied by the color value of the pixel that is being written to the Color-Buffer (also know as the Source Color).\n\nZero zero -Dest Color dcol -One Minus Dest Color omdcol -Source Alpha sa -One Minus Source Alpha omsa -Dest Alpha da -One Minus Dest Alpha omda -Source Alpha Saturate sas -One one -"
+      },
+      {
+        "label": "Destination Color *",
+        "name": "destblend",
+        "desc": "This value is multiplied by the color value of the pixel currently in the Color-Buffer (also known as the Destination Color).\n\nOne one -Src Color scol -One Minus Src Color omscol -Source Alpha sa -One Minus Source Alpha omsa -Dest Alpha da -One Minus Dest Alpha omda -Zero zero -"
+      },
+      {
+        "label": "Separate Alpha Function",
+        "name": "separatealphafunc",
+        "desc": "This toggle enables and disables separate blending options for the alpha values."
+      },
+      {
+        "label": "Source Alpha *",
+        "name": "srcblenda",
+        "desc": "This value is multiplied by the alpha value of the pixel that is being written to the Color-Buffer (also know as the Source Alpha).\n\nZero zero -Dest Color dcol -One Minus Dest Color omdcol -Source Alpha sa -One Minus Source Alpha omsa -Dest Alpha da -One Minus Dest Alpha omda -Source Alpha Saturate sas -One one -"
+      },
+      {
+        "label": "Destination Alpha *",
+        "name": "destblenda",
+        "desc": "This value is multiplied by the alpha value of the pixel currently in the Color-Buffer (also known as the Destination Alpha).\n\nOne one -Src Color scol -One Minus Src Color omscol -Source Alpha sa -One Minus Source Alpha omsa -Dest Alpha da -One Minus Dest Alpha omda -Zero zero -"
+      },
+      {
+        "label": "Depth Test",
+        "name": "depthtest",
+        "desc": "Enables and disables the Depth-Test. If the depth-test is disabled, depths values aren't written to the Depth-Buffer."
+      },
+      {
+        "label": "Depth Test Function",
+        "name": "depthfunc",
+        "desc": "The depth value of the pixel being drawn is compared to the depth value currently in the depth-buffer using this function. If the test passes then the pixel is drawn to the Frame-Buffer. If the test fails the pixel is discarded and no changes are made to the Frame-Buffer.\n\nLess Than less -Less Than or Equal lessorequal -Equal equal -Greater Than greater -Greater Than or Equal greaterorequal -Not Equal notequal -Always always -"
+      },
+      {
+        "label": "Write Depth Values",
+        "name": "depthwriting",
+        "desc": "If Write Depth Values is on, pixels that pass the depth-test will write their depth value to the Depth-Buffer. If this isn't on then no changes will be made to the Depth-Buffer, regardless of if the pixels drawn pass or fail the depth-test."
+      },
+      {
+        "label": "Discard Pixels Based on Alpha",
+        "name": "alphatest",
+        "desc": "This enables or disables the pixel alpha test."
+      },
+      {
+        "label": "Keep Pixels with Alpha",
+        "name": "alphafunc",
+        "desc": "This menu works in conjunction with the Alpha Threshold parameter below in determining which pixels to keep based on their alpha value.\n\nLess Than less -Less Than or Equal lessorequal -Greater Than greater -Greater Than or Equal greaterorequal -"
+      },
+      {
+        "label": "Alpha Threshold",
+        "name": "alphathreshold",
+        "desc": "This value is what the pixel's alpha is compared to to determine if the pixel should be drawn. Pixels with alpha greater than the Alpha Threshold will be drawn. Pixels with alpha less than or equal to the Alpha Threshold will not be drawn."
+      },
+      {
+        "label": "Wire Frame",
+        "name": "wireframe",
+        "desc": "Enables and disables wire-frame rendering with the option of OpenGL Tesselated or Topology based wireframes.\n\nOff off -OpenGL Tesselated Wire Frame tesselated -Topology Wire Frame topology -"
+      },
+      {
+        "label": "Line Width",
+        "name": "wirewidth",
+        "desc": "This value is the width that the wires will be. This value is in pixels."
+      },
+      {
+        "label": "Cull Face",
+        "name": "cullface",
+        "desc": "Selects which faces to render.\n\nUse Render Setting userender - Use the render settings found in the Render or Render Pass TOP.Neither neither - Do not cull any faces, render everything.Back Faces backfaces - Cull back faces, render front faces.Front Faces frontfaces - Cull front faces, render back faces.Both Faces bothfaces - Cull both faces, render nothing."
+      },
+      {
+        "label": "Polygon Depth Offset",
+        "name": "polygonoffset",
+        "desc": "Turns on the polygon offset feature."
+      },
+      {
+        "label": "Offset Factor",
+        "name": "polygonoffsetfactor",
+        "desc": ""
+      },
+      {
+        "label": "Offset Units",
+        "name": "polygonoffsetunits",
+        "desc": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "VFS",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "owner": {
+      "type": "OP",
+      "desc": " Get the OP owner.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "addByteArray": {
+      "signature": "addByteArray(byteArray, name)",
+      "desc": " Add an embedded file from a bytearray to the component. Returns a VFSFile instance of the added file. To delete the file, see destroy() on VFSFile Class. byteArray - A bytearray or bytes object representing the contents of the file. name - The name of the file on VFS."
+    },
+    "addFile": {
+      "signature": "addFile(filePath, overrideName=None)",
+      "desc": " Add an embedded file from disk to the component with an option to override the name. Returns a VFSFile instance of the added file. To delete the file, see destroy() on VFSFile Class. filePath - The path of the file on disk to add. overrideName (Keyword, Optional) - When specified, will override the name of the file in VFS."
+    },
+    "export": {
+      "signature": "export(folder, pattern='*', overwrite=False)",
+      "desc": " Exports any matching files to the folder on disk. If overwrite is True then any existing files on disks with the same name will be overwritten. Returns a list of paths on disk to the exported files. folder - The folder on disk to export the files to. pattern (Keyword, Optional) - The pattern to match names by. overwrite (Keyword, Optional) - When True, will overwrite any files that share the same name.# VFS contains one file with name 'A/B.tif' COMP.vfs.export('C:/tmp') # returns ['C:/tmp/A/B.tif']"
+    },
+    "find": {
+      "signature": "find(pattern='*')",
+      "desc": " Finds all files in VFS with names matching the pattern. Returns a list of VFSFile objects. pattern (Keyword, Optional) - The pattern to match names by."
+    },
+    "len": {
+      "signature": "len(VFS)",
+      "desc": " Returns the total number of virtual files. a = len(op('base1').vfs)"
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

@@ -1,0 +1,101 @@
+{
+  "name": "SerialCHOP",
+  "inherits": "CHOP",
+  "summary": "The Serial CHOP is used for serial communication through an external port, using the RS-232 protocol. These ports are usually a 9 pin connector, or a USB port on new machines. (Using a USB port requires a USB-to-serial adaptor and driver.) All of a computer's available serial ports can be found in the Device Manager under the Windows operating system. Their names begin with 'COM'. Example: COM1, COM2, COM3, etc. This CHOP monitors changes in its input channels, and sends the corresponding script through the serial connection. Any ASCII numeric digits '0'..'9' that are received, are stored and reflected in the output channel named 'return'. When you need to receive more complex data, other than simple ASCII numbers use the Serial DAT. See also Serial DAT, serialDAT_Class, Arduino. serialCHOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Port": [
+      {
+        "label": "Active",
+        "name": "active",
+        "desc": "This check box enables the serial connection."
+      },
+      {
+        "label": "State",
+        "name": "state",
+        "desc": "The type of input transition to monitor.\n\nOff to On offtoon -While On on -On to Off ontooff -While Off off -Value Change valuechange -"
+      },
+      {
+        "label": "Port",
+        "name": "port",
+        "desc": "Selects the COM port that the serial connection will use.\n\nCOM3 com3 -"
+      },
+      {
+        "label": "Baud Rate",
+        "name": "baudrate",
+        "desc": "The maximum number of bits of information, including \"control\" bits, that are transmitted per second. Check your input device's default baud rate and set accordingly."
+      },
+      {
+        "label": "Baud Rate Menu",
+        "name": "baudmenu",
+        "desc": "Use this menu to select from some commonly used baud rates.\n\n1200 1200 -2400 2400 -9600 9600 -19200 19200 -38400 38400 -57600 57600 -115200 115200 -230400 230400 -460800 460800 -921600 921600 -1382400 1382400 -"
+      },
+      {
+        "label": "Data Bits",
+        "name": "databits",
+        "desc": "This parameter sets the number of data bits sent in each. Data bits are transmitted \"backwards\". Backwards refers to the order of transmission, which is from least significant bit (LSB) to most significant bit (MSB). To interpret the data bits, you must read from right to left.\n\n6 6 -7 7 -8 8 -9 9 -"
+      },
+      {
+        "label": "Parity",
+        "name": "parity",
+        "desc": "This parameter can be set to none, even, or odd. The optional parity bit follows the data bits and is included as a simple means of error checking. Parity bits work by specifying ahead of time whether the parity of the transmission is to be even or odd. If the parity is set to be odd, the transmitter will then set the parity bit in such a way as to make an odd number of 1's among the data bits and the parity bit.\n\nEven even -Odd odd -None none -"
+      },
+      {
+        "label": "Stop Bits",
+        "name": "stopbits",
+        "desc": "The last part of transmission packet consists of 1 or 2 Stop bits. The connection will now wait for the next Start bit.\n\n1 1 -2 2 -"
+      }
+    ],
+    "Scripts": [
+      {
+        "label": "Script",
+        "name": "script",
+        "desc": "Sequence of scripts corresponding to input channels. These strings are sent out the serial port when the corresponding channel change is detected. For example, Script 2 is sent to the serial port when the third input channel goes from off to on. These scripts will also convert escape sequences like <CR> and \\n for carriage returns and \\r for line feed.\n\nCallback script0callback - Enter the script for Script 0 here."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page. See Pattern Matching."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      },
+      {
+        "label": "Rename from",
+        "name": "commonrenamefrom",
+        "desc": "The channel pattern to rename. See Pattern Matching."
+      },
+      {
+        "label": "Rename to",
+        "name": "commonrenameto",
+        "desc": "The replacement pattern for the names. The default parameters do not rename the channels. See Pattern Replacement.\t\nExample:\n\nChannel Names: c[1-10:2] ambient\nRename From: c* ambient\nRename To: b[1-5] ambThis example fetches channels c1 c3 c5 c7 c9 and ambient.\t\t\t\nThey are then renamed to to b1 b2 b3 b4 b5 and amb.\t\t\t\nSee the Rename CHOP for a further description of rename patterns."
+      }
+    ]
+  }
+}

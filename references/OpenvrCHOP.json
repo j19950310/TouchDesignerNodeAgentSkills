@@ -1,0 +1,14 @@
+{
+  "name": "OpenvrCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {},
+  "methods": {
+    "triggerHapticPulse": {
+      "signature": "triggerHapticPulse(controllerIndex, analogIndex, durationMilliseconds)",
+      "desc": " Triggers a haptic/vibration pulse on the given controller/analog index for the specified number of milliseconds. controllerIndex - 0 based controller index. Same order as the controllers are listed in the OpenVR CHOP. analogIndex - index of the analog button/pad. Currently only 0 is supported on Vive hardware. durationMilliSeconds - The length of the feedback in milliseconds. Anything equal to or above 4ms does not seem to work with current hardware."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

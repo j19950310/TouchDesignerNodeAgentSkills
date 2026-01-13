@@ -1,0 +1,20 @@
+{
+  "name": "SyncoutCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {
+    "timecode": {
+      "type": "tdu.Timecode",
+      "desc": " Get a Timecode object for the timecode data representation of the last sent index. See Timecode Class.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "send": {
+      "signature": "send(message)",
+      "desc": " Send an auxiliary message. The message must be serializable. The message will come through the onReceive callback of the Sync In CHOP. message - A serializable message."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

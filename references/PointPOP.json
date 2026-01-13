@@ -1,0 +1,60 @@
+{
+  "name": "PointPOP",
+  "inherits": "POP",
+  "summary": "The Point POP is similar to the Primitive POP but it creates points only and has no inputs. It is suitable for creating single-point POPs that can act like Uniforms in a Math Mix POP or Math Combine POP when combining with other attributes. (Math Mix and Combine let you combine single-point POPs with multi-point POPs.) It is useful for creating POPs with no P attribute, like for example, one Color attribute. it is useful for creating a simple point list for the Field POP and Force POP (one point per field or force). Any attributes can be created on the Setup page, then you give each point values on the Points page. For every point in the point list, it creates a Point Primitive in the primitive list (attach a POP to DAT to confirm, and select the class Primitive). You can create point only with no primitives by turning off Create Point Primitives. pointPOP_Class",
+  "members": {},
+  "methods": {},
+  "parameters": {
+    "Setup": [
+      {
+        "label": "Create P Attribute",
+        "name": "createp",
+        "desc": "Enable adding the position attribute"
+      },
+      {
+        "label": "Create Point Primitives",
+        "name": "createpointprim",
+        "desc": "Enable creating point primitives"
+      },
+      {
+        "label": "New Attribute",
+        "name": "attr",
+        "desc": "Start of Sequential Parameter Blocks to create new attributes.\n\nName attr0name - ⊞ - Choose to create a predefined attribute or a custom attribute.\n\nCustom custom -N n -Color color -Tex tex -PointScale pointscale -LineWidth linewidth -\n\n\n\nCustom Name attr0customname - The name of the new cutom attribute.\n\n\n\nType attr0type - ⊞ - Determines the type.\n\nfloat float -double double -int int -uint uint -dir dir -dbl dir ddir -\n\n\n\nNumber of Components attr0numcomps - ⊞ - Number of components of the new attribute.\n\n1 1 -2 2 -3 3 -4 4 -"
+      }
+    ],
+    "Points": [
+      {
+        "label": "Point",
+        "name": "pt",
+        "desc": "Position pt0posx -Position pt0posy -Position pt0posz -"
+      }
+    ],
+    "Common": [
+      {
+        "label": "Bypass",
+        "name": "bypass",
+        "desc": "Pass through the first input to the output unchanged."
+      },
+      {
+        "label": "Free Extra GPU Memory",
+        "name": "freeextragpumem",
+        "desc": "Free memory that has accumulated when output memory has grown and shrunk."
+      },
+      {
+        "label": "Delete Input Attributes",
+        "name": "delinputattrs",
+        "desc": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch."
+      },
+      {
+        "label": "Parameter Color Space",
+        "name": "parmcolorspace",
+        "desc": "Controls how all color parameters on this node are interpreted. The color values as treated as being in the selected color space, and are converted to the Working Color Space before they are used as part of the node's operation. Note that this does not change the color space of the node itself, as that is always in the Working Color Space.\n\nsRGB srgb - sRGB color space, with sRGB transfer function. Considered an SDR color space with respect to Reference White.\nsRGB - Linear srgblinear - sRGB color space, with linear transfer function. Considered an SDR color space with respect to Reference White.\nRec.601 (NTSC) rec601ntsc - Rec.601 with NTSC primaries color space, with Rec.601 transfer function. Considered an SDR color space with respect to Reference White.\nRec.709 rec709 - Rec.709 color space, with Rec.709 (same as Rec.2020) transfer function. Considered an SDR color space with respect to Reference White.\nRec.2020 rec2020 - Rec.2020 color space, with Rec.2020 (same as Rec.709) transfer function. Considered an HDR color space with respect to Reference White.\nDCI-P3 dcip3 - DCI-P3 color space, with D65 white point and 2.6 gamma transfer function. Considered an HDR color space with respect to Reference White.\nDCI-P3 (D60) dcip3d60 - DCI-P3 \"D60 sim\" color space, with D60 white point, and 2.6 gamma transfer function. Considered an HDR color space with respect to Reference White.\nDisplay-P3 (D65) displayp3d65 - Display-P3 color space, with D65 white point, and sRGB gamma transfer function. Considered an HDR color space with respect to Reference White.\nACES2065-1 aces2065-1 - ACES 2065-1 (also known as ACES AP0) color space, with a linear gamma transfer function. Considered an HDR color space with respect to Reference White.\nACEScg acescg - ACEScg (also known as ACES AP1) color space, with a linear gamma transfer function. Considered an HDR color space with respect to Reference White.\nPassthrough passthrough - When selected, the color values will be used as-is in the operation, without any modification or attempt to convert them into the Working Color Space."
+      },
+      {
+        "label": "Parameter Reference White",
+        "name": "parmreferencewhite",
+        "desc": "When converting a parameter color value to the Working Color Space, this controls how it should be treated with respect to Reference White. If the Working Color Space is the same Reference White, then no adjustment is done. If they are different, then the Reference White level (brightness) of this color will be adjusted to the range expected by the Working Color Space. For example if the project is set to have a SDR Reference White of 120 nits, and the HDR Reference White is 80 nits, then a color of (1, 1, 1), which is 120 nits in the SDR color space, will be converted to be (1.5, 1.5, 1.5), which is 120 nits still in the HDR Working Color Space.\n\nDefault For Color Space default - Will use either the SDR or the HDR Reference White, based on the color space selected.\nUse Parent Panel useparent - Will use the Reference White that the parent panel has selected. If the top-level panel also has 'Use Parent' selected, then 'UI Reference White' will be used.\nStandard (SDR) sdr - Will treat the Parameter Color Space as SDR for it's reference white value.\nHigh (HDR) hdr - Will treat the Parameter Color Space as HDR for it's reference white value.\nUI ui - Will treat the Parameter Color Space as UI for it's reference white value. This uses the 'UI Reference White Nits' value for it's brightness."
+      }
+    ]
+  }
+}

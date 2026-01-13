@@ -1,0 +1,94 @@
+{
+  "name": "LookupCHOP",
+  "inherits": "CHOP",
+  "summary": "The Lookup CHOP outputs values from a lookup table. The first input (the Index Channel) is an index into the second input (the Lookup Table). Lookup outputs interpolated values from the lookup table. Both the Index and Lookup Tables can contain any number of channels. An Index sample with value 0 maps to the beginning (first sample) of the lookup table, and an index sample with value of 1 maps to the end (last sample) of the lookup table. The output CHOP is the same length as the Index input. It is the same number of channels as the Lookup Table input, and has the same channel names as the Lookup Table input. The output is filled with the data extracted from the lookup tables. Indexes that fall between two lookup table samples are interpolated. The lookup table can be sampled outside its range. NOTE: The Extend Conditions of the lookup table are used in this case where the index is less than 0 or greater than 1. The sample rate of the output is the sample rate of the Index input. The Lookup CHOP can be used to fetch values from a color lookup table, where a single index produces red, green and blue channels. It can also be used for rolloff or decay tables, where it specifies how much a parameter drops with distance. lookupCHOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Lookup": [
+      {
+        "label": "Index Range",
+        "name": "index",
+        "desc": "The Index Range maps the index channel's values to the lookup table's start and end and defaults to 0 and 1. The first parameter represents the start of the lookup table. When the index channel has this value, it will index the start of the lookup table. The second parameter represents the end of the lookup table and behaves in the same way.\n\nindex1 -index2 -"
+      },
+      {
+        "label": "Cyclic Range",
+        "name": "cyclic",
+        "desc": "Adapts the range of the Lookup Table (2nd input) for cyclic or non-cyclic input indices. When using a cyclic input index (1st input), the lookup value for index 0.0 and 1.0 result in the same value. To avoid this, set Cyclic Range to Yes and the lookup will cycle smoothly.\n\nAutomatic auto - Checks the right extend condition of each channel (Assumes type cycle and mirror are cyclic lookups).Yes yes - For looking up a cyclic output (oscillator, beat driven output etc).No no - For looking up a single wave (slider mapping, etc)."
+      },
+      {
+        "label": "Per Index Channel",
+        "name": "chanmatch",
+        "desc": "Determines how index channels are mapped to lookup Channel tables.\n\nOne Lookup Table Channel onetoone - The first index channel is matched to the full lookup table.All Lookup Table Channels onetomany - Each index channel is matched with every lookup table."
+      },
+      {
+        "label": "Match by",
+        "name": "match",
+        "desc": "Determines how index channels are matched with a lookup channel in 'One Lookup Table Channel' mode.\n\nChannel Number index - An index channel is matched to a lookup table by its index within the clip. Lookup tables are cycled if there are few of them than index channels.Channel Name name - An index channel is matched to a lookup table by name. Unmatched index channels are left \"as is\"."
+      },
+      {
+        "label": "Interpolate",
+        "name": "interp",
+        "desc": "When on, the input can be interpolated between samples. When off, the nearest sample is used."
+      },
+      {
+        "label": "Extend Left",
+        "name": "left",
+        "desc": "The left extend conditions (before/after range) for the lookup output.\n\nHold hold - Hold the current value of the channel.Slope slope - Continue the slope before the start of the channel.Cycle cycle - Cycle the channel repeatedly.Mirror mirror - Cycle the channel repeatedly, mirroring every other cycle.Default Value default - Use the constant value specified in the Default Value parameter"
+      },
+      {
+        "label": "Extend Right",
+        "name": "right",
+        "desc": "The right extend conditions (before/after range) for the lookup output.\n\nHold hold - Hold the current value of the channel.Slope slope - Continue the slope after the end of the channel.Cycle cycle - Cycle the channel repeatedly.Mirror mirror - Cycle the channel repeatedly, mirroring every other cycle.Default Value default - Use the constant value specified in the Default Value parameter"
+      },
+      {
+        "label": "Default Value",
+        "name": "defval",
+        "desc": "The value used for the Default Value extend condition."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page. See Pattern Matching."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      },
+      {
+        "label": "Rename from",
+        "name": "commonrenamefrom",
+        "desc": "The channel pattern to rename. See Pattern Matching."
+      },
+      {
+        "label": "Rename to",
+        "name": "commonrenameto",
+        "desc": "The replacement pattern for the names. The default parameters do not rename the channels. See Pattern Replacement.\t\nExample:\n\nChannel Names: c[1-10:2] ambient\nRename From: c* ambient\nRename To: b[1-5] ambThis example fetches channels c1 c3 c5 c7 c9 and ambient.\t\t\t\nThey are then renamed to to b1 b2 b3 b4 b5 and amb.\t\t\t\nSee the Rename CHOP for a further description of rename patterns."
+      }
+    ]
+  }
+}

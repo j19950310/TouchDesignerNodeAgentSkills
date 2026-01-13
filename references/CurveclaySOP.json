@@ -1,0 +1,76 @@
+{
+  "name": "CurveclaySOP",
+  "inherits": "SOP",
+  "summary": "The Curveclay SOP is similar to the Clay SOP in that you deform a spline surface not by modifying the CVs but by directly manipulating the surface. However, instead of using a point on the surface, you use one or more faces to deform that surface. Also, CurveClay does not yet support polygonal meshes. The combination of inputs will determine the modes of transformation. For any combination of inputs, the following parameters modify the following behaviors of the SOP. curveclaySOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Curve Clay": [
+      {
+        "label": "Face Group",
+        "name": "facegroup",
+        "desc": "Subset of faces (NURBS, Bézier, Polygons) to project, or subset of proles to deform, depending on how many inputs are connected.\t\t\nExamples include: 0.5 1.2-3.9 5.*\t\t\t\nThis group can even take surfaces (possibly intermixed with profile curves) when the 2nd input is not present, indicating that all the surface’s proles must be used. \t\t\t\nThen, the example above becomes: 0.5 1.2-3.9 5"
+      },
+      {
+        "label": "Surface Group",
+        "name": "surfgroup",
+        "desc": "Subset of spline surfaces to be deformed when all three SOP inputs are connected."
+      },
+      {
+        "label": "Divisions on Face",
+        "name": "divs",
+        "desc": "The number of points to evaluate on the proles or the faces. This SOP works by using a straight line approximation of the given curve to deform the surface. Thus, more segments are slower, but the result looks better. Fewer divisions need to be specified when deforming proles and when the rest and deforming faces have an equal number of breakpoints."
+      },
+      {
+        "label": "Sharpness",
+        "name": "sharp",
+        "desc": "Species the area around the face to deform. The larger the sharpness is, the smaller the deformation area around them (thus having a sharper pull on the surface)."
+      },
+      {
+        "label": "Refinement",
+        "name": "refine",
+        "desc": "Usually, CurveClay automatically renes the surface. However, you may specify some degree of renement control. In general, the more rened the surface is, the smoother the result. Better renement results in a denser surface. You should experiment with values between -1 and 1. When the value is negative, the SOP will rst rene the surface to the same detail level as when renement is 0, and then it unrenes it. The lower the value, the more unrened it becomes."
+      }
+    ],
+    "Projection": [
+      {
+        "label": "Projection Axis",
+        "name": "projop",
+        "desc": "Choice of several projection axes:\n\nX xaxis - Cartesian Axis - X, Y, or Z.Y yaxis - Cartesian Axis - X, Y, or Z.Z zaxis - Cartesian Axis - X, Y, or Z.Minimum Distance mindist - Project curve points to their closest places on surface.User Defined: other - Enter Vector into the field below."
+      },
+      {
+        "label": "",
+        "name": "projdir",
+        "desc": "Specify the direction vector of the projection.\n\nprojdir1 -projdir2 -projdir3 -"
+      }
+    ],
+    "Displacement": [
+      {
+        "label": "Displacement Axis",
+        "name": "deformop",
+        "desc": "Choice of several projection axes:\n\nSurface Normal snormal - The proles will be deformed along the surface normal.X xaxis - Cartesian axis - X, Y, or Z.Y yaxis - Cartesian axis - X, Y, or Z.Z zaxis - Cartesian axis - X, Y, or Z.User Defined: other - Enter the vector into the eld below."
+      },
+      {
+        "label": "",
+        "name": "deformdir",
+        "desc": "Specify the direction vector of the displacement.\n\ndeformdir1 -deformdir2 -deformdir3 -"
+      },
+      {
+        "label": "Distance",
+        "name": "deformlen",
+        "desc": "Distance deformed along the vector."
+      },
+      {
+        "label": "Deform Inside of Loop",
+        "name": "deforminside",
+        "desc": "Check if the inside of closed loops should be deformed."
+      },
+      {
+        "label": "Consider Profiles Individually",
+        "name": "individual",
+        "desc": "Check if multiple curves form a closed loop."
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "name": "PolypatchSOP",
+  "inherits": "SOP",
+  "summary": "The Polypatch SOP creates a smooth polygonal patch from a mesh primitive or a set of faces (polygons, NURBS or Bezier curves). polypatchSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Polypatch": [
+      {
+        "label": "Group",
+        "name": "group",
+        "desc": "Subset of input to use. Accepts patterns, as described in Pattern Matching."
+      },
+      {
+        "label": "Basis",
+        "name": "basis",
+        "desc": "Select spline type: Cardinal or BSpline.\n\nCardinal cardinal -BSpline bspline -"
+      },
+      {
+        "label": "Connectivity",
+        "name": "connecttype",
+        "desc": "This option is used to select how the points of the created surface are connected.\n\nRows rows - Creates horizontal lines, which are open polygons.Columns cols - Creates vertical lines, which are open polygons.Rows and Columns rowcol - Both rows and columns, all open polygons.Triangles triangles - Build the grid with triangles.Quadrilaterals quads - Default grid connection - four-sided quadrilaterals.Alternating Triangles alttriangles - Generates triangles that are opposed; similar to the Triangles option.Inherit from Source inheritconnect - When this connectivity option is selected, the output mesh will have the same connectivity as the input hull mesh."
+      },
+      {
+        "label": "U Wrap",
+        "name": "closeu",
+        "desc": "Settings for wrapping in U direction.\n\nOff nonewu - Do not wrap in U/V.On wu - Wrap in U/V.If Primitive does ifprimwu - Wrap in U/V if the input primitive does."
+      },
+      {
+        "label": "V Wrap",
+        "name": "closev",
+        "desc": "Settings for wrapping in V direction.\n\nOff nonewv - Do not wrap in U/V.On wv - Wrap in U/V.If Primitive does ifprimwv - Wrap in U/V if the input primitive does."
+      },
+      {
+        "label": "U Clamp (First)",
+        "name": "firstuclamp",
+        "desc": "Settings for clamping first end in U.\n\nOff firstuclampoff - Do not clamp the first/last end in the U/V direction.On firstuclampon - Clamp the first/last end in the U/V direction.If primitive does firstuclampifprim - Clamp the first/last end in the U/V direction if the input primitive does."
+      },
+      {
+        "label": "U Clamp (Last)",
+        "name": "lastuclamp",
+        "desc": "Settings for clamping last end in U.\n\nOff lastuclampoff - Do not clamp the first/last end in the U/V direction.On lastuclampon - Clamp the first/last end in the U/V direction.If primitive does lastuclampifprim - Clamp the first/last end in the U/V direction if the input primitive does."
+      },
+      {
+        "label": "V Clamp (First)",
+        "name": "firstvclamp",
+        "desc": "Settings for clamping first end in V.\n\nOff firstvclampoff - Do not clamp the first/last end in the U/V direction.On firstvclampon - Clamp the first/last end in the U/V direction.If primitive does firstvclampifprim - Clamp the first/last end in the U/V direction if the input primitive does."
+      },
+      {
+        "label": "V Clamp (Last)",
+        "name": "lastvclamp",
+        "desc": "Settings for clamping last end in V.\n\nOff lastvclampoff - Do not clamp the first/last end in the U/V direction.On lastvclampon - Clamp the first/last end in the U/V direction.If primitive does lastvclampifprim - Clamp the first/last end in the U/V direction if the input primitive does."
+      },
+      {
+        "label": "Output Divisions",
+        "name": "divisions",
+        "desc": "The number of divisions in the output surface. Use more divisions for a smoother surface.\n\nX divisionsx -Y divisionsy -"
+      },
+      {
+        "label": "Output Polygons",
+        "name": "polys",
+        "desc": "Force polygonal rather than mesh output."
+      }
+    ]
+  }
+}

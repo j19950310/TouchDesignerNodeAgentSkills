@@ -1,0 +1,94 @@
+{
+  "name": "RecordCHOP",
+  "inherits": "CHOP",
+  "summary": "The Record CHOP takes the channels coming in the first (Position) input, converts and records them internally, and outputs the stored channels as the CHOP output. The optional second (Active) input is used to enable and disable the recording. During recording, the Record CHOP uses only the values of the first input at the current frame. The Type determines how the input values are converted. Tip: The Trail CHOP also records the last window of samples, and more powerfully, the gestureCapture component in the Palette gives more control over multi-captures and smoothing channel data. If Record is set to Auto Range, and the Active input goes on, and TouchDesigner is playing, then any existing storage array is cleared, and the channels are recorded in a new storage array until Active goes off. This behaves like a sampler. The Mouse In CHOP and Keyboard In CHOP are often attached to the Position and Active inputs respectively of the Record CHOP to perform the recording of channels from mouse movements, enabled by pressing a keyboard key (see the Keyboard In CHOP). Record Segment is useful for recording trails, snakes, and other models that use a time-history of motion. See the Time Slice CHOP for input smoothing. recordCHOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Control": [
+      {
+        "label": "Record",
+        "name": "record",
+        "desc": "When and how much to record:\n\nOff off - Leaves the output unmodified.On on - Always records when playing forward. When the active input is in the off state the input is maintained at its current values.Add add - Adds (offsets) to an existing set of channels previously recorded in the Record CHOP. The channels are left unmodified while the Active input is in the off state.Auto Range auto - Creates an interval based on Active on/off."
+      },
+      {
+        "label": "Record Input",
+        "name": "sample",
+        "desc": "Determines whether record should sample the time slice or the current frame. You would generally want to use Current Time Slice, for audio, as all frames will be evaluated.\t\nIf the interval is set to be the Current Frame, it will always cook (only look at) the current frame (things downstream still cook regardless of this setting however). Thus, it should generally not be used for audio, but rather fro things like device input, because it interpolates the values between the captured frames.\n\n\nCurrent Frame scur -Current Time Slice sslice -"
+      },
+      {
+        "label": "Interpolation",
+        "name": "interp",
+        "desc": "Determines how to compute missed input samples using interpolation. Using Hold Previous Value does just that; Linear and Cubic interpolation will create a mathematical blend of values in a linear (straight line between values in time), or cubic (smooth round-off curve between beginning and ending values).\n\nHold Previous Value hold -Linear linear -Cubic cubic -"
+      },
+      {
+        "label": "Record Output",
+        "name": "output",
+        "desc": "Determines the frame range that gets output from the CHOP.\n\nFull Range full - The frame range grows from the moment and frame you start recording. Samples get recorded over when TouchDesigner goes over a frame a second time. Press Reset Channels to start again.Current Frame curframe - Outputs the current frame only.Current Frame at Frame 1 frame1 - Outputs the current frame but shifts it to frame 1. If the channels are not changing value, it reduces the amount of cooking that takes place.Current Time Slice slice - Outputs the current Time Slice of samples only.Segment segment - Outputs a sliding window of samples defined by the Record Segment start/end length."
+      },
+      {
+        "label": "Record Segment",
+        "name": "segment",
+        "desc": "The data gets recorded in a fixed-range interval and the most recent data gets recorded at the end of the interval and the remaining samples get shifted toward the start of the interval. This is useful for making snakes.\n\nsegment1 -segment2 -"
+      },
+      {
+        "label": "Record Segment Unit",
+        "name": "segmentunit",
+        "desc": "Select the units to use for this parameter, Samples, Frames, or Seconds."
+      },
+      {
+        "label": "Reset Channels",
+        "name": "reset",
+        "desc": "The current output is cleared and all subsequent channels will commence single sample lengths."
+      },
+      {
+        "label": "Reset Condition",
+        "name": "resetcondition",
+        "desc": "Enabled when a CHOP is connected to the Record CHOP's 3rd input (ie. Input 2). Determines what condition is required to trigger a reset using this input.\n\nOff to On offtoon - Resets the recording when the input channel goes from Off to On ie. 0 to 1.While On on - Resets the recording when the input channel is On ie. 1.On to Off ontooff - Resets the recording when the input channel goes from On to Off ie. 1 to 0.While Off off - Resets the recording when the input channel is Off ie. 0."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page. See Pattern Matching."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      },
+      {
+        "label": "Rename from",
+        "name": "commonrenamefrom",
+        "desc": "The channel pattern to rename. See Pattern Matching."
+      },
+      {
+        "label": "Rename to",
+        "name": "commonrenameto",
+        "desc": "The replacement pattern for the names. The default parameters do not rename the channels. See Pattern Replacement.\t\nExample:\n\nChannel Names: c[1-10:2] ambient\nRename From: c* ambient\nRename To: b[1-5] ambThis example fetches channels c1 c3 c5 c7 c9 and ambient.\t\t\t\nThey are then renamed to to b1 b2 b3 b4 b5 and amb.\t\t\t\nSee the Rename CHOP for a further description of rename patterns."
+      }
+    ]
+  }
+}

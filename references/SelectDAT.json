@@ -1,0 +1,155 @@
+{
+  "name": "SelectDAT",
+  "inherits": "DAT",
+  "summary": "The Select DAT allows you to fetch a DAT from any other location in the project, and to select any subset of rows and columns if it is a table. selectDAT_Class",
+  "members": {
+    "inputCell": {
+      "type": "Cell",
+      "desc": " The current input cell being evaluated. From the cell you can get its row, column and value. e.g. me.inputCell.val or use the specific members listed below.",
+      "readonly": true
+    },
+    "inputCol": {
+      "type": "int",
+      "desc": " The current input column being evaluated.",
+      "readonly": true
+    },
+    "inputRow": {
+      "type": "int",
+      "desc": " The current input row being evaluated.",
+      "readonly": true
+    },
+    "inputTable": {
+      "type": "DAT",
+      "desc": " The current input DAT being evaluated. me.inputCell.val #value in cell me.inputTable[2,3].val #cell row 2, column 3 me.inputTable[me.inputRow, me.inputCol-1].val #cell in previous column me.inputCell.offset(0, -1) #alternative syntax for previous column",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Select": [
+      {
+        "label": "DAT",
+        "name": "dat",
+        "desc": "The path of the DAT being referenced."
+      },
+      {
+        "label": "Include First Row",
+        "name": "firstrow",
+        "desc": "Forces the first row to be selected even if it is not specified by the Select Rows settings."
+      },
+      {
+        "label": "Include First Col",
+        "name": "firstcol",
+        "desc": "Forces the first column to be selected even if it is not specified by the Select Cols settings."
+      },
+      {
+        "label": "Select Rows",
+        "name": "extractrows",
+        "desc": "This parameter allows you to pick different ways of specifying the rows selected.\n\nAll all - All rows selected.by Name byname - Rows selected using Start Row Name and End Row Name parameters.by Index byindex - Rows selected using Start Row Index and End Row Index parameters.by Start Name, End Index bynameindex - Rows selected using Start Row Name and End Row Index parameters.by Start Index, End Name byindexname - Rows selected using Start Row Index and End Row Name parameters.by Values bynames - Rows selected by specifying the row values explicitly.by Condition byexpr - Rows selected by an expression to be evaluated for the from column."
+      },
+      {
+        "label": "Start Row Name",
+        "name": "rownamestart",
+        "desc": "Specify the row name to start the selection range from."
+      },
+      {
+        "label": "Start Row Index",
+        "name": "rowindexstart",
+        "desc": "Specify the row index to start the selection range from."
+      },
+      {
+        "label": "End Row  Name",
+        "name": "rownameend",
+        "desc": "Specify the row name to end the selection range."
+      },
+      {
+        "label": "End Row Index",
+        "name": "rowindexend",
+        "desc": "Specify the row index to end the selection range."
+      },
+      {
+        "label": "Row Select Values",
+        "name": "rownames",
+        "desc": "Specify actual row names that you want to select. You can use TouchDesigner's pattern matching (see wiki page Pattern Matching), for example row[1-4] will select all the rows names row1 thru row4. Some characters like ' need a \\ in front of it."
+      },
+      {
+        "label": "Row Select Condition",
+        "name": "rowexpr",
+        "desc": "Specify an expression that will be evaluated.  If the expression evaluates to true, the row will be selected.  \t\nExpand the parameter and you will see that it is in expression mode.\t\t\t\n\nBy default, the Python expression is re.match('.*',me.inputCell.val) != None.  '.*' means match any character multiple times, so this expression matches all values.  If you want to match the parent's operator name followed by any numeric number you can use parent().name+'[0-9]*', where '[0-9]*' matches any numerical string.  '.*'+parent().name+'.*' will match any cell that contains the operator's parent name.  You can check  Regular Expression Operations for additional information on how to use the Python Regular Expression module."
+      },
+      {
+        "label": "From Column",
+        "name": "fromcol",
+        "desc": "When selecting rows by values, this parameter selects which column to use when matching cell values to Selected Row Values to determine which rows are selected."
+      },
+      {
+        "label": "Select Cols",
+        "name": "extractcols",
+        "desc": "This parameter allows you to pick different ways of specifying the columns selected.\n\nAll all - All columns selected.by Name byname - Columns selected using Start Col Name and End Col Name parameters.by Index byindex - Columns selected using Start Col Index and End Col Index parameters.by Start Name, End Index bynameindex - Columns selected using Start Col Name and End Col Index parameters.by Start Index, End Name byindexname - Columns selected using Start Col Index and End Col Name parameters.by Values bynames - Columns selected by specifying the column values explicitly.by Condition byexpr - Rows selected by an expression to be evaluated for the from row."
+      },
+      {
+        "label": "Start Col Name",
+        "name": "colnamestart",
+        "desc": "Specify the column name to start the selection range from."
+      },
+      {
+        "label": "Start Col Index",
+        "name": "colindexstart",
+        "desc": "Specify the column index to start the selection range from."
+      },
+      {
+        "label": "End Col Name",
+        "name": "colnameend",
+        "desc": "Specify the column name to end the selection range."
+      },
+      {
+        "label": "End Col Index",
+        "name": "colindexend",
+        "desc": "Specify the column index to end the selection range."
+      },
+      {
+        "label": "Col Select Values",
+        "name": "colnames",
+        "desc": "Specify actual column names that you want to select. You can use TouchDesigner's pattern matching  (see wiki page Pattern Matching), for example colvalue[1-4] will select all the columns named colvalue1 thru colvalue4.\tMatching some characters like ' need a \\ in front of it."
+      },
+      {
+        "label": "Col Select Condition",
+        "name": "colexpr",
+        "desc": "Specify an expression that will be evaluated. If the expression evaluates to true, the column will be selected. See Row Select Condition for more details."
+      },
+      {
+        "label": "From Row",
+        "name": "fromrow",
+        "desc": "When extracting columns by Specified Names, this parameter selects which row to use when matching cell values to Selected Col Values to determine which columns are selected."
+      },
+      {
+        "label": "Output",
+        "name": "output",
+        "desc": "Determines what format will be used for output from the DAT.\n\nInput Data data - Passes through data from first input without manipulation.Strings string - Evaluates input data as strings, including expanding any variable values to full strings.Expressions expr - Evaluates input data as expressions."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Language",
+        "name": "language",
+        "desc": "Select how the DAT decides which script language to operate on.\n\nInput input - The DAT uses the inputs script language.Node node - The DAT uses it's own script language."
+      },
+      {
+        "label": "Edit/View Extension",
+        "name": "extension",
+        "desc": "Select the file extension this DAT should expose to external editors.\n\ndat dat - various common file extensions.frag frag -glsl glsl -html html -md md -py py -rtf rtf -tsv tsv -txt txt -vert vert -xml xml -From Language languageext - pick extension from DATs script language.Custom Extension customext - Specify a custom extension."
+      },
+      {
+        "label": "Custom Extension",
+        "name": "customext",
+        "desc": "Specifiy the custom extension."
+      },
+      {
+        "label": "Word Wrap",
+        "name": "wordwrap",
+        "desc": "Enable Word Wrap for Node Display.\n\nInput input - The DAT uses the inputs setting.On on - Turn on Word Wrap.Off off - Turn off Word Wrap."
+      }
+    ]
+  }
+}

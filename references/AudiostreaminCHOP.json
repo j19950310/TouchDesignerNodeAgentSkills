@@ -1,0 +1,9 @@
+{
+  "name": "AudiostreaminCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

@@ -1,0 +1,34 @@
+{
+  "name": "ModelSOP",
+  "inherits": "SOP",
+  "summary": "The Model SOP holds the surface modeler in TouchDesigner. It is designed to hold raw model geometry constructed using the SOP Editor (aka Modeler). It holds modeled data and cannot be unlocked - protecting you from losing your model data. Any SOP can be locked and modified with the modeler. modelSOP_Class",
+  "members": {},
+  "methods": {
+    "appendPoint": {
+      "signature": "appendPoint()",
+      "desc": " Append a point to this SOP. The appended point will be returned."
+    },
+    "appendPoly": {
+      "signature": "appendPoly(numVertices, closed=True, addPoints=True)",
+      "desc": " Append a poly to this SOP. Returns the appended polygon. numVertices - Specifies the initial number of vertices. closed - (Keyword, Optional) Specifies whether or not the last vertex of the polygon will connect to the first. An open polygon will be drawn as a line. addPoints - (Keyword, Optional) If True, a new point will be attached to each vertex, otherwise the vertex point references will need to be manually set afterwards. Use this option when creating polygons with shared vertices."
+    },
+    "appendBezier": {
+      "signature": "appendBezier(numVertices, closed=False, order=4, addPoints=True)",
+      "desc": " Append a Bezier to this SOP. Returns the appended Bezier. numVertices - Specifies the initial number of vertices. The number of vertices must correspond to the order (degree-1) and closed/open state of the curve. For closed curves, the number of vertices must be a multiple of the degree. For open curves, it must be one more than a multiple of the degree.n.appendBezier(6, closed=True) #closed, cubic, 6 vertices, or 2 spans n.appendBezier(7) #open, cubic, 7 vertices, or 2 spans closed - (Keyword, Optional) Specifies whether or not the last vertex of the curve will connect to the first. An open Bezier will be drawn as a line. order - (Keyword, Optional) Specifies the degree of the Bezier. By default it creates cubic (order=4) Beziers. addPoints - (Keyword, Optional) If True, a new point will be attached to each vertex, otherwise the vertex point references will need to be manually set afterwards. Use this option when creating Beziers with shared vertices."
+    },
+    "appendMesh": {
+      "signature": "appendMesh(numRows, numCols, closedU=False, closedV=False, addPoints=True)",
+      "desc": " Append a mesh to this SOP. Returns the appended mesh. numRows, numCols - Specifies the initial number of rows and columns. closedU - (Keyword, Optional) Specifies whether or not the grid is wrapped in the u direction. closedV - (Keyword, Optional) Specifies whether or not the grid is wrapped in the v direction. addPoints - (Keyword, Optional) If True, a new point will be attached to each vertex, otherwise the vertex point references will need to be manually set afterwards. Use this option when creating meshes with shared vertices."
+    },
+    "clear": {
+      "signature": "clear()",
+      "desc": " Remove all geometry."
+    },
+    "copy": {
+      "signature": "copy(sop)",
+      "desc": " Copy geometry from the specified SOP operator. sop - The SOP to copy geometry from. Geometry currently in this SOP will be removed."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

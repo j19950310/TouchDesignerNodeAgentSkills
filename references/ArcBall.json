@@ -1,0 +1,54 @@
+{
+  "name": "ArcBall",
+  "inherits": "",
+  "summary": "",
+  "members": {},
+  "methods": {
+    "beginPan": {
+      "signature": "beginPan(u, v)",
+      "desc": " Begin a pan at at the given u and v. m.beginPan(.1, .2)"
+    },
+    "beginRotate": {
+      "signature": "beginRotate(u, v)",
+      "desc": " Begin an arcball rotation at the given u and v. m.beginRotate(.1, .2)"
+    },
+    "beginDolly": {
+      "signature": "beginDolly(u, v)",
+      "desc": " Begin a dolly at at the given u and v. m.beginDolly(.1, .2)"
+    },
+    "pan": {
+      "signature": "pan(u, v)",
+      "desc": " Pan the view by the given x and y. m.pan(.1, .2)"
+    },
+    "panTo": {
+      "signature": "panTo(u, v, scale=1.0)",
+      "desc": " Pan from the u,v given in the last call to beginPan() to the given u and v, applying a scale as well to the pan amount. scale - (Keyword, Optional) Scale the operation by this amount. m.panTo(.1, .2)"
+    },
+    "rotateTo": {
+      "signature": "rotateTo(u, v, scale=1.0)",
+      "desc": " Rotates the arcball to the given u and v position. scale - (Keyword, Optional) Scale the operation by this amount. m.rotateTo(.1, .2)"
+    },
+    "dolly": {
+      "signature": "dolly(z)",
+      "desc": " Dolly the view by the given z value. m.dolly(.3)"
+    },
+    "dollyTo": {
+      "signature": "dollyTo(u, v, scale=1.0)",
+      "desc": " Dolly from the u,v given in the last call to beginDolly() to the given u and v, applying a scale as well to the dolly amount.(Keyword, Optional) scale - Scale the operation by this amount. m.dollyTo(.1, .2)"
+    },
+    "transform": {
+      "signature": "transform()",
+      "desc": " Gets the current transform matrix for the arcball. m.transform()"
+    },
+    "setTransform": {
+      "signature": "setTransform(matrix:TDU.Matrix)",
+      "desc": "TDU.Matrix)→ None: Sets the current transform matrix for the arcball. Scales in the given matrix will be ignored. m.setTransform(m)"
+    },
+    "identity": {
+      "signature": "identity()",
+      "desc": " Resets all values of the ArcBall to the default state. m.identity()"
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

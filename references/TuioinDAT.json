@@ -1,0 +1,15 @@
+{
+  "name": "TuioinDAT",
+  "inherits": "DAT",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [
+    {
+      "name": "onTouches",
+      "args": "dat, events",
+      "desc": ""
+    }
+  ],
+  "parameters": {}
+}

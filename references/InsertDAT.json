@@ -1,0 +1,85 @@
+{
+  "name": "InsertDAT",
+  "inherits": "DAT",
+  "summary": "The Insert DAT allows you to insert a row or column into an existing table. You can add strings that will be put in the new cells, space separated. If you want a cell to include spaces, in the Contents parameter put the cell contents in quotes: cell1 'cell 2' cell3. Or a list in the parameter expression: ['cell1', 'cell 2'] If the input DAT is not a table, it will be converted to a table. insertDAT_Class",
+  "members": {
+    "subRow": {
+      "type": "int",
+      "desc": " Current row index for Insert DAT Table expressions.",
+      "readonly": true
+    },
+    "subCol": {
+      "type": "int",
+      "desc": " Current col index for Insert DAT Table expressions.",
+      "readonly": true
+    },
+    "fillName": {
+      "type": "str",
+      "desc": " Current header name for Insert DAT Table expressions.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Insert": [
+      {
+        "label": "Insert",
+        "name": "insert",
+        "desc": "Specify what to insert.\n\nRow row - Insert a row.Column col - Insert a column."
+      },
+      {
+        "label": "At",
+        "name": "at",
+        "desc": "Specify where to insert.\n\nBefore First start - Insert at the beginning.After Last end - Append to the end.Index index - Insert at the specified index."
+      },
+      {
+        "label": "Index",
+        "name": "index",
+        "desc": "Index to insert the row or column. Use \"After Last\" from the \"At\" parameter to append at the end of the table."
+      },
+      {
+        "label": "Contents",
+        "name": "contents",
+        "desc": "Entries for each cell separated by spaces. Put entries that have spaces in quotes, for example Name Species \"Home Planet\" will put Name in the first cell, Species in the second, and Home Planet in the third. Extra entries will be ignored."
+      },
+      {
+        "label": "Include Names",
+        "name": "includenames",
+        "desc": ""
+      },
+      {
+        "label": "Replace if Duplicate Name",
+        "name": "replaceduplicate",
+        "desc": ""
+      },
+      {
+        "label": "Replace",
+        "name": "replace",
+        "desc": "me.subRow me.subRow -me.subCol me.subCol -me.subCol * 100 + me.subRow me.subCol * 100 + me.subRow -f'({me.subRow}, {me.subCol})' f'({me.subRow}, {me.subCol})' -op('tablename')[me.subRow, me.subCol] op('tablename')[me.subRow, me.subCol] -op('chopname')[0][me.subRow] op('chopname')[0][me.subRow] -op('chopname')[me.fillName][me.subRow] op('chopname')[me.fillName][me.subRow] -op('sopname').points[me.subRow].P[0] op('sopname').points[me.subRow].P[0] -op('sopname').points[me.subRow].P[me.subCol] op('sopname').points[me.subRow].P[me.subCol] -"
+      }
+    ],
+    "Common": [
+      {
+        "label": "Language",
+        "name": "language",
+        "desc": "Select how the DAT decides which script language to operate on.\n\nInput input - The DAT uses the inputs script language.Node node - The DAT uses it's own script language."
+      },
+      {
+        "label": "Edit/View Extension",
+        "name": "extension",
+        "desc": "Select the file extension this DAT should expose to external editors.\n\ndat dat - various common file extensions.frag frag -glsl glsl -html html -md md -py py -rtf rtf -tsv tsv -txt txt -vert vert -xml xml -From Language languageext - pick extension from DATs script language.Custom Extension customext - Specify a custom extension."
+      },
+      {
+        "label": "Custom Extension",
+        "name": "customext",
+        "desc": "Specifiy the custom extension."
+      },
+      {
+        "label": "Word Wrap",
+        "name": "wordwrap",
+        "desc": "Enable Word Wrap for Node Display.\n\nInput input - The DAT uses the inputs setting.On on - Turn on Word Wrap.Off off - Turn off Word Wrap."
+      }
+    ]
+  }
+}

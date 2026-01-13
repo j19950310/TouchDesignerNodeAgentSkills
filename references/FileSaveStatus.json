@@ -1,0 +1,25 @@
+{
+  "name": "FileSaveStatus",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "filePath": {
+      "type": "str",
+      "desc": " Returns the filepath of the saved file.",
+      "readonly": true
+    },
+    "op": {
+      "type": "OP",
+      "desc": " Returns reference to the OP node that was saved.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "isCompleted": {
+      "signature": "isCompleted()",
+      "desc": " Returns true if the file finished saving, and false otherwise."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

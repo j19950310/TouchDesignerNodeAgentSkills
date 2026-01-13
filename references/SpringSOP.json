@@ -1,0 +1,148 @@
+{
+  "name": "SpringSOP",
+  "inherits": "SOP",
+  "summary": "The Spring SOP deforms and moves the input geometry using spring \"forces\" on the edges of polygons and on masses attached to each point. Geometry is deformed using forces that simulate simple physics on the points and edges. A simulated \"mass\" is assigned to each point. Its primitive edges act as \"springs\" which oppose the forces, and pull the points back toward their original positions. When the springs are stretched by the forces, they try to pull the points back. The points do not stop moving when they return to their original positions, however, but continue to oscillate because of their mass, until the oscillation dies out. Forces which act upon the points are as follows: The greater the drag value, or smaller the mass, the faster the oscillation dies out. springSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "State": [
+      {
+        "label": "Preroll Time",
+        "name": "timepreroll",
+        "desc": "How many seconds of the simulation to bypass, after the reset time is reached. For example, if you put the number 33 into this field (and reset is at $TSTART), frame one will show the simulation that was at a time of 33 seconds. In other words, the first thirty-two seconds have been bypassed, and the time at thirty-three seconds is shifted to frame one. The first thirty-two seconds must still be calculated in order to compute the status of the points, so you will notice some delay upon reset."
+      },
+      {
+        "label": "Time Inc",
+        "name": "timeinc",
+        "desc": "The Time Inc parameter determines how often to cook the SOP. By default, this parameter is set to 1/$FPS. This means that the SOP will cook once for every frame. When complex dynamics are involved, the SOP may require more frequent cooking for increased mathematical accuracy. To get sub-frame accuracy in the cooking, set the Time Inc to something smaller than 1/$FPS . For example, setting the Time Inc to 0.5/$FPS will mean that the SOP gets cooked twice for every frame.\t\nNote: Never set this parameter greater than 1/$FPS."
+      },
+      {
+        "label": "Accurate Moves",
+        "name": "accurate",
+        "desc": "This option makes the nodes move more accurately between frames by calculating their trajectories for fractional frame values."
+      },
+      {
+        "label": "Attractor Use",
+        "name": "attractmode",
+        "desc": "Describes how attractor points are assigned to each particle.\n\nAll Points all - All point attractors affect all particles (or points).Single Point per Particle single - When enabled, each particle is assigned a single attractor point, and is affected by only that point. Assignment is done by point number modulo the total number of attractor points."
+      },
+      {
+        "label": "Reset",
+        "name": "reset",
+        "desc": "While On resets the spring effect of the SOP."
+      },
+      {
+        "label": "Reset Pulse",
+        "name": "resetpulse",
+        "desc": "Instantly reset the spring effect."
+      }
+    ],
+    "Forces": [
+      {
+        "label": "External Force",
+        "name": "external",
+        "desc": "Forces of gravity acting on the points. When drag is zero, the points can accelerate with no limit on their speed.\n\nX externalx -Y externaly -Z externalz -"
+      },
+      {
+        "label": "Wind",
+        "name": "wind",
+        "desc": "Wind forces acting on the points. Similar to external force. Using wind (and no other forces, such as turbulence), the points will not exceed the wind velocity.\n\nX windx -Y windy -Z windz -"
+      },
+      {
+        "label": "Turbulence",
+        "name": "turb",
+        "desc": "The amplitude of turbulent (chaotic) forces along each axis. Use positive values, if any.\n\nX turbx -Y turby -Z turbz -"
+      },
+      {
+        "label": "Turb Period",
+        "name": "period",
+        "desc": "A small period means that the turbulence varies quickly over a small area, while a larger value will cause points close to each other to be affected similarly."
+      },
+      {
+        "label": "Seed",
+        "name": "seed",
+        "desc": "Random number seed for the simulation."
+      }
+    ],
+    "Nodes": [
+      {
+        "label": "Fixed Points",
+        "name": "fixed",
+        "desc": "This is a point group. All points in the point group will remain unaffected by the forces. Also see the Group SOP for notes on how to specify point ranges."
+      },
+      {
+        "label": "Fixed Points go to Source Positions",
+        "name": "revertfixed",
+        "desc": "Determines whether or not points in the Fixed Points group should be moved to the positions of the corresponding points in the Source geometry."
+      },
+      {
+        "label": "Copy Groups from Source",
+        "name": "copygroups",
+        "desc": "Determines if the Spring SOP should copy groups from the Source geometry at each frame. This lets you specify the name of an animating group in the Fixed Points field, and the contents of this group will be kept up to date."
+      },
+      {
+        "label": "Add Mass Attribute",
+        "name": "domass",
+        "desc": "When selected, the Mass is computed for the deforming geometry."
+      },
+      {
+        "label": "Mass",
+        "name": "mass",
+        "desc": "Mass of each point. Heavier points take longer to get into motion, and longer to stop."
+      },
+      {
+        "label": "Add Drag Attribute",
+        "name": "dodrag",
+        "desc": "When selected, the geometry is deformed by the Drag attribute."
+      },
+      {
+        "label": "Drag",
+        "name": "drag",
+        "desc": "Drag of each point."
+      },
+      {
+        "label": "Spring Behavior",
+        "name": "springbehavior",
+        "desc": "How the springs will behave:\n\nHooke's Law hooke - Springs will work according to Hooke's Law. This is generally more stable than Normalized Displacement.Hooke's Law: Force = Displacement  Spring constantNormalize Displacement normalize - Similar to Hooke's Law except that the displacement is normalized to the original length of the Spring."
+      },
+      {
+        "label": "Spring Constant",
+        "name": "springk",
+        "desc": "The spring constant. How tight the springs are. Increase this value to make the springs tighter and thus make the object more rigid. As this number becomes higher, the springs can oscillate out of control. Decrease the Time Inc if this happens."
+      },
+      {
+        "label": "Initial Tension",
+        "name": "tension",
+        "desc": "The Initial k constant of the geometry before being deformed by the spring operation."
+      }
+    ],
+    "Limits": [
+      {
+        "label": "+ Limit Plane",
+        "name": "limitpos",
+        "desc": "The points will bounce off the limit planes when it reaches them. The six limit plane fields define a bounding cube. The default settings are one thousand units away, which is very large. Reduce the values to about one to see the effect.\n\nX limitposx -Y limitposy -Z limitposz -"
+      },
+      {
+        "label": "- Limit Plane",
+        "name": "limitneg",
+        "desc": "The points will bounce off the limit planes when it reaches them. The six limit plane fields define a bounding cube. The default settings are one thousand units away, which is very large. Reduce the values to about one to see the effect.\n\nX limitnegx -Y limitnegy -Z limitnegz -"
+      },
+      {
+        "label": "Hit Behavior",
+        "name": "hit",
+        "desc": "Control over what happens when the geometry hits either the six collision planes or the collision object. The options are:\n\nBounce on Contact bounce - Geometry will bounce upon contact with the Collision input.Stick on Contact stick - Geometry will stick to the Collision input upon contact."
+      },
+      {
+        "label": "Gain Tangent",
+        "name": "gaintan",
+        "desc": "Friction parameters which can be regarded as energy-loss upon collision. The first parameter affects the energy loss (gain) perpendicular to the surface. 0 means all energy (velocity) is lost, 1 means no energy is lost perpendicular to surface. The second parameter is the energy gain tangent to the surface."
+      },
+      {
+        "label": "Gain Normal",
+        "name": "gainnorm",
+        "desc": "Friction parameters which can be regarded as energy-loss upon collision. The first parameter affects the energy loss (gain) perpendicular to the surface. 0 means all energy (velocity) is lost, 1 means no energy is lost perpendicular to surface. The second parameter is the energy gain tangent to the surface."
+      }
+    ]
+  }
+}

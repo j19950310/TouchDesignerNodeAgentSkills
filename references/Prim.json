@@ -1,0 +1,68 @@
+{
+  "name": "Prim",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "center": {
+      "type": "TDU.Position",
+      "desc": " Get or set the barycentric coordinate of this primitive. It is expressed as a TDU.Position object.",
+      "readonly": false
+    },
+    "index": {
+      "type": "int",
+      "desc": " The primitive index in the list.",
+      "readonly": true
+    },
+    "normal": {
+      "type": "TDU.Vector",
+      "desc": " The calculated normal vector of this primitive, expressed as a TDU.Vector object.",
+      "readonly": true
+    },
+    "owner": {
+      "type": "OP",
+      "desc": " The OP to which this object belongs.",
+      "readonly": true
+    },
+    "weight": {
+      "type": "float",
+      "desc": " The associated weight of the primitive. Only certain primitives, such as those created by the Metaball SOP can modify this value from its default of 2.0.",
+      "readonly": true
+    },
+    "direction": {
+      "type": "TDU.Vector",
+      "desc": " A normalized vector pointing from the centroid of the SOP to the centroid of this primitive.",
+      "readonly": true
+    },
+    "min": {
+      "type": "TDU.Position",
+      "desc": " The minimum coordinates of this primitive along each dimension, expressed as a TDU.Position object.",
+      "readonly": true
+    },
+    "max": {
+      "type": "TDU.Position",
+      "desc": " The maximum coordinates of this primitive along each dimension, expressed as a TDU.Position object.",
+      "readonly": true
+    },
+    "size": {
+      "type": "TDU.Position",
+      "desc": " The size of this primitive along each dimension, expressed as a TDU.Position object.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "destroy": {
+      "signature": "destroy(destroyPoints=True)",
+      "desc": " Destroy and remove the actual primitive this object refers to. This operation is only valid when the primitive belongs to a scriptSOP. Note: after this call, other existing Prim objects in this SOP may no longer be valid. destroyPoints - (Keyword, Optional) If True, its points are destroyed as well, if false, they are simply detached. The argument is True by default."
+    },
+    "eval": {
+      "signature": "eval(u, v)",
+      "desc": " Evaluate the position on the primitive given the u,v coordinates. u,v should be in the range [0,1]. Note: Polygons and curves ignore the v parameter. center = op('box1').prim[0].eval(0.5, 0.5)"
+    },
+    "len": {
+      "signature": "len(Prim)",
+      "desc": " Returns the total number of vertices. a = len(op('box1').prim[0])"
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

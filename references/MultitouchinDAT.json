@@ -1,0 +1,35 @@
+{
+  "name": "MultitouchinDAT",
+  "inherits": "DAT",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [
+    {
+      "name": "onDown",
+      "args": "dat, event",
+      "desc": ""
+    },
+    {
+      "name": "onMove",
+      "args": "dat, event",
+      "desc": ""
+    },
+    {
+      "name": "onUp",
+      "args": "dat, event",
+      "desc": ""
+    },
+    {
+      "name": "onHover",
+      "args": "dat, event",
+      "desc": ""
+    },
+    {
+      "name": "newRow",
+      "args": "dat, rowIndex, cells",
+      "desc": ""
+    }
+  ],
+  "parameters": {}
+}

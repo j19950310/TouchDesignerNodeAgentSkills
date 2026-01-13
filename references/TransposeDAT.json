@@ -1,0 +1,33 @@
+{
+  "name": "TransposeDAT",
+  "inherits": "DAT",
+  "summary": "The Transpose DAT converts rows into columns. The number of rows becomes the number of columns, and vice versa. transposeDAT_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Transpose": [],
+    "Common": [
+      {
+        "label": "Language",
+        "name": "language",
+        "desc": "Select how the DAT decides which script language to operate on.\n\nInput input - The DAT uses the inputs script language.Node node - The DAT uses it's own script language."
+      },
+      {
+        "label": "Edit/View Extension",
+        "name": "extension",
+        "desc": "Select the file extension this DAT should expose to external editors.\n\ndat dat - various common file extensions.frag frag -glsl glsl -html html -md md -py py -rtf rtf -tsv tsv -txt txt -vert vert -xml xml -From Language languageext - pick extension from DATs script language.Custom Extension customext - Specify a custom extension."
+      },
+      {
+        "label": "Custom Extension",
+        "name": "customext",
+        "desc": "Specifiy the custom extension."
+      },
+      {
+        "label": "Word Wrap",
+        "name": "wordwrap",
+        "desc": "Enable Word Wrap for Node Display.\n\nInput input - The DAT uses the inputs setting.On on - Turn on Word Wrap.Off off - Turn off Word Wrap."
+      }
+    ]
+  }
+}

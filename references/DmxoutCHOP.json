@@ -1,0 +1,9 @@
+{
+  "name": "DmxoutCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

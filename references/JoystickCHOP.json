@@ -1,0 +1,156 @@
+{
+  "name": "JoystickCHOP",
+  "inherits": "CHOP",
+  "summary": "The Joystick CHOP outputs values for all 6 possible axes on any game controller (joysticks, game controllers, driving wheels, etc.), as well as up to 32 button, 2 sliders and 4 POV Hats. It handles game controllers connected to the gameport or USB ports, including the 3D Connexion mouse. You can have several devices attached, and any number of Joystick CHOPs in a project per device. Before you use the game controller on your computer, calibrate them using Start -> Settings -> Control Panel -> Gaming Options -> Properties. The main two outputs, the X-axis and Y-axis are output through channels called xaxis and yaxis. The other four axes are output through channels with similar names. The range of the values for each channel is 0 to 1. For any axis, a value 0.5 is considered \"centered\". A value of 0 is given if the axis doesn't exist. For any button, a value of 0 means the button is up or doesn't exist. A value of 1 means the button is pressed. POV Hats behave like an X and Y axis. A POV axis only has 3 values though, 0, 0.5 and 1. joystickCHOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Control": [
+      {
+        "label": "Active",
+        "name": "active",
+        "desc": "While on, the CHOP receives information from joysticks and gamepads. While Off, no updating occurs."
+      },
+      {
+        "label": "Joystick Source",
+        "name": "source",
+        "desc": "This menu will list up to 4 game controllers currently attached to the computer presented to the operating system as Player 1 through Player 4. The selected game controller is the one the CHOP reads data from. If set to 'Default', the CHOP will adopt the first game controller it finds."
+      },
+      {
+        "label": "Axis Range",
+        "name": "axisrange",
+        "desc": "Select between and axis range of 0 to 1 or -1 to 1.\n\n[-1, 1] negoneone -[0, 1] zeroone -"
+      },
+      {
+        "label": "X Axis",
+        "name": "xaxis",
+        "desc": "The name of the channel that records the X-axis position of the game controller."
+      },
+      {
+        "label": "Y Axis",
+        "name": "yaxis",
+        "desc": "The name of the channel that records the Y-axis position of the game controller."
+      },
+      {
+        "label": "Invert Y Axis",
+        "name": "yaxisinvert",
+        "desc": "Inverts the Y axis."
+      },
+      {
+        "label": "Z Axis",
+        "name": "zaxis",
+        "desc": "The name of the channel that records the Z-axis position of the game controller."
+      },
+      {
+        "label": "X Rotation",
+        "name": "xrot",
+        "desc": "The names of the channels that record the X-rotation axis position of the game controller."
+      },
+      {
+        "label": "Y Rotation",
+        "name": "yrot",
+        "desc": "The names of the channels that record the Y-rotation axis position of the game controller."
+      },
+      {
+        "label": "Invert Y Rotation",
+        "name": "yrotinvert",
+        "desc": "Invert the rotation direction around the Y axis."
+      },
+      {
+        "label": "Z Rotation",
+        "name": "zrot",
+        "desc": "The names of the channels that record the Z-rotation axis position of the game controller."
+      },
+      {
+        "label": "Slider 1",
+        "name": "slider0",
+        "desc": "The name of the channel that records the position of the first slider on the game controller."
+      },
+      {
+        "label": "Slider 2",
+        "name": "slider1",
+        "desc": "The name of the channel that records the position of the second slider on the game controller."
+      },
+      {
+        "label": "Button Array",
+        "name": "buttonarray",
+        "desc": "The names of the channels for the buttons on the game controller. This CHOP can handle up to 32 buttons."
+      },
+      {
+        "label": "POV Hat Array",
+        "name": "povarrray",
+        "desc": "The names of the channels for the POV Hats. This CHOP can handle up to 4 POV Hats. The channels a POV hat is split up into are POVHatName_X and POVHatName_Y."
+      },
+      {
+        "label": "POV Hat State Array",
+        "name": "povstatearray",
+        "desc": ""
+      },
+      {
+        "label": "Connected",
+        "name": "connected",
+        "desc": "Creates a channel that reports the state of connection of the controller."
+      },
+      {
+        "label": "Axis Dead Zone",
+        "name": "axisdeadzone",
+        "desc": "This value defines how much of the area in the center of the joystick is considered 'dead zone'. When a joystick axis is in this dead zone it is considered to be centered. This value applies to all normal axes and rotation axes. This value is a percentage that defaults to 7%."
+      }
+    ],
+    "Channel": [
+      {
+        "label": "Sample Rate",
+        "name": "rate",
+        "desc": "The sample rate of the channels, in samples per second."
+      },
+      {
+        "label": "Extend Left",
+        "name": "left",
+        "desc": "The left extend conditions (before range).\n\nHold hold - Hold the current value of the channel.Slope slope - Continue the slope before the start of the channel.Cycle cycle - Cycle the channel repeatedly.Mirror mirror - Cycle the channel repeatedly, mirroring every other cycle.Default Value default - Use the constant value specified in the Default Value parameter."
+      },
+      {
+        "label": "Extend Right",
+        "name": "right",
+        "desc": "The right extend conditions (after range).\n\nHold hold - Hold the current value of the channel.Slope slope - Continue the slope after the end of the channel.Cycle cycle - Cycle the channel repeatedly.Mirror mirror - Cycle the channel repeatedly, mirroring every other cycle.Default Value default - Use the constant value specified in the Default Value parameter."
+      },
+      {
+        "label": "Default Value",
+        "name": "defval",
+        "desc": "The value used for the Default Value extend condition."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      }
+    ]
+  }
+}

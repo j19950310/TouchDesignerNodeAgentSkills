@@ -1,0 +1,87 @@
+{
+  "name": "StitchSOP",
+  "inherits": "SOP",
+  "summary": "The Stitch SOP is used to stretch two curves or surfaces to cover a smooth area. It can also be used to create certain types of upholstered fabrics such as cushions and parachutes. If a second input is given, it must contain one surface that the primitives in the first input can stitch to. The left input can contain either faces or surfaces; in either case, each primitive in the first input is stitched to a parametric area of the surface in the second input in such a way that the parametric area allocated to each primitive is the same and the size of all areas added together equals the parametric range specified in the R Width (see below). Please refer to the Align SOP for a discussion of \"left\" and \"right\" primitives as well as the option of an auxiliary input. stitchSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Group",
+        "name": "group",
+        "desc": "Which primitives to stitch. If blank, it stitches the entire input. Accepts patterns, as described in Pattern Matching."
+      },
+      {
+        "label": "Stitch",
+        "name": "stitchop",
+        "desc": "Stitches sub-groups of n primitives or patterns of primitives.\n\nAll Primitives all -Groups of N Primitives group -Skip Every Nth Primitive skip -"
+      },
+      {
+        "label": "N",
+        "name": "inc",
+        "desc": "The value entered for N determines the pattern of primitives stitched."
+      },
+      {
+        "label": "Wrap Last to First",
+        "name": "loop",
+        "desc": "If enabled, it connects the beginning of the first primitive in the left input to the end of the last primitive in the same input. If only one primitive exists, its ends will be stitched together."
+      },
+      {
+        "label": "Direction",
+        "name": "dir",
+        "desc": "Allows stitching along either the U or V parametric direction.\n\nin U ujoin -in V vjoin -"
+      },
+      {
+        "label": "Tolerance",
+        "name": "tolerance",
+        "desc": "This parameter minimizes modification to the input sources. A smaller value creates less modification."
+      },
+      {
+        "label": "Bias",
+        "name": "bias",
+        "desc": "Determines which primitive remains unaffected. The values go from 0 - 1, where 0 - first, and 1 - last."
+      },
+      {
+        "label": "Left UV",
+        "name": "leftuv",
+        "desc": "Point on each left / right primitive at which to begin / end the stitch.\n\nleftuv1 -leftuv2 -"
+      },
+      {
+        "label": "Right UV",
+        "name": "rightuv",
+        "desc": "Point on each left / right primitive at which to begin / end the stitch.\n\nrightuv1 -rightuv2 -"
+      },
+      {
+        "label": "LR Width",
+        "name": "lrwidth",
+        "desc": "The first value represents the width of the left stitch. The second value represents the width of the right stitch.\n\nlrwidth1 -lrwidth2 -"
+      },
+      {
+        "label": "Stitch",
+        "name": "dostitch",
+        "desc": "If selected, move a single row from each primitive to coincide."
+      },
+      {
+        "label": "Tangent",
+        "name": "dotangent",
+        "desc": "If selected, modifies neighbouring rows on each primitive to create identical slopes at the given rows."
+      },
+      {
+        "label": "Sharp Partials",
+        "name": "sharp",
+        "desc": "If selected, creates sharp corners at the ends of the stitch when the stitch partially spans a primitive."
+      },
+      {
+        "label": "Fixed Intersection",
+        "name": "fixed",
+        "desc": "When the tangent option is on, this option allows some flexibility as to which side of each slope is modified."
+      },
+      {
+        "label": "LR Scale",
+        "name": "lrscale",
+        "desc": "Use this parameter to control the direction and position of the tangential slopes.\n\nlrscale1 -lrscale2 -"
+      }
+    ]
+  }
+}

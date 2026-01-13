@@ -1,0 +1,24 @@
+{
+  "name": "Dongle",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "serialNumber": {
+      "type": "str",
+      "desc": " Dongle Serial Number.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "applyUpdate": {
+      "signature": "applyUpdate(str)",
+      "desc": " Takes an update as a string and applies it to the dongle."
+    },
+    "createUpdateContext": {
+      "signature": "createUpdateContext()",
+      "desc": " Returns a string which is the remote programming update context for the dongle."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

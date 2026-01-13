@@ -1,0 +1,109 @@
+{
+  "name": "CarveSOP",
+  "inherits": "SOP",
+  "summary": "The Carve SOP works with any face or surface type, be that polygon, Bzier, or NURBS. It can be used to slice a primitive, cut it into multiple sections, or extract points or cross-sections from it. Like the Project SOP, it also creates profile curves, but they are extracted as iso-parametric (2D) profiles directly from a surface, whereas the Project SOP extracts a 3D curve projected onto a surface. Note: When using a Carve SOP on a trimmed surface, you can't fillet or join the trim curves. carveSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Carve": [
+      {
+        "label": "Group",
+        "name": "group",
+        "desc": "If there are input groups, specifying a group name in this field will cause this SOP to act only upon the Group specified. Accepts patterns, as described in the Scripting Guide under Pattern Matching."
+      },
+      {
+        "label": "First U",
+        "name": "firstu",
+        "desc": "Enables the parameter to set the first position in U."
+      },
+      {
+        "label": "First U",
+        "name": "domainu1",
+        "desc": "This specifies a starting location to begin the cut/extract. Select this and a parametric U location between 0 and 1."
+      },
+      {
+        "label": "Second U",
+        "name": "secondu",
+        "desc": "Enables the parameter to set the second position in U."
+      },
+      {
+        "label": "Second U",
+        "name": "domainu2",
+        "desc": "This specifies an ending location to complete the cut / extract. Select this and a parametric U location between 0 and 1."
+      },
+      {
+        "label": "First V",
+        "name": "firstv",
+        "desc": "Enables the parameter to set the first position in V."
+      },
+      {
+        "label": "First V",
+        "name": "domainv1",
+        "desc": "This specifies a starting location to begin the cut/extract. Select this and a parametric V location between 0 and 1. Applies only to surfaces."
+      },
+      {
+        "label": "Second V",
+        "name": "secondv",
+        "desc": "Enables the parameter to set the second position in V."
+      },
+      {
+        "label": "Second V",
+        "name": "domainv2",
+        "desc": "This specifies an ending location to complete the cut / extract. Select this and a parametric V location between 0 and 1. Applies only to surfaces."
+      }
+    ],
+    "Method": [
+      {
+        "label": "Carve Method",
+        "name": "method",
+        "desc": "Select between Cut and Extract methods.\n\nCut cut - Cut will slice (or 'cut-out') the original geometry within the area specified on the Carve Page.Extract extract - Extract will create 3D curves, points, or 2D profiles within the area specified on the Carve page. The Extract Type parameter is used to determine what is extracted."
+      },
+      {
+        "label": "Keep Inside",
+        "name": "keepin",
+        "desc": "Keep the primitives specified between the first and second locations."
+      },
+      {
+        "label": "Keep Outside",
+        "name": "keepout",
+        "desc": "Keep the primitives lying outside the first and second locations."
+      },
+      {
+        "label": "Extract Type",
+        "name": "extractop",
+        "desc": "If enabled, it will extract a cross-section along each location specified above.\t\nNote: if a face is used, only points can be extracted and the V parameters have no effect.\n\n\nExtract 3D Isoparametric Curve(s) xisoparm - The extraction operation creates a 3-D, free-floating curve that matches the surface perfectly at the given U or V location.Extract Point(s) xpoint - Available for Mesh and surfaces only. If selected, it will create a point at every U, V location specified, rather than removing a U cross section and a V cross section.Extract 2D Isoparametric Profile(s) xprofile - Creates a 2D curve at the specified U/V location that matches the surface perfectly."
+      },
+      {
+        "label": "Keep Original",
+        "name": "keeporiginal",
+        "desc": "If selected, it will not remove the original primitive."
+      },
+      {
+        "label": "Location",
+        "name": "location",
+        "desc": "Determines how the Cut/Extract is defined at the boundaries. Additionally, extra subdivisions can be added in two ways using the parameters below.\n\nDivisions div - The Cut/Extract occurs precisely at the locations defined on the Carve page. Additional divisions can be specified using the U/V Divisions parameters below and they are evenly distributed across the Cut/Extracted geoemtry.Breakpoints break - Performs cutting or extractions at breakpoints for curves and surfaces, at vertices for polygons, and along isoparms for meshes.By default this option will only cut the outer breakpoints within the specified interval. By selecting Breakpoints, the U and V Divisions parameters are replaced with Cut At All Internal U/V Breakpoints, which cut the primitives at all breakpoints falling within the specified interval when enabled."
+      },
+      {
+        "label": "U Divisions",
+        "name": "divsu",
+        "desc": "This specifies the number of cuts / extracts to be performed between first U and the second U."
+      },
+      {
+        "label": "V Divisions",
+        "name": "divsv",
+        "desc": "Specifies the number of cuts/extracts to be performed between first V and second V."
+      },
+      {
+        "label": "Cut at All Internal U Breakpoints",
+        "name": "allubreakpoints",
+        "desc": "When using Location = Breakpoints, the resulting primitive is divided at all U breakpoints into separate primitives."
+      },
+      {
+        "label": "Cut at All Internal V Breakpoints",
+        "name": "allvbreakpoints",
+        "desc": "When using Location = Breakpoints, the resulting primitive is divided at all V breakpoints into separate primitives."
+      }
+    ]
+  }
+}

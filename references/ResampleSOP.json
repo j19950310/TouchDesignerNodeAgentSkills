@@ -1,0 +1,62 @@
+{
+  "name": "ResampleSOP",
+  "inherits": "SOP",
+  "summary": "The Resample SOP will resample one or more primitives into even length segments. It only applies to polygons so when presented with a NURBS or Bzier curve input, it first converts it to polygons using the Level of Detail parameter. resampleSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Group",
+        "name": "group",
+        "desc": "Allows you to specify which primitives or group of primitives to resample. Accepts patterns, as described in Pattern Matching."
+      },
+      {
+        "label": "Level of Detail",
+        "name": "lod",
+        "desc": "If the geometry you are performing this operation on is made up of something other than polygons (e.g. a NURBS circle), this parameter determines how detailed the conversion to polygons will be. The higher the level of detail, the more precise the resampling process."
+      },
+      {
+        "label": "Resample by Polygon Edge",
+        "name": "edge",
+        "desc": "This toggle allows the resampling to be done on a per-edge basis of the polygon rather than on the polygon as a whole. This means that corners will be preserved in the resampling. When this parameter is enabled, the Measure Method will be disabled. If the Segment Length is specified, only edges which are longer than the specified length will be subdivided. Each edge will be evenly subdivided so that the maximum length of each subdivision is less than or equal to the length specified.\t\nIf the Maximum Segments is chosen, the edges will not be split into more segments than are specified. If the length parameter is turned off, then each edge will be split into the specified number of segments."
+      },
+      {
+        "label": "Method",
+        "name": "method",
+        "desc": "Specifies how the geometry is segmented.\n\nEven Length Segments dist - Even-length measures are made along the original inputEven X Segments x - * Even X spaced SegmentsEven Y Segments y - Similar to X, but along Y axis.Even Z Segments z - Similar to X, but along Z axis."
+      },
+      {
+        "label": "Measure",
+        "name": "measure",
+        "desc": "Specifies how to measure along curved spline sections.\n\nAlong Arc arc - This method of measurement divides the curve itself into even length segments.Along Chord chord - This method creates straight even-length segments between the evaluated points on the primitive. This is faster but not as accurate."
+      },
+      {
+        "label": "Maximum Segment Length",
+        "name": "dolength",
+        "desc": "When this option is enabled, it overrides the value of the Arc/Chord length and allows you to specify your own values for the length of the segments in the resampled geometry. Smaller values produce smoother interpolation."
+      },
+      {
+        "label": "Length",
+        "name": "length",
+        "desc": "This parameter lets you specify the Arc/Chord length for the resampled geometry."
+      },
+      {
+        "label": "Maximum Segments",
+        "name": "dosegs",
+        "desc": "When enabled, allows you to override the maximum number of segments used in the resampled geometry."
+      },
+      {
+        "label": "Segments",
+        "name": "segs",
+        "desc": "Lets you specify the number of segments used when measuring along arc.\t\nWhen both Maximum Segment Length and Maximum Segments are selected, the resultant polygon is constrained to a fixed length which may be shorter than the original input curve.\t\t\nWhen only Maximum Segments is selected, the segments span the full distance of the original input curve.\t\t\nWhen neither option is selected, the input curve is merely converted to a polygon."
+      },
+      {
+        "label": "Maintain Last Vertex",
+        "name": "last",
+        "desc": "If selected, the primitive's final CV is included in the resampled polygon, even if the final resulting edge is shorter then the given segment length."
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Color",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "r": {
+      "type": "float",
+      "desc": " Gets or sets the red component of the color.",
+      "readonly": false
+    },
+    "g": {
+      "type": "float",
+      "desc": " Gets or sets the green component of the color.",
+      "readonly": false
+    },
+    "b": {
+      "type": "float",
+      "desc": " Gets or sets the blue component of the color.",
+      "readonly": false
+    },
+    "a": {
+      "type": "float",
+      "desc": " Gets or sets the alpha component of the color.",
+      "readonly": false
+    }
+  },
+  "methods": {
+    "copy": {
+      "signature": "copy()",
+      "desc": " Returns a new color that is a copy of the color."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

@@ -1,0 +1,191 @@
+{
+  "name": "FolderDAT",
+  "inherits": "DAT",
+  "summary": "The Folder DAT lists the files and subfolders found in a file system folder and monitors any changes. For each item found, a row is created in the table with optional columns for the following information: folderDAT_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Folder": [
+      {
+        "label": "Active",
+        "name": "active",
+        "desc": "When off, the DAT outputs a single-row table with only the headings, useful when dormant or when sending the DAT to a Replicator COMP."
+      },
+      {
+        "label": "Root Folder",
+        "name": "rootfolder",
+        "desc": "The folder in the filesystem whose contents will be displayed in the DAT list."
+      },
+      {
+        "label": "Refresh",
+        "name": "refresh",
+        "desc": "When on, it monitors the specified folder(s) of the filesystem."
+      },
+      {
+        "label": "Refresh Pulse",
+        "name": "refreshpulse",
+        "desc": "The pulse button reads the folder contents once."
+      },
+      {
+        "label": "Asynchronous Update",
+        "name": "async",
+        "desc": "When on, the update happens asynchronously from the main thread so it doesn't make TouchDesigner drop frames or pause. As a result, the Folder DAT way not update its data within the next frame after the change on disk."
+      },
+      {
+        "label": "Name Format",
+        "name": "nameformat",
+        "desc": "Select whether to include the filename extension or not.\n\nInclude Extension extension -No Extension noextension -"
+      },
+      {
+        "label": "Date Format",
+        "name": "dateformat",
+        "desc": "The format used to display the item's dates in the table.\n\nStandard std - A standard date format.Epoch epoch - A reference date format."
+      },
+      {
+        "label": "Type",
+        "name": "type",
+        "desc": "The types of contents to display.\n\nFiles files - Include files.Folders folders - Include folders.Files and Folders filesandfolders - Include both files and folders."
+      },
+      {
+        "label": "Folders",
+        "name": "folders",
+        "desc": "Use Pattern Matching to specify which folders are included.  Matches the folder path.  Delimiters used are spaces and commas.  To match spaces, enclose the entire search term in double quotes."
+      },
+      {
+        "label": "Names",
+        "name": "names",
+        "desc": "Use Pattern Matching to specify which names are included.  Delimiters used are spaces and commas.  To match spaces, enclose the entire search term in double quotes."
+      },
+      {
+        "label": "All Extensions",
+        "name": "allextensions",
+        "desc": "Includes all file extensions."
+      },
+      {
+        "label": "Image Extensions",
+        "name": "imageextensions",
+        "desc": "Includes image contents that are supported by TouchDesigner. See supported File Types."
+      },
+      {
+        "label": "Movie Extensions",
+        "name": "movieextensions",
+        "desc": "Includes movie contents that are supported by TouchDesigner. See supported File Types."
+      },
+      {
+        "label": "Audio Extensions",
+        "name": "audioextensions",
+        "desc": "Includes audio contents that are supported by TouchDesigner. See supported File Types."
+      },
+      {
+        "label": "Extensions",
+        "name": "extensions",
+        "desc": "Use Pattern Matching to specify which extensions are included. Extensions listed here should not include the period. E.g *txt, not *.txt."
+      },
+      {
+        "label": "Include Subfolders",
+        "name": "subfolders",
+        "desc": "Includes the subfolders from the root folder specified."
+      },
+      {
+        "label": "Minumum Depth",
+        "name": "mindepth",
+        "desc": "Set a minmum depth for the subfolders the Folder DAT should recursively search through."
+      },
+      {
+        "label": "Limit Depth",
+        "name": "limitdepth",
+        "desc": "Turns on the Maximum Depth parameter to limit searching through subfolders. Turning this toggle off will search through all subtrees."
+      },
+      {
+        "label": "Maximum Depth",
+        "name": "maxdepth",
+        "desc": "Set the maximum depth for the subfolders the Folder DAT should recursively search through."
+      }
+    ],
+    "Columns": [
+      {
+        "label": "Name",
+        "name": "namecol",
+        "desc": "The name of the folder or file. In the case of a file this includes the extension. ie. myfile.txt"
+      },
+      {
+        "label": "Base Name",
+        "name": "basenamecol",
+        "desc": "The name of the folder or file. In the case of a file this form does not includes the extension. ie. myfile"
+      },
+      {
+        "label": "Extension",
+        "name": "extensioncol",
+        "desc": "The file extension of the file, blank for folders. ie. txt"
+      },
+      {
+        "label": "Type",
+        "name": "typecol",
+        "desc": "The type of file as reported by the operating system."
+      },
+      {
+        "label": "Size",
+        "name": "sizecol",
+        "desc": "The size of the file in Bytes. Folders do not report any size."
+      },
+      {
+        "label": "Depth",
+        "name": "depthcol",
+        "desc": "How many folders deep the item is found from the Root Folder. Items on the Root Folder level have a depth of 0."
+      },
+      {
+        "label": "Folder",
+        "name": "foldercol",
+        "desc": "The path of the folder, or in the case of a file, the path of the folder the file is found in."
+      },
+      {
+        "label": "Path",
+        "name": "pathcol",
+        "desc": "The full path to the folder or file."
+      },
+      {
+        "label": "Relative Path",
+        "name": "relpathcol",
+        "desc": "The relative path to the folder or file from the Root Folder."
+      },
+      {
+        "label": "Date Created",
+        "name": "datecreatedcol",
+        "desc": "The date of creation."
+      },
+      {
+        "label": "Date Modified",
+        "name": "datemodifiedcol",
+        "desc": "The date of most recent modification."
+      },
+      {
+        "label": "Date Accessed",
+        "name": "dateaccessedcol",
+        "desc": "The date of most recent access or opening."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Language",
+        "name": "language",
+        "desc": "Select how the DAT decides which script language to operate on.\n\nInput input - The DAT uses the inputs script language.Node node - The DAT uses it's own script language."
+      },
+      {
+        "label": "Edit/View Extension",
+        "name": "extension",
+        "desc": "Select the file extension this DAT should expose to external editors.\n\ndat dat - various common file extensions.From Language language - pick extension from DATs script language.Custom Extension custom - Specify a custom extension."
+      },
+      {
+        "label": "Custom Extension",
+        "name": "customext",
+        "desc": "Specifiy the custom extension."
+      },
+      {
+        "label": "Word Wrap",
+        "name": "wordwrap",
+        "desc": "Enable Word Wrap for Node Display.\n\nInput input - The DAT uses the inputs setting.On on - Turn on Word Wrap.Off off - Turn off Word Wrap."
+      }
+    ]
+  }
+}

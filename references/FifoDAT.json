@@ -1,0 +1,15 @@
+{
+  "name": "FifoDAT",
+  "inherits": "DAT",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [
+    {
+      "name": "onNewRow",
+      "args": "dat, rowIndex, cells",
+      "desc": ""
+    }
+  ],
+  "parameters": {}
+}

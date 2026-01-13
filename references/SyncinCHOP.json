@@ -1,0 +1,21 @@
+{
+  "name": "SyncinCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {
+    "timecode": {
+      "type": "tdu.Timecode",
+      "desc": " Get a Timecode object for the timecode data representation of the last received index. See Timecode Class.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [
+    {
+      "name": "onReceive",
+      "args": "chop, message",
+      "desc": ""
+    }
+  ],
+  "parameters": {}
+}

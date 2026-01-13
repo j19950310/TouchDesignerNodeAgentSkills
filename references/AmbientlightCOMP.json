@@ -1,0 +1,9 @@
+{
+  "name": "AmbientlightCOMP",
+  "inherits": "COMP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

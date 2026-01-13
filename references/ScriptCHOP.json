@@ -1,0 +1,115 @@
+{
+  "name": "ScriptCHOP",
+  "inherits": "CHOP",
+  "summary": "The Script CHOP runs a script each time the Script CHOP cooks. By default, the Script CHOP is created with a docked DAT that contains three Python methods: cook, onPulse, and setupParameters. The cook method is run each time the Script CHOP cooks. The setupParameters method is run whenever the Setup Parameter button on the Script page is pressed. The onPulse method is run whenever a custom pulse parameter is pushed. Refer to Help -> Python Examples, and Help -> Operator Snippets. Note: Because the Script CHOP can get data from anywhere, it's difficult to determine what it procedurally depends on. So every time that any Script OP runs it will make a list of operators, parameters, nodes etc that it depends upon, and when they change, the Script OP will re-cook. The Script CHOP enables numPy arrays to be converted into the CHOP's channels. Also any CHOP can get its channels converted into numPy arrays. (May 2021) See numPyArray() in CHOP Class. See also: Script DAT, Script SOP, Script TOP scriptCHOP_Class",
+  "members": {
+    "timeSliceDefault": {
+      "type": "bool",
+      "desc": " Get the default Time Slice for the Script CHOP. Equal to the first input's isTimeSlice.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "copyNumpyArray": {
+      "signature": "copyNumpyArray(numpyArray, baseName='chan')",
+      "desc": " Copies the contents of the numpyArray into the CHOP. numpyArray - The NumPy Array to copy. Must be shape(numChannels, numSamples). The data type must be float32. baseName - (Keyword, Optional) The base of all created channel names beginning with a suffix of 1. Example 'chan' creates 'chan1', 'chan2', etc."
+    },
+    "destroyCustomPars": {
+      "signature": "destroyCustomPars()",
+      "desc": " Remove all custom parameters from the Script CHOP. Returns number of destroyed pars."
+    },
+    "sortCustomPages": {
+      "signature": "sortCustomPages(*pages)",
+      "desc": " Reorder custom parameter pages. pages - any number of page names in their new orderscriptOp.sortPages('Definition','Controls')"
+    },
+    "clear": {
+      "signature": "clear()",
+      "desc": " Remove all channels from the CHOP. The channel length, sample rate etc. remain unchanged."
+    },
+    "appendCustomPage": {
+      "signature": "appendCustomPage(name)",
+      "desc": " Add a new page of custom parameters. See Page Class for more details. page = scriptOp.appendCustomPage('Custom1') page.appendFloat('X1')"
+    },
+    "copy": {
+      "signature": "copy(chop)",
+      "desc": " Match all of this CHOPs channel data to the given CHOP. This includes sample rate, length, channel names and channel data. chop - The CHOP to copy. This should be a CHOP Class instance, not a path to the CHOP."
+    },
+    "appendChan": {
+      "signature": "appendChan(name)",
+      "desc": " Append a new channel to the CHOP. If no name is given the channel will be given a default but unique name. name - (Optional) The name to give the channel.c = n.appendChan() c = n.appendChan('velocity')"
+    }
+  },
+  "callbacks": [
+    {
+      "name": "onSetupParameters",
+      "args": "scriptOp",
+      "desc": ""
+    },
+    {
+      "name": "onPulse",
+      "args": "par",
+      "desc": ""
+    },
+    {
+      "name": "onCook",
+      "args": "scriptOp",
+      "desc": ""
+    },
+    {
+      "name": "onGetCookLevel",
+      "args": "scriptOp",
+      "desc": ""
+    }
+  ],
+  "parameters": {
+    "Script": [
+      {
+        "label": "Callbacks DAT",
+        "name": "callbacks",
+        "desc": "Specifies the DAT which holds the callbacks."
+      },
+      {
+        "label": "Setup Parameters",
+        "name": "setuppars",
+        "desc": "Clicking the button runs the setupParameters() callback function."
+      },
+      {
+        "label": "Modify Outside of Cook",
+        "name": "modoutsidecook",
+        "desc": "Allows CHOP to be updated by external script without having to lock the CHOP"
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      }
+    ]
+  }
+}

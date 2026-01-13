@@ -1,0 +1,40 @@
+{
+  "name": "ParameterexecuteDAT",
+  "inherits": "DAT",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [
+    {
+      "name": "onValueChange",
+      "args": "par, val, prev",
+      "desc": ""
+    },
+    {
+      "name": "onPulse",
+      "args": "par",
+      "desc": ""
+    },
+    {
+      "name": "onExpressionChange",
+      "args": "par, val, prev",
+      "desc": ""
+    },
+    {
+      "name": "onExportChange",
+      "args": "par, val, prev",
+      "desc": ""
+    },
+    {
+      "name": "onEnableChange",
+      "args": "par, val, prev",
+      "desc": ""
+    },
+    {
+      "name": "onModeChange",
+      "args": "par, val, prev",
+      "desc": ""
+    }
+  ],
+  "parameters": {}
+}

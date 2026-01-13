@@ -1,0 +1,17 @@
+{
+  "name": "MaterialSOP",
+  "inherits": "SOP",
+  "summary": "The Material SOP allows the assignment of materials (MATs) to geometry at the SOP level. Note: The Material parameter in Object Components will override material attributes assigned to geometry using the Material SOP. materialSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Material",
+        "name": "mat",
+        "desc": "Select a material to apply. Drag and drop a MAT to this parameter or enter the path to that MAT in the parameter field."
+      }
+    ]
+  }
+}

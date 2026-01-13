@@ -1,0 +1,88 @@
+{
+  "name": "ScriptSOP",
+  "inherits": "SOP",
+  "summary": "The Script SOP runs a python script each time the Script SOP cooks. It can create, delete and modify points, primitives and their vertices. It can create custom attributes or built-in attributes like Cd (color), uv and N (normals). It can add polygons, bezier curves and meshes among others. It can combine multiple inputs. By default, the Script SOP is created with a docked DAT that contains three Python methods: cook(), onPulse(), and setupParameters(). The cook() method is run each time the Script SOP cooks. The setupParameters() method is run whenever the Setup Parameter button on the Script page is pressed. The onPulse() method is run whenever a custom pulse parameter is pushed. Refer to Help -> Python Examples, and Help -> Operator Snippets. Note: Because the Script SOP can get data from anywhere, it's difficult to determine what it procedurally depends on. So every time that a Script OP runs it will make a list of operators, parameters, nodes etc that it depends upon, and when they change, the Script OP will re-cook. See also: Geometry Detail, Point, Point List, Point Class, Primitive, Prims Class, Polygon, Vertex, SOP, SOP Class, SOP to DAT, Point SOP, Point Groups, Primitive Groups, Attributes. See also: Script CHOP, Script DAT, Script TOP. scriptSOP_Class",
+  "members": {},
+  "methods": {
+    "clear": {
+      "signature": "clear()",
+      "desc": " Remove all geometry."
+    },
+    "copy": {
+      "signature": "copy(sop)",
+      "desc": " Copy geometry from the specified SOP operator. sop - The SOP to copy geometry from. Geometry currently in this SOP will be removed."
+    },
+    "appendPoint": {
+      "signature": "appendPoint()",
+      "desc": " Append a point to this SOP. The appended point will be returned."
+    },
+    "appendPoly": {
+      "signature": "appendPoly(numVertices, closed=True, addPoints=True)",
+      "desc": " Append a poly to this SOP. Returns the appended polygon. The returned polygon, is a list of vertices, and if addPoints=True, then polygon[0].point.x can be set to the x value of the first point of the polygon, for example. numVertices - Specifies the initial number of vertices. closed - (Keyword, Optional) Specifies whether or not the last vertex of the polygon will connect to the first. An open polygon will be drawn as a line. addPoints - (Keyword, Optional) If True, a new point will be attached to each vertex, otherwise the vertex point references will need to be manually set afterwards. Manually add them when creating polygons with shared vertices."
+    },
+    "appendBezier": {
+      "signature": "appendBezier(numVertices, closed=False, order=4, addPoints=True)",
+      "desc": " Append a Bezier to this SOP. Returns the appended Bezier. numVertices - Specifies the initial number of vertices. The number of vertices must correspond to the order (degree-1) and closed/open state of the curve. For closed curves, the number of vertices must be a multiple of the degree. For open curves, it must be one more than a multiple of the degree.scriptOp.appendBezier(6, closed=True) #closed, cubic, 6 vertices, or 2 spans scriptOp.appendBezier(7) #open, cubic, 7 vertices, or 2 spans closed - (Keyword, Optional) Specifies whether or not the last vertex of the curve will connect to the first. An open Bezier will be drawn as a line. order - (Keyword, Optional) Specifies the degree of the Bezier. By default it creates cubic (order=4) Beziers. addPoints - (Keyword, Optional) If True, a new point will be attached to each vertex, otherwise the vertex point references will need to be manually set afterwards. Use this option when creating Beziers with shared vertices."
+    },
+    "appendMesh": {
+      "signature": "appendMesh(numRows, numCols, closedU=False, closedV=False, addPoints=True)",
+      "desc": " Append a mesh to this SOP. Returns the appended mesh. numRows, numCols - Specifies the initial number of rows and columns. closedU - (Keyword, Optional) Specifies whether or not the grid is wrapped in the u direction. closedV - (Keyword, Optional) Specifies whether or not the grid is wrapped in the v direction. addPoints - (Keyword, Optional) If True, a new point will be attached to each vertex, otherwise the vertex point references will need to be manually set afterwards. Use this option when creating meshes with shared vertices."
+    },
+    "createPointGroup": {
+      "signature": "createPointGroup(str)",
+      "desc": " Creates a point group with input string name. Raises an exception if the group already exists."
+    },
+    "createPrimGroup": {
+      "signature": "createPrimGroup(str)",
+      "desc": " Creates a primitive group with input string name. Raises an exception if the group already exists."
+    },
+    "appendCustomPage": {
+      "signature": "appendCustomPage(name)",
+      "desc": " Add a new page of custom parameters. See Page Class for more details. page = scriptOp.appendCustomPage('Custom1') page.appendFloat('X1')"
+    },
+    "destroyCustomPars": {
+      "signature": "destroyCustomPars()",
+      "desc": " Remove all custom parameters from the Script SOP. Returns number of destroyed pars."
+    },
+    "sortCustomPages": {
+      "signature": "sortCustomPages(*pages)",
+      "desc": " Reorder custom parameter pages. pages - any number of page names in their new orderscriptOp.sortPages('Definition','Controls')"
+    }
+  },
+  "callbacks": [
+    {
+      "name": "onSetupParameters",
+      "args": "scriptOp",
+      "desc": ""
+    },
+    {
+      "name": "onPulse",
+      "args": "par",
+      "desc": ""
+    },
+    {
+      "name": "onCook",
+      "args": "scriptOp",
+      "desc": ""
+    },
+    {
+      "name": "onGetCookLevel",
+      "args": "scriptOp",
+      "desc": ""
+    }
+  ],
+  "parameters": {
+    "Script": [
+      {
+        "label": "Callbacks DAT",
+        "name": "callbacks",
+        "desc": "Specifies the DAT which holds the callbacks. See scriptSOP_Class for usage."
+      },
+      {
+        "label": "Setup Parameters",
+        "name": "setuppars",
+        "desc": "Clicking the button runs the setupParameters() callback function."
+      }
+    ]
+  }
+}

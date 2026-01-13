@@ -1,0 +1,20 @@
+{
+  "name": "KeyboardinDAT",
+  "inherits": "DAT",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [
+    {
+      "name": "onKey",
+      "args": "dat, key, character, alt, lAlt, rAlt, ctrl, lCtrl, rCtrl, shift, lShift, rShift, state, time",
+      "desc": ""
+    },
+    {
+      "name": "onShortcut",
+      "args": "dat, shortcutName, time",
+      "desc": ""
+    }
+  ],
+  "parameters": {}
+}

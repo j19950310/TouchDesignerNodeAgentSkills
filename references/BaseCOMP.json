@@ -1,0 +1,125 @@
+{
+  "name": "BaseCOMP",
+  "inherits": "COMP",
+  "summary": "The Base Component has no panel parameters and no 3D object parameters. You would use it for a component that has no panel associated with it, nor any 3D, such as component that converted RGB channels to HSV channels. baseCOMP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Base": [],
+    "Extensions": [
+      {
+        "label": "Re-Init Extensions",
+        "name": "reinitextensions",
+        "desc": "Recompile all extension objects. Normally extension objects are compiled only when they are referenced and their definitions have changed."
+      },
+      {
+        "label": "Init Extensions On Start",
+        "name": "initextonstart",
+        "desc": "Perform a Re-Init automatically when TouchDEsigner Starts"
+      },
+      {
+        "label": "Extension",
+        "name": "ext",
+        "desc": "Sequence of info for creating extensions on this component"
+      },
+      {
+        "label": "Object",
+        "name": "ext0object",
+        "desc": "A number of class instances that can be attached to the component."
+      },
+      {
+        "label": "Name",
+        "name": "ext0name",
+        "desc": "Optional name to search by, instead of the instance class name."
+      },
+      {
+        "label": "Promote",
+        "name": "ext0promote",
+        "desc": "Controls whether or not the extensions are visible directly at the component level, or must be accessed through the .ext member.  Example:  n.Somefunction vs n.ext.Somefunction"
+      }
+    ],
+    "Common": [
+      {
+        "label": "Parent Shortcut",
+        "name": "parentshortcut",
+        "desc": "Specifies a name you can use anywhere inside the component as the path to that component. See Parent Shortcut."
+      },
+      {
+        "label": "Global OP Shortcut",
+        "name": "opshortcut",
+        "desc": "Specifies a name you can use anywhere at all as the path to that component. See Global OP Shortcut."
+      },
+      {
+        "label": "Internal OP",
+        "name": "iop",
+        "desc": "Sequence header for internal operators.\n\nShortcut iop0shortcut - Specifies a name you can use anywhere inside the component as a path to \"Internal OP\" below. See Internal Operators.\n\n\n\nOP iop0op - The path to the Internal OP inside this component. See Internal Operators."
+      },
+      {
+        "label": "Operator Viewer",
+        "name": "opviewer",
+        "desc": "Select which operator's node viewer to use when the Node View parameter above is set to Operator Viewer."
+      },
+      {
+        "label": "Enable Cloning",
+        "name": "enablecloning",
+        "desc": "Control if the OP should be actively cloneing. Turning this off causes this node to stop cloning it's 'Clone Master'."
+      },
+      {
+        "label": "Enable Cloning Pulse",
+        "name": "enablecloningpulse",
+        "desc": "Instantaneously clone the contents."
+      },
+      {
+        "label": "Clone Master",
+        "name": "clone",
+        "desc": "Path to a component used as the Master Clone."
+      },
+      {
+        "label": "Load on Demand",
+        "name": "loadondemand",
+        "desc": "Loads the component into memory only when required. Good to use for components that are not always used in the project."
+      },
+      {
+        "label": "Enable External .tox",
+        "name": "enableexternaltox",
+        "desc": "When on (default), the external .tox file will be loaded when the .toe starts and the contents of the COMP will match that of the external .tox. This can be turned off to avoid loading from the referenced external .tox on startup if desired (the contents of the COMP are instead loaded from the .toe file). Useful if you wish to have a COMP reference an external .tox but not always load from it unless you specifically push the Re-Init Network parameter button."
+      },
+      {
+        "label": "Enable External .tox Pulse",
+        "name": "enableexternaltoxpulse",
+        "desc": "This button will re-load from the external .tox file (if present)."
+      },
+      {
+        "label": "External .tox Path",
+        "name": "externaltox",
+        "desc": "Path to a .tox file on disk which will source the component's contents upon start of a .toe. This allows for components to contain networks that can be updated independently. If the .tox file can not be found, whatever the .toe file was saved with will be loaded."
+      },
+      {
+        "label": "Reload Custom Parameters",
+        "name": "reloadcustom",
+        "desc": "When this checkbox is enabled, the values of the component's Custom Parameters are reloaded when the .tox is reloaded. This only affects top-level parameters on the component, all parameters on nodes inside the component are always reloaded with the .tox."
+      },
+      {
+        "label": "Reload Built-In Parameters",
+        "name": "reloadbuiltin",
+        "desc": "When this checkbox is enabled, the values of the component's built-in parameters are reloaded when the .tox is reloaded. This only affects top-level parameters on the component, all parameters on nodes inside the component are always reloaded with the .tox."
+      },
+      {
+        "label": "Save Backup of External",
+        "name": "savebackup",
+        "desc": "When this checkbox is enabled, a backup copy of the component specified by the External .tox parameter is saved in the .toe file.  This backup copy will be used if the External .tox can not be found. This may happen if the .tox was renamed, deleted, or the .toe file is running on another computer that is missing component media."
+      },
+      {
+        "label": "Sub-Component to Load",
+        "name": "subcompname",
+        "desc": "When loading from an External .tox file, this option allows you to reach into the .tox and pull out a COMP and make that the top-level COMP, ignoring everything else in the file (except for the contents of that COMP). For example if a .tox file named project1.tox contains project1/geo1, putting geo1 as the Sub-Component to Load, will result in geo1 being loaded in place of the current COMP. If this parameter is blank, it just loads the .tox file normally using the top level COMP in the file."
+      },
+      {
+        "label": "Relative File Path Behavior",
+        "name": "relpath",
+        "desc": "Set whether the child file paths within this COMP are relative to the .toe itself or the .tox, or inherit from parent.\n\nUse Parent's Behavior inherit - Inherit setting from parent.Relative to Project File (.toe) project - The path, when specified as a relative path, will be relative to the .toe file.Relative to External COMP File (.tox) externaltox - The path, when specified as a relative path, will be relative to the .tox file. When no external COMP file is specified, or when Enable External .tox is not toggled on, this doesn't have any impact."
+      }
+    ]
+  }
+}

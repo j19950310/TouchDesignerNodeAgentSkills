@@ -1,0 +1,82 @@
+{
+  "name": "Vector",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "x": {
+      "type": "float",
+      "desc": " Gets or sets the X component of the vector.",
+      "readonly": false
+    },
+    "y": {
+      "type": "float",
+      "desc": " Gets or sets the Y component of the vector.",
+      "readonly": false
+    },
+    "z": {
+      "type": "float",
+      "desc": " Gets or sets the Z component of the vector.",
+      "readonly": false
+    }
+  },
+  "methods": {
+    "angle": {
+      "signature": "angle(vec)",
+      "desc": " Returns the angel (in degrees) between the current vector and specified vector (vec). d = v.angle(v2)"
+    },
+    "scale": {
+      "signature": "scale(x, y, z)",
+      "desc": " Scales each component of the vector by the specified values. x, y, z - The values to scale each component of the vector by. v.scale(1, 2, 1)"
+    },
+    "normalize": {
+      "signature": "normalize()",
+      "desc": " Makes the length of this vector 1. m.normalize()"
+    },
+    "length": {
+      "signature": "length()",
+      "desc": " Returns the length of this vector. l = m.length()"
+    },
+    "lengthSquared": {
+      "signature": "lengthSquared()",
+      "desc": " Returns the squared length of this vector. l = v.lengthSquared()"
+    },
+    "copy": {
+      "signature": "copy()",
+      "desc": " Returns a new vector that is a copy of the vector. newV = v.copy()"
+    },
+    "distance": {
+      "signature": "distance(vec)",
+      "desc": " Returns the distance of the current vector to specified vector (vec). l = v.distance(v2)"
+    },
+    "lerp": {
+      "signature": "lerp(vec2, t)",
+      "desc": " Returns the linear interpolation of this vector and vec2. That is vec1 * (1.0 - t) + vec2 * t, where vec1 is the current vector. The value for t is not restricted to the range [0, 1]. l = v.lerp(v2, t)"
+    },
+    "slerp": {
+      "signature": "slerp(vec2, t)",
+      "desc": " Returns the spherical interpolation of this vector and vec2. The value for t is not restricted to the range [0, 1]. l = v.slerp(v2, t)"
+    },
+    "dot": {
+      "signature": "dot(vec)",
+      "desc": " Returns the dot product of this vector and the passed vector. vec - The other vector to use to calculate the dot product d = v.dot(otherV)"
+    },
+    "cross": {
+      "signature": "cross(vec)",
+      "desc": " Returns the cross product of this vector and the passed vector. The operation is self cross vec. vec - The other vector to use to calculate the cross product. c = v.cross(otherV)"
+    },
+    "project": {
+      "signature": "project(vec1, vec2)",
+      "desc": " Projects this vector onto the plan defined by vec1 and vec2. Both vec1 and vec2 must be normalized. The result may not be normalized. vec1, vec2 - The vectors that specify the plane to project onto. Must be normalized. v.project(v1, v2)"
+    },
+    "reflect": {
+      "signature": "reflect(vec)",
+      "desc": " Reflects the current vector about the specified vector (vec). v.reflect(v2)"
+    },
+    "abs": {
+      "signature": "abs(TDU.Vector)",
+      "desc": " Returns a new vector with all 3 components being the absolute value of the given vector's components. v2 = abs(v1)"
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

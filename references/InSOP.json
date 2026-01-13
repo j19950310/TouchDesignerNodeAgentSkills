@@ -1,0 +1,17 @@
+{
+  "name": "InSOP",
+  "inherits": "SOP",
+  "summary": "The In SOP creates a SOP input in a Component. Component inputs are positioned alphanumerically on the left side of the node. inSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Label",
+        "name": "label",
+        "desc": "Creates a pop-up label when the cursor rolls over this Component input."
+      }
+    ]
+  }
+}

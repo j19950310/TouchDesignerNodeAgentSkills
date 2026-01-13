@@ -1,0 +1,212 @@
+{
+  "name": "TransformPOP",
+  "inherits": "POP",
+  "summary": "The Transform POP applies a translate, rotate and scale to the position (attribute P) and normal (attribute N) of all the points of the input. It can apply the transform to any float3 attribute, not just P, and then output to any existing or new float3 attribute, by default P. It can apply the transform to point, vertex or primitive attributes. It can apply partial transforms to the points based on a 0 to 1 Weight attribute so that some parts of the geometry are affected and other parts not transformed. The Field POP can generate a Weight attribute to be used by Transform. Per-point mapping of parameters - using the Map page, every point can receive a different value for the transform parameters, based on mapping incoming attributes to the translate, scale, rotate, pivot etc. parameters, So essentially every point can get a completely different transform. See Mapping POP Attributes to Parameters. A further transform can be applied by specifying a Look At component (typically a Null COMP or Geometry COMP), and choosing which axis points to the origin of that component. Another transform may be applied by providing a 16-value transform matrix via a CHOP or DAT. The order of applying the translate, rotate and scale parameters is determined by the Transform Order and the Rotate Order menus. The Inverse toggle parameter applies an inverse of the transform specified. (Instead of tx=2 ry=50 sz=4, the equivalent of sz=.25, ry=-50 tx=-2) On the Align page there are numerous options for aligning the X, Y or Z coordinate to the different sides/center of the input's bounding box or to the bounding box of a reference POP. See also Math Mix POP, Trig POP transformPOP_Class",
+  "members": {},
+  "methods": {},
+  "parameters": {
+    "Transform": [
+      {
+        "label": "Mode",
+        "name": "mode",
+        "desc": "Choose what the transform is applied to.\n\nTransform Geometry transformgeo -Transform Attribute transformattrib -Transform Attribute Scope as Position transformattribscopepos -Transform Attribute Scope as Vector transformattribscopevec -Transform Attribute transformattr -Transform Attribute Scope as Position transformattrscopepos -Transform Attribute Scope as Vector transformattrscopevec -"
+      },
+      {
+        "label": "Attribute Class",
+        "name": "attrclass",
+        "desc": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.\n\nPoint point -Vertex vertex -Primitive primitive -"
+      },
+      {
+        "label": "Input Attribute (Scope)",
+        "name": "inputattrscope",
+        "desc": "Input attribute when mode is Transform Attribute, input attribute scope when mode is Transform Attribute Scope"
+      },
+      {
+        "label": "Group",
+        "name": "group",
+        "desc": "If there are input groups, specifying a group name in this field will cause this POP to act only upon the group specified."
+      },
+      {
+        "label": "Weight Attribute",
+        "name": "weightattr",
+        "desc": "Specifies the scope of the attribute that stores weight values"
+      },
+      {
+        "label": "Transform Order",
+        "name": "xord",
+        "desc": "Sets the overall transform order for the transformations.\n\nScale Rotate Translate srt -Scale Translate Rotate str -Rotate Scale Translate rst -Rotate Translate Scale rts -Translate Scale Rotate tsr -Translate Rotate Scale trs -"
+      },
+      {
+        "label": "Rotate Order",
+        "name": "rord",
+        "desc": "Sets the order of the rotations within the overall transform order.\n\nRx Ry Rz xyz -Rx Rz Ry xzy -Ry Rx Rz yxz -Ry Rz Rx yzx -Rz Rx Ry zxy -Rz Ry Rx zyx -"
+      },
+      {
+        "label": "Translate",
+        "name": "t",
+        "desc": "Translate the points in the three axes.\n\nTranslate tx -Translate ty -Translate tz -"
+      },
+      {
+        "label": "Rotate",
+        "name": "r",
+        "desc": "Rotate the points around the corresponding X, Y and Z axes. Angles are given in degrees.\n\nRotate rx -Rotate ry -Rotate rz -"
+      },
+      {
+        "label": "Scale",
+        "name": "s",
+        "desc": "Scale factor for each axis.\n\nScale sx -Scale sy -Scale sz -"
+      },
+      {
+        "label": "Pivot",
+        "name": "p",
+        "desc": "The pivot point for the transform rotates and scales.\n\nPivot px -Pivot py -Pivot pz -"
+      },
+      {
+        "label": "Uniform Scale",
+        "name": "scale",
+        "desc": "Specifies a uniform scale factor in all axes."
+      },
+      {
+        "label": "Invert",
+        "name": "invert",
+        "desc": "Invert the transform resulting from the Translate, Rotate and Scale parameters."
+      },
+      {
+        "label": "Vectors Maintain Length",
+        "name": "vlength",
+        "desc": "Enable preserving the original vector length after applying transformations."
+      },
+      {
+        "label": "Look At",
+        "name": "lookat",
+        "desc": "Allows you to orient your object by naming the object you would like it to Look At, or (Z axis) point to. Once you have designated this object to look at, it will continue to face that object, even if you move it. This is useful if, for instance, you want a camera to follow another object's movements. The Look At parameter points the object in question at the other object's origin."
+      },
+      {
+        "label": "Up Vector",
+        "name": "upvector",
+        "desc": "Sets the up vector when setting up the look at transform.\n\nUp Vector upvectorx -Up Vector upvectory -Up Vector upvectorz -"
+      },
+      {
+        "label": "Forward Direction",
+        "name": "forwarddir",
+        "desc": "Determines the forward direction for look at transformation.\n\n+X posx --X negx -+Y posy --Y negy -+Z posz --Z negz -"
+      },
+      {
+        "label": "Xform Matrix/CHOP/DAT",
+        "name": "xformmatrixop",
+        "desc": "Sets as transform using a 4x4 matrix directly."
+      },
+      {
+        "label": "Multiply Order",
+        "name": "multiplyorder",
+        "desc": "Order of transform between the transform matrix and the transform resulting from the Translate Rotate Scale parameters.\n\nInput, then Transform Page inputxformpage -Transform Page, then Input xformpageinput -"
+      },
+      {
+        "label": "Output Attribute (Scope)",
+        "name": "outputattrscope",
+        "desc": "Name of attribute to output (can choose components of attribute), can choose from menu.\n\nP P -N N -Color Color -Color.rgb Color.rgb -Tex Tex -PointScale PointScale -LineWidth LineWidth -\nOverride Automatic Attribute overrideautoattr - Whether to override the kind of attribute automatically created based on the POP input and parameters. Allows to specify manually the type and number of components of the new attribute.\n\n\n\nAttribute Type attrtype - ⊞ - The output attribute's data type, default float.\n\nfloat float -double double -int int -uint uint -Color color -Color (double) dcolor -Direction dir -Direction (double) ddir -\n\n\n\nComponents attrnumcomps - ⊞ - The number of components in the new custom attribute.\n\n1 1 -2 2 -3 3 -4 4 -\n\n\n\nDefault Value attrdefaultval - ⊞ - Default values of the output attribute components if they cannot be computed.\n\nDefault Value attrdefaultval0 - Default value(s) of the attribute.Default Value attrdefaultval1 - Default value(s) of the attribute.Default Value attrdefaultval2 - Default value(s) of the attribute.Default Value attrdefaultval3 - Default value(s) of the attribute."
+      }
+    ],
+    "Align": [
+      {
+        "label": "Align Transform Order",
+        "name": "alignxformorder",
+        "desc": "Whether the transform from the Transform page or the Align page is applied first.\n\nTransform, then Align transformalign -Align, then Transform aligntransform -"
+      },
+      {
+        "label": "Align Operation Order",
+        "name": "alignopord",
+        "desc": "Set the order in which scale and transform is applied in the align transform.\n\nScale Translate st -Translate Scale ts -"
+      },
+      {
+        "label": "Align Translate X",
+        "name": "aligntx",
+        "desc": "Sets the center of the geometry in X for the align transform.\n\nOff off -Origin origin -Reference Input reference -"
+      },
+      {
+        "label": "From Input",
+        "name": "fromx",
+        "desc": "Determines which part of the input geometry to align to the Origin or Reference Input as selected in Post Translate parameter above.\n\nMin min -Center center -Max max -"
+      },
+      {
+        "label": "To Reference",
+        "name": "tox",
+        "desc": "Determines where on the reference the input is aligned.\n\nMin min -Center center -Max max -"
+      },
+      {
+        "label": "Align Translate Y",
+        "name": "alignty",
+        "desc": "Sets the center of the geometry in Y for the align transform.\n\nOff off -Origin origin -Reference Input reference -"
+      },
+      {
+        "label": "From Input",
+        "name": "fromy",
+        "desc": "Determines which part of the input geometry to align to the Origin or Reference Input as selected in Post Translate parameter above.\n\nMin min -Center center -Max max -"
+      },
+      {
+        "label": "To Reference",
+        "name": "toy",
+        "desc": "Determines where on the reference the input is aligned.\n\nMin min -Center center -Max max -"
+      },
+      {
+        "label": "Align Translate Z",
+        "name": "aligntz",
+        "desc": "Sets the center of the geometry in Z for the align transform.\n\nOff off -Origin origin -Reference Input reference -"
+      },
+      {
+        "label": "From Input",
+        "name": "fromz",
+        "desc": "Determines which part of the input geometry to align to the Origin or Reference Input as selected in Post Translate parameter above.\n\nMin min -Center center -Max max -"
+      },
+      {
+        "label": "To Reference",
+        "name": "toz",
+        "desc": "Determines where on the reference the input is aligned.\n\nMin min -Center center -Max max -"
+      },
+      {
+        "label": "Align Scale",
+        "name": "alignscale",
+        "desc": "Sets the scale of the geometry for the align transform.\n\nPer Axis peraxis -Unity unity -Reference reference -"
+      },
+      {
+        "label": "Align Scale X",
+        "name": "alignscalex",
+        "desc": "If align scale is per axis, sets the X scale of the geometry for the align transform.\n\nOff off -Unity unity -Reference Input reference -Unity Proportional unityprop -Reference Proportional referenceprop -"
+      },
+      {
+        "label": "Align Scale Y",
+        "name": "alignscaley",
+        "desc": "If align scale is per axis, sets the Y scale of the geometry for the align transform.\n\nOff off -Unity unity -Reference Input reference -Unity Proportional unityprop -Reference Proportional referenceprop -"
+      },
+      {
+        "label": "Align Scale Z",
+        "name": "alignscalez",
+        "desc": "If align scale is per axis, sets the Z scale of the geometry for the align transform.\n\nOff off -Unity unity -Reference Input reference -Unity Proportional unityprop -Reference Proportional referenceprop -"
+      }
+    ],
+    "Map": [
+      {
+        "label": "Mapping",
+        "name": "map",
+        "desc": "Start of Sequential Parameter Blocks for attribute-to-parameter mapping.\n\nOP map0op - Source OP for parameter mapping. The default of _in0 means the input POP.\n\n\n\nElement map0element - The attribute (or component of an attribute) that will be mapped to a parameter per-point.\n\n\n\nParameter map0parm - ⊞ - Parameter on the current POP that will be mapped from the Element (the attribute).\n\nt (Translate) t -tx tx -ty ty -tz tz -r (Rotate) r -rx rx -ry ry -rz rz -s (Scale) s -sx sx -sy sy -sz sz -p (Pivot) p -px px -py py -pz pz -scale (Uniform Scale) scale -\n\n\n\nCombine Operation map0combineop - ⊞ - Combine operation for attribute value with parameter value.\n\nSet set -Multiply mult -Add add -"
+      }
+    ],
+    "Common": [
+      {
+        "label": "Bypass",
+        "name": "bypass",
+        "desc": "Pass through the first input to the output unchanged."
+      },
+      {
+        "label": "Free Extra GPU Memory",
+        "name": "freeextragpumem",
+        "desc": "Free memory that has accumulated when output memory has grown and shrunk."
+      },
+      {
+        "label": "Delete Input Attributes",
+        "name": "delinputattrs",
+        "desc": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch."
+      }
+    ]
+  }
+}

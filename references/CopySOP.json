@@ -1,0 +1,197 @@
+{
+  "name": "CopySOP",
+  "inherits": "SOP",
+  "summary": "The Copy SOP lets you make copies of the geometry of other SOPs and apply a transformation to each copy. It also allows you to copy geometry to points on an input template. copySOP_Class",
+  "members": {
+    "copyIndex": {
+      "type": "int",
+      "desc": " The current copy index, beginning at zero.",
+      "readonly": true
+    },
+    "copyTotal": {
+      "type": "int",
+      "desc": " The total number of copies.",
+      "readonly": true
+    },
+    "inputPoint": {
+      "type": "int",
+      "desc": " The current point being evaluated, of the template.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Copy": [
+      {
+        "label": "Source Group",
+        "name": "sourcegrp",
+        "desc": "Specifies a subset of input primitives to copy from. Accepts patterns, as described in Pattern Matching."
+      },
+      {
+        "label": "Template Group",
+        "name": "templategrp",
+        "desc": "Specifies a subset of template primitives from which to copy onto. Accepts patterns, as described in Pattern Matching."
+      },
+      {
+        "label": "Number of Copies",
+        "name": "ncy",
+        "desc": "Sets number of Copies to be made of the source. For a template input, it specifies the number of copies to be placed at each point of the template."
+      },
+      {
+        "label": "Primitives per Point",
+        "name": "nprims",
+        "desc": "Defines how many primitives to copy from each point."
+      },
+      {
+        "label": "Rotate to Normal",
+        "name": "nml",
+        "desc": "Only used when a template input is specified. If the template is a sphere, and the first input is a circle, a circle is placed at each point of the sphere. With this option on, all the circles will re-orient to face the surface of the sphere (a default sphere has normals radiating outwards from the center).\t\nIf an up attribute exists on the template geometry, then this will be used (along with the normal) to fully define the rotates for the copies. An up attribute is created with the Point SOP."
+      },
+      {
+        "label": "Transform Cumulative",
+        "name": "cum",
+        "desc": "Each transformation \"builds\" on the location left by the one before it. Transformations are cumulative as the Copy SOP produces new copies."
+      },
+      {
+        "label": "Transform Order",
+        "name": "xord",
+        "desc": "Sets the overall transform order for the transformations. The Transform Order determines the order in which transformations take place. Depending on the order, you can achieve different results using the exact same values. Choose the appropriate order from the menu.\n\nScale Rotate Translate srt -Scale Translate Rotate str -Rotate Scale Translate rst -Rotate Translate Scale rts -Translate Scale Rotate tsr -Translate Rotate Scale trs -"
+      },
+      {
+        "label": "Rotate Order",
+        "name": "rord",
+        "desc": "Sets the order of the rotations within the overall transform order.\n\nRx Ry Rz xyz -Rx Rz Ry xzy -Ry Rx Rz yxz -Ry Rz Rx yzx -Rz Rx Ry zxy -Rz Ry Rx zyx -"
+      },
+      {
+        "label": "Translate",
+        "name": "t",
+        "desc": "These allow you to specify the Translation (how much it moves over in a given direction), Rotation, and the Scale between each copy. Three columns are given for X, Y, and Z coordinates. Guide geometry is provided for the Pivot's translations. The Pivot is represented by a single red dot in the Viewport. Changing the Pivot parameters moves this point of reference.\n\nX tx -Y ty -Z tz -"
+      },
+      {
+        "label": "Rotate",
+        "name": "r",
+        "desc": "These allow you to specify the Translation (how much it moves over in a given direction), Rotation, and the Scale between each copy. Three columns are given for X, Y, and Z coordinates. Guide geometry is provided for the Pivot's translations. The Pivot is represented by a single red dot in the Viewport. Changing the Pivot parameters moves this point of reference.\n\nX rx -Y ry -Z rz -"
+      },
+      {
+        "label": "Scale",
+        "name": "s",
+        "desc": "These allow you to specify the Translation (how much it moves over in a given direction), Rotation, and the Scale between each copy. Three columns are given for X, Y, and Z coordinates. Guide geometry is provided for the Pivot's translations. The Pivot is represented by a single red dot in the Viewport. Changing the Pivot parameters moves this point of reference.\n\nX sx -Y sy -Z sz -"
+      },
+      {
+        "label": "Pivot",
+        "name": "p",
+        "desc": "These allow you to specify the Translation (how much it moves over in a given direction), Rotation, and the Scale between each copy. Three columns are given for X, Y, and Z coordinates. Guide geometry is provided for the Pivot's translations. The Pivot is represented by a single red dot in the Viewport. Changing the Pivot parameters moves this point of reference.\n\nX px -Y py -Z pz -"
+      },
+      {
+        "label": "Uniform Scale",
+        "name": "scale",
+        "desc": "Uniform Scale allows you to shrink or enlarge geometry along all three axes simultaneously."
+      },
+      {
+        "label": "Normals Maintain Length",
+        "name": "vlength",
+        "desc": "Vector type attributes (i.e. normals, velocity) maintain the same length under transforms. i.e. When geometry is scaled, the normals remain constant in length."
+      },
+      {
+        "label": "Create Output Groups",
+        "name": "newg",
+        "desc": "If selected, this creates a group for each copy number, and places each primitive created at that stage into it."
+      },
+      {
+        "label": "Copy Groups",
+        "name": "copyg",
+        "desc": "Defines the base name of the groups created."
+      },
+      {
+        "label": "Look At",
+        "name": "lookat",
+        "desc": "Orients the copied geometry to lookat, or point to, the object component specified in the parameter."
+      },
+      {
+        "label": "Up Vector",
+        "name": "upvector",
+        "desc": "When specifying a Look At, it is possible to specify an up vector for the lookat. Without using an up vector, it is possible to get poor animation when the lookat object passes through the Y axis of the target object.\n\nX upvectorx -Y upvectory -Z upvectorz -"
+      }
+    ],
+    "Stamp": [
+      {
+        "label": "Stamp Inputs",
+        "name": "stamp",
+        "desc": "When enabled, it will Stamp proceeding variables for each input copied."
+      },
+      {
+        "label": "Copy",
+        "name": "copy",
+        "desc": "Sequence of stamp variables\n\nParam copy0param - Token of each stamp variable. Stamped parameters are accessible via the global fetchStamp() method in the td Module in python, or param() in tscript. See the example, below.\n\n\n\nValue copy0value - Value of each stamp variable. Stamped parameters are accessible via the global fetchStamp() method in the td Module in python, or param() in tscript. See the example, below."
+      }
+    ],
+    "Attributes": [
+      {
+        "label": "Use Template Point Attribs",
+        "name": "doattr",
+        "desc": "Enables the parameters below to allow template point attributes to be applied to the copied source geometry."
+      },
+      {
+        "label": "Copy to Point",
+        "name": "setpt",
+        "desc": "Copy the attributes to the source geometry's points.\n\n* * -"
+      },
+      {
+        "label": "Copy to Primitive",
+        "name": "setprim",
+        "desc": "Copy the attributes to the source geometry's primitives.\n\n* * -"
+      },
+      {
+        "label": "Copy to Vertex",
+        "name": "setvtx",
+        "desc": "Copy the attributes to the source geometry's vertices.\n\n* * -"
+      },
+      {
+        "label": "Multiply Point",
+        "name": "mulpt",
+        "desc": "Multiply the attributes with the source geometry's point attributes.\n\n* * -"
+      },
+      {
+        "label": "Multiply Primitive",
+        "name": "mulprim",
+        "desc": "Multiply the attributes with the source geometry's primitive attributes.\n\n* * -"
+      },
+      {
+        "label": "Multiply Vertex",
+        "name": "mulvtx",
+        "desc": "Multiply the attributes with the source geometry's vertex attributes.\n\n* * -"
+      },
+      {
+        "label": "Add Point",
+        "name": "addpt",
+        "desc": "Add the attributes to the source geometry's point attributes.\n\n* * -"
+      },
+      {
+        "label": "Add Primitive",
+        "name": "addprim",
+        "desc": "Add the attributes to the source geometry's primitive attributes.\n\n* * -"
+      },
+      {
+        "label": "Add Vertex",
+        "name": "addvtx",
+        "desc": "Add the attributes to the source geometry's vertex attributes.\n\n* * -"
+      },
+      {
+        "label": "Subtract Point",
+        "name": "subpt",
+        "desc": "Subtract the attributes from the source geometry's point attributes.\n\n* * -"
+      },
+      {
+        "label": "Subtract Primitive",
+        "name": "subprim",
+        "desc": "Subtract the attributes from the source geometry's primitive attributes.\n\n* * -"
+      },
+      {
+        "label": "Subtract Vertex",
+        "name": "subvtx",
+        "desc": "Subtract the attributes from the source geometry's vertex attributes.\n\n* * -"
+      }
+    ]
+  }
+}

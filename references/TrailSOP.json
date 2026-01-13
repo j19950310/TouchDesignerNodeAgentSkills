@@ -1,0 +1,62 @@
+{
+  "name": "TrailSOP",
+  "inherits": "SOP",
+  "summary": "The Trail SOP takes an input SOP and makes a trail of each point of the input SOP over the past several frames, and connects the trails in different ways. It will generate trails of any input geometry, whether it is a cube translating, a deforming surface, or particles. This is useful for multi-frame ghosting effects and temporal modelling. When using a Particle SOP or Spring SOP as input, it is important to keep the trail increment to integer values. Otherwise, the trail will not work well. trailSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Result Type",
+        "name": "result",
+        "desc": "How to construct the trail geometry.\n\nPreserve Original preserve - Preserves the original geometry.Connect as Mesh mesh - Connects the resulting points as a mesh.Connect as Polygons poly - Connects the resulting points as polygons.Compute velocity velocity - As the points move faster, corresponding velocity attributes are computed."
+      },
+      {
+        "label": "Trail Length",
+        "name": "length",
+        "desc": "This sets the length of the trail by establishing the maximum number of frames for the Trail SOP to use, i.e. a Trail Length of 25will connect the geometry from the previous twenty-five frames."
+      },
+      {
+        "label": "Trail Increment",
+        "name": "inc",
+        "desc": "This will skip the given number of frames to build a trail with fewer points in it, but the same length. This will lower the resolution of the trail by reducing the number of points in the trail. This is better for ghosting when using Preserve Original. If you set the Increment to 2 or more, you will see the same length trail, but fewer copies of the geometry."
+      },
+      {
+        "label": "Cache Size",
+        "name": "cache",
+        "desc": "The number of frames to keep cached in available memory."
+      },
+      {
+        "label": "Evaluate Within Frame Range",
+        "name": "evalframe",
+        "desc": "This option specifies that the Trail SOP will only evaluate, or cook, within the current frame range ($FSTART, $FEND). If this option is not enabled, the SOP can evaluate prior to the start frame."
+      },
+      {
+        "label": "Connectivity",
+        "name": "surftype",
+        "desc": "This option is used to select the type of surface, when using a Mesh Primitive Type.\n\nRows rows - Creates horizontal lines.Columns cols - Creates vertical lines.Rows and Columns rowcol - Both Rows and Columns. Looks like Quads in wire frame display, but all polygons are open (if the primitive type is polygon).Triangles triangles - Build the grid with Triangles.Quadrilaterals quads - Generates sides composed of quadrilaterals (default).Alternating Triangles alttriangles - Generates triangles that are opposed; similar to the Triangles option."
+      },
+      {
+        "label": "Close Rows",
+        "name": "close",
+        "desc": "When selected, closes the rows in the output selection."
+      },
+      {
+        "label": "Velocity Scale",
+        "name": "velscale",
+        "desc": "Scales the velocity by a specific value when Compute Velocity is selected."
+      },
+      {
+        "label": "Reset",
+        "name": "reset",
+        "desc": "While on, clears any cached geometries, resetting the trail to mirror the input."
+      },
+      {
+        "label": "Reset Pulse",
+        "name": "resetpulse",
+        "desc": "Reset the geometry for a single frame."
+      }
+    ]
+  }
+}

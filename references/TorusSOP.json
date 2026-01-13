@@ -1,0 +1,134 @@
+{
+  "name": "TorusSOP",
+  "inherits": "SOP",
+  "summary": "The Torus SOP generates complete or specific sections of torus shapes (like a doughnut). torusSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Torus": [
+      {
+        "label": "Primitive Type",
+        "name": "type",
+        "desc": "Select from the following types. For information on the different types, see the Geometry category articles.\n\nPolygon poly -Mesh mesh -NURBS nurbs -Bezier bezier -"
+      },
+      {
+        "label": "Connectivity",
+        "name": "surftype",
+        "desc": "This option is used to select the type of surface, when using a Mesh primitive type.\n\nRows rows - Creates horizontal lines.Columns cols - Creates vertical lines.Rows and Columns rowcol - Both Rows and Columns. Looks like Quads in wire frame display, but all polygons are open (if the primitive type is polygon).Triangles triangles - Build the grid with Triangles.Quadrilaterals quads - Generates sides composed of quadrilaterals (default).Alternating Triangles alttriangles - Generates triangles that are opposed; similar to the Triangles option."
+      },
+      {
+        "label": "Orientation",
+        "name": "orient",
+        "desc": "The axis along which the torus is constructed.\n\nX Axis x -Y Axis y -Z Axis z -"
+      },
+      {
+        "label": "Modify Bounds",
+        "name": "modifybounds",
+        "desc": "Enabled only when an input is connected to the Torus SOP to set bounds for the torus. Turn Modify Bounds = On to enable the transform parameters below to further modify the position and radius of the bounds."
+      },
+      {
+        "label": "Radius",
+        "name": "rad",
+        "desc": "The first value (radx) defines the radius of the torus, the second value (rady) determines the radius of the inner ring.\t\n\n\n\nX radx -Y rady -"
+      },
+      {
+        "label": "Center",
+        "name": "t",
+        "desc": "Offset of torus center from object origin.\n\nX tx -Y ty -Z tz -"
+      },
+      {
+        "label": "Reverse Anchors",
+        "name": "reverseanchors",
+        "desc": "Invert the direction of anchors."
+      },
+      {
+        "label": "Anchor U",
+        "name": "anchoru",
+        "desc": "Set the point in X about which the geometry is positioned, scaled and rotated."
+      },
+      {
+        "label": "Anchor V",
+        "name": "anchorv",
+        "desc": "Set the point in Y about which the geometry is positioned, scaled and rotated."
+      },
+      {
+        "label": "Anchor W",
+        "name": "anchorw",
+        "desc": "Set the point in Z about which the geometry is positioned, scaled and rotated."
+      },
+      {
+        "label": "Rows",
+        "name": "rows",
+        "desc": "The rows define the number of divisions along the torus."
+      },
+      {
+        "label": "Columns",
+        "name": "cols",
+        "desc": "The columns determine the number of divisions along the torus' cross-section."
+      }
+    ],
+    "Detail": [
+      {
+        "label": "Angle Offset",
+        "name": "angleoffset",
+        "desc": "Rotates the torus along the minor radius.  For example, if using 4 rows set this value to 45 to create flat top + bottom surfaces."
+      },
+      {
+        "label": "Imperfect",
+        "name": "imperfect",
+        "desc": "This option applies only to Bezier and NURBS types. If selected, the tube is an approximated nonrational curve, otherwise it is a perfect rational curve."
+      },
+      {
+        "label": "U Order",
+        "name": "orderu",
+        "desc": "If a spline curve is selected, it is built at this order for U and V."
+      },
+      {
+        "label": "V Order",
+        "name": "orderv",
+        "desc": "If a spline curve is selected, it is built at this order for U and V."
+      },
+      {
+        "label": "U Angle",
+        "name": "angleu",
+        "desc": "The start and end sweep angles of the torus, if U Wrap is not enabled.\n\nbeginangleu -endangleu -"
+      },
+      {
+        "label": "V Angle",
+        "name": "anglev",
+        "desc": "These are the start and end angles of the cross-section circle that is swept to make the torus, if V Wrap is not enabled.\n\nbeginanglev -endanglev -"
+      },
+      {
+        "label": "U Wrap",
+        "name": "closeu",
+        "desc": "If U Wrap is checked, it creates a 360 cross-section."
+      },
+      {
+        "label": "V Wrap",
+        "name": "closev",
+        "desc": "Checking V Wrap creates a torus along V by closing the primitive."
+      },
+      {
+        "label": "U End Caps",
+        "name": "capu",
+        "desc": "If U End Caps is checked, it puts faceted end-caps on the ends of the torus if it is less than 360.\t\nFor more capping options, turn this parameter off, and append a Cap SOP."
+      },
+      {
+        "label": "V End Caps",
+        "name": "capv",
+        "desc": "If V End Caps is checked, it applies a face between the top and bottom of the torus - if the torus is open.\t\nFor more capping options, turn this parameter off, and append a Cap SOP."
+      },
+      {
+        "label": "Texture Coordinates",
+        "name": "texture",
+        "desc": "This adds uv coordinates to the geometry created by the Torus SOP.\n\nOff off - No uv coordinates added.Row & Columns rowcol - uv coordinates added based on Rows and Columns in the geometry."
+      },
+      {
+        "label": "Compute Normals",
+        "name": "normals",
+        "desc": "Checking this option On will compute surface normals."
+      }
+    ]
+  }
+}

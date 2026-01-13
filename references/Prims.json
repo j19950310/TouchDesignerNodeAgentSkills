@@ -1,0 +1,20 @@
+{
+  "name": "Prims",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "owner": {
+      "type": "OP",
+      "desc": " The OP to which this object belongs.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "len": {
+      "signature": "len(Prims)",
+      "desc": " Returns the total number of prims. a = len(op('box1').prims)"
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

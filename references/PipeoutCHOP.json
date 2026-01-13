@@ -1,0 +1,9 @@
+{
+  "name": "PipeoutCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

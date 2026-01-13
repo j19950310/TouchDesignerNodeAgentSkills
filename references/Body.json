@@ -1,0 +1,57 @@
+{
+  "name": "Body",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "index": {
+      "type": "int",
+      "desc": " The index of this Body in its Actor COMP (owner).",
+      "readonly": true
+    },
+    "owner": {
+      "type": "OP",
+      "desc": " The Actor COMP to which this body belongs.",
+      "readonly": true
+    },
+    "rotate": {
+      "type": "tdu.Vector",
+      "desc": " Get or set the body's rotation in world space.",
+      "readonly": false
+    },
+    "translate": {
+      "type": "tdu.Position",
+      "desc": " Get or set the body's translation in world space.",
+      "readonly": false
+    },
+    "angularVelocity": {
+      "type": "tdu.Vector",
+      "desc": " Get or set the body's angular velocity.",
+      "readonly": false
+    },
+    "linearVelocity": {
+      "type": "tdu.Vector",
+      "desc": " Get or set the body's linear velocity.",
+      "readonly": false
+    }
+  },
+  "methods": {
+    "applyImpulseForce": {
+      "signature": "applyImpulseForce(force, relPos=None)",
+      "desc": " Applies impulse force to a body in a Bullet simulation. force - The impulse force to apply to the body. relPos (Keyword, Optional) - If specified, applies the force at the relative position, otherwise applied at (0,0,0)."
+    },
+    "applyTorque": {
+      "signature": "applyTorque(torque)",
+      "desc": " Applies torque to a body in a Bullet simulation. The torque will only be applied for a single frame. torque - The torque to apply to the body this frame."
+    },
+    "applyImpulseTorque": {
+      "signature": "applyImpulseTorque(torque)",
+      "desc": " Applies impulse torque to a body in a Bullet simulation. torque - The impulse torque to apply to the body."
+    },
+    "applyForce": {
+      "signature": "applyForce(force, relPos=None)",
+      "desc": " Applies force to a body in a Bullet simulation. The force will only be applied for a single frame. force - The force to apply to the body this frame. relPos (Keyword, Optional) - If specified, applies the force at the relative position, otherwise applied at (0,0,0)."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

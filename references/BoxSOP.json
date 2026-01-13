@@ -1,0 +1,97 @@
+{
+  "name": "BoxSOP",
+  "inherits": "SOP",
+  "summary": "The Box SOP creates cuboids. These can be used as geometries by themselves, or they can be sub-divided for use with the Lattice SOP. If it has an input then it will create a box that bounds the incoming geometry. Otherwise, the parameters determine the size and location of the box. boxSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Orient Bounds",
+        "name": "orientbounds",
+        "desc": "Available only when an input is connected to the Box SOP to set bounds for the box. When Orient Bounds = On it will rotate the geometry to match the orientation of the input SOP used for bounds."
+      },
+      {
+        "label": "Modify Bounds",
+        "name": "modifybounds",
+        "desc": "Available only when an input is connected to the Box SOP to set bounds for the box. When Modify Bounds = On to enable the transform parameters below to further modify the position and scale of the bounds."
+      },
+      {
+        "label": "Rotate Order",
+        "name": "rord",
+        "desc": "Sets the order in which the rotations are applied.\n\nRx Ry Rz xyz -Rx Rz Ry xzy -Ry Rx Rz yxz -Ry Rz Rx yzx -Rz Rx Ry zxy -Rz Ry Rx zyx -"
+      },
+      {
+        "label": "Size",
+        "name": "size",
+        "desc": "Size of the Box or Cube along the X, Y, and Z axes.\n\nX sizex -Y sizey -Z sizez -"
+      },
+      {
+        "label": "Center",
+        "name": "t",
+        "desc": "These X,Y, and Z Values determine where the center of the Box is located.\n\nX tx -Y ty -Z tz -"
+      },
+      {
+        "label": "Rotate",
+        "name": "r",
+        "desc": "These three fields rotate the Box along the X, Y, and Z axes.\n\nX rx -Y ry -Z rz -"
+      },
+      {
+        "label": "Scale",
+        "name": "s",
+        "desc": "Adjusts the uniform scale of the box."
+      },
+      {
+        "label": "Reverse Anchors",
+        "name": "reverseanchors",
+        "desc": "Invert the direction of anchors."
+      },
+      {
+        "label": "Anchor U",
+        "name": "anchoru",
+        "desc": "Set the point in X about which the geometry is positioned, scaled and rotated."
+      },
+      {
+        "label": "Anchor V",
+        "name": "anchorv",
+        "desc": "Set the point in Y about which the geometry is positioned, scaled and rotated."
+      },
+      {
+        "label": "Anchor W",
+        "name": "anchorw",
+        "desc": "Set the point in Z about which the geometry is positioned, scaled and rotated."
+      },
+      {
+        "label": "Use Divisions",
+        "name": "dodivs",
+        "desc": "If checked, it divides the box into the number of Divisions specified below. Boxes divided in this way do not appear when rendered because the Divisions consist of open polygons."
+      },
+      {
+        "label": "Divisions",
+        "name": "divs",
+        "desc": "The number of divisions in X, Y, and Z to split this Box into.\n\nX divsx -Y divsy -Z divsz -"
+      },
+      {
+        "label": "Enforcement Bars",
+        "name": "rebar",
+        "desc": "Places four diagonal crossbars in each division of the Box."
+      },
+      {
+        "label": "Consolidate Corner Points",
+        "name": "consolidatepts",
+        "desc": "Merges the corner points together.  Instead of the box being composed of 6 separate faces (resulting in 4 points per corner and a total of 24 points), the corner points are merged together and the box is composed of 8 points."
+      },
+      {
+        "label": "Texture Coordinates",
+        "name": "texture",
+        "desc": "Determines how the texture coordinates are applied to the box.\n\nOff off -Box Inside boxinside -Face Inside faceinside -Cube Map Inside cubemapinside -Box Outside boxoutside -Face Outside faceoutside -Cube Map Outside cubemapoutside -"
+      },
+      {
+        "label": "Compute Normals",
+        "name": "normals",
+        "desc": "Checking this option on will compute surface normals."
+      }
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "name": "WebDAT",
+  "inherits": "DAT",
+  "summary": "Note: Web DAT deprecated build 2019.15230, use Web Client DAT. There are two main methods of retrieving a page from a web site using the Web DAT: The Fetch method simply fetches the page from the internet using the simple protocol \"GET\", while the Submit and Fetch method can be used for submitting form data to a server. By default the latter method uses the \"POST\" protocol. Both methods allow a DAT table input to specify options while fetching. This table should consist of rows of name/value pairs. The first column consists of the names, while the second column consists of the values. The Fetch method simply concatenates the pairs into the specified URL, while the Update and Fetch method posts the pairs to a webserver, before fetching the resulting page. For example, assume a table with the following contents is connected to the Web DAT: If the specified URL is: http://www.example.com Then the Fetch method will actually fetch: http://www.example.com?name=joe&month=May Similarly, the Submit and Fetch method will post the pairs to the specified webserver, before fetching the page. Note that spaces and other special characters in the table will be properly encoded. For example, each space in a name or value would be encoded as: %20 The first input can also be text data, in which case the data is sent to the webserver during a POST as-is, without any formatting or encoding. If the first input is text it will be ignored during a GET operation. The 2nd input of the Web DAT can be used for custom HTTP request headers to be specified as part of the request. Like the 1st input this should be a table of name/value pairs for header field name and the value. E.g Each row will automatically be merged into a single line of text separated by a colon. If the 2nd column is empty then the entry in the first column will have a semi-color append to it when it's turned into the request header. See also XML DAT, TCP/IP DAT, WebSocket DAT. webDAT_Class",
+  "members": {
+    "downloadCurrent": {
+      "type": "int",
+      "desc": " Total bytes downloaded so far.",
+      "readonly": true
+    },
+    "downloadFraction": {
+      "type": "float",
+      "desc": " Fraction of downloaded size to total size.",
+      "readonly": true
+    },
+    "downloadTotal": {
+      "type": "int",
+      "desc": " Total size for download, expressed in bytes.",
+      "readonly": true
+    },
+    "queryContentEncoding": {
+      "type": "str",
+      "desc": " Query Content Encoding, as returned from HTML query.",
+      "readonly": true
+    },
+    "queryContentLength": {
+      "type": "int",
+      "desc": " Query Content Length, as returned from HTML query.",
+      "readonly": true
+    },
+    "queryContentType": {
+      "type": "str",
+      "desc": " Query Content Type, as returned from HTML query.",
+      "readonly": true
+    },
+    "queryContentTypeCharset": {
+      "type": "str",
+      "desc": " Query Content Type character set, as returned from HTML query.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Fetch": [
+      {
+        "label": "URL",
+        "name": "url",
+        "desc": "The url address of the web page to be retrieved."
+      },
+      {
+        "label": "Fetch",
+        "name": "fetch",
+        "desc": "The data will be fetched when this button is pressed. Use this method to retrieve simple single pages from the internet. By default the Web DAT will stall the process until the whole page has been transferred, or an error occurs. You can do asynchronous downloads using the Asynchronous Fetch option."
+      },
+      {
+        "label": "Submit Method",
+        "name": "method",
+        "desc": "Currently only POST is implemented, though this will be expanded with other techniques such as GET.\n\nPOST post -"
+      },
+      {
+        "label": "Submit and Fetch",
+        "name": "submitfetch",
+        "desc": "Post all the name/value pairs from the input DAT to the server, then fetch the page specified in the URL parameter.\t\nUse this method to post data to a web server before retrieving the page. The data to be sent is in the form of name and value pairs. It can be specified with a table formatted DAT connected to the first input, where the first column represents data names, and the second column represents data values. The Web DAT will pause until the whole page has been transferred, or an error occurs."
+      },
+      {
+        "label": "Include Header in Output",
+        "name": "includeheader",
+        "desc": "Includes the HTTP header in the output."
+      },
+      {
+        "label": "Timeout",
+        "name": "timeout",
+        "desc": "If this value is 0 the fetch request will never timeout. Any other value is how many milliseconds before the fetch times out."
+      },
+      {
+        "label": "Disconnect",
+        "name": "disconnect",
+        "desc": "Closes the session."
+      },
+      {
+        "label": "Asynchronous Fetch",
+        "name": "asyncfetch",
+        "desc": "Turn on this option to allow the download to occur in the background. You can use a DAT Execute DAT to do something when the data finally arrives."
+      },
+      {
+        "label": "Verify Peer Certificate",
+        "name": "verifypeer",
+        "desc": "Enables TLS (transport layer security) certificate verification."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Language",
+        "name": "language",
+        "desc": "Select how the DAT decides which script language to operate on.\n\nInput input - The DAT uses the inputs script language.Node node - The DAT uses it's own script language."
+      },
+      {
+        "label": "Edit/View Extension",
+        "name": "extension",
+        "desc": "Select the file extension this DAT should expose to external editors.\n\ndat dat - various common file extensions.From Language language - pick extension from DATs script language.Custom Extension custom - Specify a custom extension."
+      },
+      {
+        "label": "Custom Extension",
+        "name": "customext",
+        "desc": "Specifiy the custom extension."
+      },
+      {
+        "label": "Word Wrap",
+        "name": "wordwrap",
+        "desc": "Enable Word Wrap for Node Display.\n\nInput input - The DAT uses the inputs setting.On on - Turn on Word Wrap.Off off - Turn off Word Wrap."
+      }
+    ]
+  }
+}

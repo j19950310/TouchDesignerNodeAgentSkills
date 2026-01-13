@@ -1,0 +1,35 @@
+{
+  "name": "ChopexecuteDAT",
+  "inherits": "DAT",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [
+    {
+      "name": "onOffToOn",
+      "args": "channel, sampleIndex, val, prev",
+      "desc": ""
+    },
+    {
+      "name": "whileOn",
+      "args": "channel, sampleIndex, val, prev",
+      "desc": ""
+    },
+    {
+      "name": "onOnToOff",
+      "args": "channel, sampleIndex, val, prev",
+      "desc": ""
+    },
+    {
+      "name": "whileOff",
+      "args": "channel, sampleIndex, val, prev",
+      "desc": ""
+    },
+    {
+      "name": "onValueChange",
+      "args": "channel, sampleIndex, val, prev",
+      "desc": ""
+    }
+  ],
+  "parameters": {}
+}

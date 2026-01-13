@@ -1,0 +1,21 @@
+{
+  "name": "RenderpickCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {
+    "pickedSOP": {
+      "type": "OP",
+      "desc": " The SOP that was last picked.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [
+    {
+      "name": "onEvent",
+      "args": "renderPickChop, event, eventPrev",
+      "desc": ""
+    }
+  ],
+  "parameters": {}
+}

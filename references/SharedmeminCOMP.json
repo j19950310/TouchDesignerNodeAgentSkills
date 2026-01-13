@@ -1,0 +1,9 @@
+{
+  "name": "SharedmeminCOMP",
+  "inherits": "COMP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

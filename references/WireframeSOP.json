@@ -1,0 +1,42 @@
+{
+  "name": "WireframeSOP",
+  "inherits": "SOP",
+  "summary": "The Wireframe SOP converts edges to tubes and points to spheres, creating the look of a wire frame structure in renderings. This is ideal for modelling tube structures and pipes. wireframeSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Group",
+        "name": "group",
+        "desc": "If there are input groups, specifying a group name in this field will cause this SOP to act only upon the group specified. Accepts patterns, as described in Pattern Matching."
+      },
+      {
+        "label": "Wire Radius",
+        "name": "radius",
+        "desc": "Radius of the individual wires used in the construction of the geometry."
+      },
+      {
+        "label": "Round Corners",
+        "name": "corners",
+        "desc": "When selected, rounds the corners by placing spheres at the point locations with the same radius as the wires."
+      },
+      {
+        "label": "End Caps",
+        "name": "caps",
+        "desc": "When selected, places end-caps on all wire geometry."
+      },
+      {
+        "label": "Remove Polygons",
+        "name": "remove",
+        "desc": "Removes the polygons from the output geometry, leaving only the converted line structures."
+      },
+      {
+        "label": "Fast Wire",
+        "name": "fast",
+        "desc": "Faster wire calculation at the expense of accuracy."
+      }
+    ]
+  }
+}

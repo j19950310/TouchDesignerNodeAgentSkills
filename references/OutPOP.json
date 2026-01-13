@@ -1,0 +1,43 @@
+{
+  "name": "OutPOP",
+  "inherits": "POP",
+  "summary": "The Out POP outputs data to POPs outside its parent component. For each Out POP inside a component, there is one output connector added to the Out POP's parent component. You can wire a POP to its input, or reference another POP with the Select POP parameter. By putting a string in the Label parameter, when you roll your cursor over the parent component's output, it will display the label. outPOP_Class",
+  "members": {},
+  "methods": {},
+  "parameters": {
+    "Out": [
+      {
+        "label": "Select POP",
+        "name": "selectpop",
+        "desc": "POP reference to output when no input is connected."
+      },
+      {
+        "label": "Label",
+        "name": "label",
+        "desc": "Creates a pop-up label when the cursor rolls over this Component output."
+      },
+      {
+        "label": "Connect Order",
+        "name": "connectorder",
+        "desc": "All the connect orders from the Out OPs are sorted to determine the order of the connectors on the parent COMP."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Bypass",
+        "name": "bypass",
+        "desc": "Pass through the first input to the output unchanged."
+      },
+      {
+        "label": "Free Extra GPU Memory",
+        "name": "freeextragpumem",
+        "desc": "Free memory that has accumulated when output memory has grown and shrunk."
+      },
+      {
+        "label": "Delete Input Attributes",
+        "name": "delinputattrs",
+        "desc": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch."
+      }
+    ]
+  }
+}

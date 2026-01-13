@@ -1,0 +1,49 @@
+{
+  "name": "ObjectCOMP",
+  "inherits": "COMP",
+  "summary": "",
+  "members": {
+    "localTransform": {
+      "type": "tdu.Matrix",
+      "desc": " The current local transform of the Object. This is the combination of both the parameters from the Xform and Pre-Xform page, without taking into account any parent or constraint transforms. See also Matrix Class, Position Class and Vector Class.",
+      "readonly": true
+    },
+    "worldTransform": {
+      "type": "tdu.Matrix",
+      "desc": " The current world transform of the Object.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "transform": {
+      "signature": "transform()",
+      "desc": " Gets the current transform of the Object as defined by the Translate, Rotate, Scale and Pivot parameters on the Xform page."
+    },
+    "setTransform": {
+      "signature": "setTransform(matrix)",
+      "desc": " Sets the Translate, Rotate, Scale and Pivot parameters on the Xform page from the given matrix. matrix - A matrix of values."
+    },
+    "preTransform": {
+      "signature": "preTransform()",
+      "desc": " Gets the current transform of the Object as defined by the Translate, Rotate, Scale and Pivot parameters on the Pre-Xform page."
+    },
+    "setPreTransform": {
+      "signature": "setPreTransform(matrix)",
+      "desc": " Sets the Translate, Rotate, Scale and Pivot parameters on the Pre-Xform page from the given matrix. matrix - A matrix of values."
+    },
+    "relativeTransform": {
+      "signature": "relativeTransform(target)",
+      "desc": " Returns a matrix that is the transform from the called object to the target object. This is, if you transform the called objects current transformation by the returned matrix, it will now be positioned at the target objects positions. target - The target ObjectCOMP. See also Matrix Class, Position Class and Vector Class."
+    },
+    "importABC": {
+      "signature": "importABC(filepath, lights=True, cameras=True, mergeGeometry=True, gpuDeform=True, rate=None, textureFolder=None, geometryFolder=None, animationFolder=None)",
+      "desc": " Load ABC files from the given file path. filepath - The path and filename of the ABC file to import. lights - (Keyword, Optional) If True, lights will be imported. cameras - (Keyword, Optional) If True, cameras will be imported. mergeGeometry - (Keyword, Optional) If True, geometry will be merged when it is static, and will share materials with other geometry. Less SOPs results in faster rendering, so merge geometry whenever possible. gpuDeform - (Keyword, Optional) If True, geometry will be deformed with MATs using the gpu. If False, geometry will be deformed with SOPs using the CPU. rate - (Keyword, Optional) If specified, animation channels will sampled at this rate. textureFolder - (Keyword, Optional) Texture files (.jpeg, .tiff etc.) will be created in this folder. If the texture files aren't embeded in the .fbx file, you should place the textures in this folder. geometryFolder - (Keyword, Optional) Geometry (.tog) files will be created in this folder. If this option is missing, geometry won't be imported. animationFolder - (Keyword, Optional) Animation (.bchan) files will be created in this folder. If this option is missing, animation won't be imported."
+    },
+    "importFBX": {
+      "signature": "importFBX(filepath, lights=True, cameras=True, mergeGeometry=True, gpuDeform=True, rate=None, textureFolder=None, geometryFolder=None, animationFolder=None)",
+      "desc": " Load FBX files from the given file path. filepath - The path and filename of the FBX file to import. lights - (Keyword, Optional) If True, lights will be imported. cameras - (Keyword, Optional) If True, cameras will be imported. mergeGeometry - (Keyword, Optional) If True, geometry will be merged when it is static, and will share materials with other geometry. Less SOPs results in faster rendering, so merge geometry whenever possible. gpuDeform - (Keyword, Optional) If True, geometry will be deformed with MATs using the gpu. If False, geometry will be deformed with SOPs using the CPU. rate - (Keyword, Optional) If specified, animation channels will sampled at this rate. textureFolder - (Keyword, Optional) Texture files (.jpeg, .tiff etc.) will be created in this folder. If the texture files aren't embeded in the .fbx file, you should place the textures in this folder. geometryFolder - (Keyword, Optional) Geometry (.tog) files will be created in this folder. If this option is missing, geometry won't be imported. animationFolder - (Keyword, Optional) Animation (.bchan) files will be created in this folder. If this option is missing, animation won't be imported."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

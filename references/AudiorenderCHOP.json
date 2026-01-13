@@ -1,0 +1,9 @@
+{
+  "name": "AudiorenderCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

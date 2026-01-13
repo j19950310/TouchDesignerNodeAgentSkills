@@ -1,0 +1,15 @@
+{
+  "name": "Poly",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "closed": {
+      "type": "bool",
+      "desc": " Returns True if the poly is closed, False otherwise.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

@@ -1,0 +1,57 @@
+{
+  "name": "AlembicSOP",
+  "inherits": "SOP",
+  "summary": "The Alembic SOP loads and plays back Alembic file geometry sequences. The supported Alembic primitives are polymesh, curves, and points for geometry. As well, Alembic transformations are supported. For Alembic files that contain animation, use the Time parameter and pay attention to the Unit menu to control it in frames, seconds, or whatever you like. An Alembic archive may contain one or more object paths for one or multiple geometries. It is possible to view these objects all at once or select them separately using the 'Object Path' parameter menu. Each object in an Alembic file schema may possess standard or custom attributes. The standard attributes are normal (N), velocity (V), and texture coordinates (UV). Multiple custom attributes may live in an Alembic schema with more flexible names and types. The custom attribute types can be any of the following: The conversion between the Alembic geometries scopes to the TouchDesigner attributes types are shown in the table below: The Alembic SOP lets you load geometry to either the CPU or the GPU. While using the GPU is much faster, it has some limitations: alembicSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Alembic File",
+        "name": "file",
+        "desc": "The file path to the Alembic file."
+      },
+      {
+        "label": "Object Path",
+        "name": "objectpath",
+        "desc": "Specify which geometry object to be loaded. Each geometry object can represent a hierarchies of multiple geometries. It is also possible to choose the \"All Objects\" option from the list of available objects. This option is selected by default."
+      },
+      {
+        "label": "Time",
+        "name": "time",
+        "desc": "Specify which part of the Alembic samples sequence is loaded. The time unit menu converts the current time units to the selected unit. The available options are Frames, Seconds, and Fraction."
+      },
+      {
+        "label": "Time Unit",
+        "name": "timeunit",
+        "desc": ""
+      },
+      {
+        "label": "Transform",
+        "name": "xform",
+        "desc": "Select which transform is applied if the transform data is available from the input Alembic file.\n\nNone none - No transformation is applied to the geometry(s), they reside at the origin.Static Local Transformation transform - Applies the static local transformation for the selected geometry objects from the Object Path.Static World Transformation transform - Applies the static world transformation of the selected geometry objects from the Object Path up to their parents transformation.Dynamic Transformation transform - In the case that the Alembic file includes dynamic or animated geometries the transformation is applied to the selected geometries. This option performs both local and world transformation (if available) for the given geometry."
+      },
+      {
+        "label": "Interpolation",
+        "name": "interp",
+        "desc": "Interpolate between the samples/keyframes in the Alembic file. This parameter only works if the selected geometries are defined as dynamic and the transformation information are available from the input Alembic file.\n\nNone none - No interpolation is performed between each samples.Smooth Interpolation interpT - Smooth interpolation between each two samples is calculated."
+      },
+      {
+        "label": "Straight to GPU",
+        "name": "straightgpu",
+        "desc": "Load the geometry directly to the GPU. This options is much faster than the default loading to CPU, however you can not use the geometry output to other SOPs or access the geometry data in the SOP to CHOP or SOP to DAT. It is recommended that the Alembic file have the normals and UVs baked into the file since you can not add them via SOPs in TouchDesigner."
+      },
+      {
+        "label": "Compute Normal",
+        "name": "compnml",
+        "desc": "Creates normals for the input geometry."
+      },
+      {
+        "label": "Unload",
+        "name": "loadfile",
+        "desc": "Toggling the unload to \"on\" will unload the file and close it. By setting it to \"off\", the file will be loaded again. When the file is unloaded it can be overwritten by other applications or deleted."
+      }
+    ]
+  }
+}

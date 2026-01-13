@@ -1,0 +1,104 @@
+{
+  "name": "NoiseSOP",
+  "inherits": "SOP",
+  "summary": "The Noise SOP displaces geometry points using noise patterns. It uses the same math as the Noise CHOP. noiseSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Noise": [
+      {
+        "label": "Group",
+        "name": "group",
+        "desc": "If there are input groups, specifying a group name in this field will cause this SOP to act only upon the group specified. Accepts patterns, as described in Pattern Matching."
+      },
+      {
+        "label": "Attribute",
+        "name": "attribute",
+        "desc": "This menu sets which attribute of the geometry the Noise SOP acts on.\n\nPoint Position pos - Noise is applied in the direction of the point normal. If no normal is specified, a normal is computed.Point Normals n - Noise is applied to each component of the normal independently and then the vector is renormalized.Point Diffuse Color cd - Noise is applied to each component of the color independently.Point Alpha alpha - Noise is applied to alpha.Point Texture UV uv - Noise is applied to each component uv independently.Point Texture W w - Noise is applied to texture w."
+      },
+      {
+        "label": "Type",
+        "name": "type",
+        "desc": "The noise function used to generate noise. The functions available are:\n\nSparse sparse - Produces high quality, continuous noise based on Sparse Convolution.Hermite hermite - Quicker than Sparse, but produces lower quality noise.Harmomic Summation harmonic - Sparse noise with the ability to control the frequency step of the harmonics. Takes the longest to compute.Brownian brownian - Works like a bug in random flight. With Num of Integrals at 2, its acceleration is changed randomly every frame.Random random - (White Noise) Every sample is random and unrelated to any other sample. It is the same as \"white noise\" in audio.Alligator alligator - Cell Noise."
+      },
+      {
+        "label": "Seed",
+        "name": "seed",
+        "desc": "Any number, integer or non-integer, which starts the random number generator. Each number gives completely different noise patterns, but with similar characteristics."
+      },
+      {
+        "label": "Period",
+        "name": "period",
+        "desc": "The approximate separation between peaks of a noise cycle. It is expressed in Units. Increasing the period stretches the noise pattern out.\t\nPeriod is the opposite of frequency. If the period is 2 seconds, the base frequency is 0.5 cycles per second, or 0.5Hz for short. Hz refers to Hertz, the electrical and audio engineer of the 19th century, not the car guy.\t\t\t\nIf the Type is set to Random, setting this to zero will produce completely random noise. Otherwise, the period should be greater than zero."
+      },
+      {
+        "label": "Harmonics",
+        "name": "harmon",
+        "desc": "The number of higher frequency components to layer on top of the base frequency. The higher this number, the bumpier the noise will be (as long as roughness is not set to zero). 0 Harmonics give the base shape.\t\nHarmonics with a base frequency of 0.1Hz will by default produce harmonics at 0.2Hz, 0.4Hz, 0.8Hz, etc. (up to the number of harmonics specified by the Harmonics parameter)."
+      },
+      {
+        "label": "Harmonic Spread",
+        "name": "spread",
+        "desc": "The factor by which the frequency of the harmonics are increased. It is normally 2. A spread of 3 and a base frequency of 0.1Hz will produce harmonics at 0.3Hz, 0.9Hz, 2.7Hz, etc.. This parameter is only valid for the Harmonic Summation type."
+      },
+      {
+        "label": "Roughness",
+        "name": "rough",
+        "desc": "Controls the effect of the higher frequency noise. When Roughness is zero, all harmonics above the base frequency have no effect. At one, all harmonics are equal in amplitude to the base frequency. When Roughness is between one and zero, the amplitude of higher harmonics drops off exponentially from the base frequency.\t\nThe default roughness is 0.5. This means the amplitude of the first harmonic is 0.5 of the base frequency, the second is 0.25, the third is 0.125. The harmonics are added to the base to give the final shape. The Harmonics parameter and the Roughness parameter must both be non-zero to see the harmonic effects."
+      },
+      {
+        "label": "Exponent",
+        "name": "exp",
+        "desc": "Pushes the noise values toward 0, or +1 and -1. (It raises the value to the power of the exponent.) Exponents greater than one will pull the channel toward zero, and powers less than one will pull peaks towards +1 and -1. It is used to reshape the channels."
+      },
+      {
+        "label": "Number of Integrals",
+        "name": "numint",
+        "desc": "Defines the number of times to integrate (see the Speed CHOP) the Brownian noise. Higher values produce smoother curves with fewer features. Values beyond 4 produce somewhat identical curves. This parameter is only valid for the Random noise type."
+      },
+      {
+        "label": "Amplitude",
+        "name": "amp",
+        "desc": "Defines the noise value's amplitude (a scale on the values output)."
+      },
+      {
+        "label": "Keep Computed Normals",
+        "name": "keepnormals",
+        "desc": ""
+      }
+    ],
+    "Transform": [
+      {
+        "label": "Transform Order",
+        "name": "xord",
+        "desc": "The menu attached to this parameter allows you to specify the order in which the transforms will take place. Changing the Transform order will change where things go much the same way as going a block and turning east gets you to a different place than turning east and then going a block.\n\nScale Rotate Translate srt -Scale Translate Rotate str -Rotate Scale Translate rst -Rotate Translate Scale rts -Translate Scale Rotate tsr -Translate Rotate Scale trs -"
+      },
+      {
+        "label": "Rotate Order",
+        "name": "rord",
+        "desc": "The rotational matrix presented when you click on this option allows you to set the transform order for the rotations. As with transform order (above), changing the order in which the rotations take place will alter the final position.\n\nRx Ry Rz xyz -Rx Rz Ry xzy -Ry Rx Rz yxz -Ry Rz Rx yzx -Rz Rx Ry zxy -Rz Ry Rx zyx -"
+      },
+      {
+        "label": "Translate",
+        "name": "t",
+        "desc": "Translate the sampling plane through the noise space.\n\nX tx -Y ty -Z tz -"
+      },
+      {
+        "label": "Rotate",
+        "name": "r",
+        "desc": "Rotate the sampling plane in the noise space.\n\nX rx -Y ry -Z rz -"
+      },
+      {
+        "label": "Scale",
+        "name": "s",
+        "desc": "Scale the sampling plane.\n\nX sx -Y sy -Z sz -"
+      },
+      {
+        "label": "Pivot",
+        "name": "p",
+        "desc": "Control the pivot for the transform of the sampling plane.\n\nX px -Y py -Z pz -"
+      }
+    ]
+  }
+}

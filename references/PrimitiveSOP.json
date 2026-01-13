@@ -1,0 +1,188 @@
+{
+  "name": "PrimitiveSOP",
+  "inherits": "SOP",
+  "summary": "The Primitive SOP is like the Point SOP but manipulates a primitive's position, size, orientation, color, alpha, in addition to primitive-specific attributes, such as reversing primitive normals. The Primitive SOP also lets you create custom primitive attributes. You can also apply parametric affine transformations to a profile by using this SOP. You can also use it to open, close, reverse, and cycle the profile curves. Note: When applying transformations to a profile, you can only rotate about the Z axis because the projected curve is a planar curve that lives in the domain of the surface. Therefore it wouldn't make any sense to allow rotations in X or Y for profiles.",
+  "members": {
+    "inputColor": {
+      "type": "Tuple[float, float, float, float]",
+      "desc": " The current primitive color being evaluated or a default if not present, expressed as a 4-tuple (r, g, b, a).",
+      "readonly": true
+    },
+    "inputPrim": {
+      "type": "Prim",
+      "desc": " The current primitive being evaluated.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Primitive": [
+      {
+        "label": "Source Group",
+        "name": "group",
+        "desc": "If there are input groups, specifying a group name in this field will cause this SOP to act only upon the group specified. You can specify profile curves within the group by providing a profile pattern (e.g. *.3 specifies the fourth profile in all spline surfaces).\t\t\nTip: By specifying both a primitive and a profile here (example: 0 0.* ), you can affect a transformation of both the parent surface and a profile curve."
+      },
+      {
+        "label": "Template Group",
+        "name": "templategrp",
+        "desc": "A subset of template points to transform to."
+      }
+    ],
+    "Transform": [
+      {
+        "label": "Do Transformation",
+        "name": "doxform",
+        "desc": "When checked, allows transformations to occur."
+      },
+      {
+        "label": "Rotate to Template",
+        "name": "dorot",
+        "desc": "A template can be specified using the second input of the Primitive SOP. When set to On, this template can be used to transform each primitive to the location and orientation of the template point. This is similar to what the Copy SOP does except that the actual primitives are transformed, not copies made.\n\nOff off - Don't rotate.On on - The primitive gets rotated as if its normal was (0,0,1), and is meant to point the same direction as the template normal.Match Normals match - Rotates the primitive so that its real normal lines up with the normal of the template point."
+      },
+      {
+        "label": "Transform Order",
+        "name": "xord",
+        "desc": "Sets the overall transform order for the transformations. The transform order determines the order in which transformations take place. Depending on the order, you can achieve different results using the exact same values. Choose the appropriate order from the menu.\n\nScale Rotate Translate srt -Scale Translate Rotate str -Rotate Scale Translate rst -Rotate Translate Scale rts -Translate Scale Rotate tsr -Translate Rotate Scale trs -"
+      },
+      {
+        "label": "Rotate Order",
+        "name": "rord",
+        "desc": "Sets the order of the rotations within the overall transform order.\n\nRx Ry Rz xyz -Rx Rz Ry xzy -Ry Rx Rz yxz -Ry Rz Rx yzx -Rz Rx Ry zxy -Rz Ry Rx zyx -"
+      },
+      {
+        "label": "Translate",
+        "name": "t",
+        "desc": "These three fields move the input geometry in the three axes. Profiles use tx and ty only.\n\nX tx -Y ty -Z tz -"
+      },
+      {
+        "label": "Rotate",
+        "name": "r",
+        "desc": "These three fields rotate the Source geometry in the three axes. Profiles use rz only.\n\nX rx -Y ry -Z rz -"
+      },
+      {
+        "label": "Scale",
+        "name": "s",
+        "desc": "These three fields scale the Source geometry in the three axes. Profiles use sx and sy only.\n\nX sx -Y sy -Z sz -"
+      },
+      {
+        "label": "Pivot",
+        "name": "p",
+        "desc": "The pivot point for the transformations. Profiles use px and py only.\n\nX px -Y py -Z pz -"
+      },
+      {
+        "label": "Lookat Object",
+        "name": "lookat",
+        "desc": "Selects the object the primitive should point towards. This performs the lookat in object space; if you need to a lookat in world space, use the lookat in the object's Transform page instead.\t\nTip: In order to get multiple sprites to always be perpendicular to the camera, feed them into a Primitive SOP and specify the camera as your Lookat Object. Then the sprites should always be perpendicular to the camera."
+      },
+      {
+        "label": "Up-Vector",
+        "name": "upvector",
+        "desc": "Defines the orientation of the primitive along the X, Y, or Z axes.\t\nThe Up Vector determines how a primitive orients itself with respect to the target object (specified in Lookat Object). The default value is of 1 in the Y direction. This will produce nice behaviour if you want the object to rotate somewhat in the Z axis as the Lookat Object gets very close and/or passes the target. Scaling the Up Vector will cause the Lookat primitives to remain more upright as they get very close and/or pass the target. The stronger the Up Vector, the more the primitives will want to stay vertical and resist the rotation.\n\n\nX upvectorx -Y upvectory -Z upvectorz -"
+      }
+    ],
+    "Attributes": [
+      {
+        "label": "Color",
+        "name": "doclr",
+        "desc": "If Keep is selected, the color attribute is left unchanged. If Add is selected, this parameter changes the color of input primitives according to diffuse color field. If No is selected, the color attribute is removed.\n\nKeep Color off -Add Color on -No Color remove -"
+      },
+      {
+        "label": "Color",
+        "name": "diff",
+        "desc": "The color to add.\n\nRed diffr -Green diffg -Blue diffb -"
+      },
+      {
+        "label": "Alpha",
+        "name": "alpha",
+        "desc": "The alpha value to add."
+      },
+      {
+        "label": "Crease",
+        "name": "docrease",
+        "desc": "If Keep is selected, the crease attribute is left unchanged. If Add is selected, this parameter generates a crease attribute for the primitive. If No is selected, the crease attribute is removed.\n\nKeep Crease off -Add Crease on -No Crease remove -"
+      },
+      {
+        "label": "Crease",
+        "name": "crease",
+        "desc": "Attribute is used to set edge crease weights for subdivision surfaces (see Subdivide SOP). The Crease Weight attribute for a primitive sets all edges of the polygon to the value specified. On shared edges, the maximum of the two crease weights is used to define the sharpness of the subdivided surface. Crease weights should be larger than 0, with larger values defining sharper edges."
+      },
+      {
+        "label": "Custom Attrib",
+        "name": "attr",
+        "desc": "Sequence of custom attributes to be added to the geometry created.\n\nName attr0name - Creates a custom attribute with this name.\n\n\n\nSize attr0size - ⊞ - The size of the attribute to create. It'll use however many values from the Value parameter as the size is.\n\nfloat float -vec2 vec2 -vec3 vec3 -vec4 vec4 -\n\n\n\nValue attr0value - ⊞ - The value(s) to assign to the attribute.\n\nValue 1 attr0value1 -Value 1 attr0value2 -Value 1 attr0value3 -Value 1 attr0value4 -"
+      }
+    ],
+    "Face/Hull": [
+      {
+        "label": "Preserve Shape U",
+        "name": "pshapeu",
+        "desc": "These options only become available once a type of clamping or closure has been selected.\t\nClosure - Change the closure and clamping of a face or hull."
+      },
+      {
+        "label": "Preserve Shape V",
+        "name": "pshapev",
+        "desc": "These options only become available once a type of clamping or closure has been selected.\t\nClosure - Change the closure and clamping of a face or hull. The options are:"
+      },
+      {
+        "label": "Close U",
+        "name": "closeu",
+        "desc": "Close the primitive in U / V. Select from: Open, Closed Straight, Close Rounded, and Unroll. When you unroll a closed curve you duplicate the wrapped points (you make them unique) and turn the curve into an open curve. The shape of the curve does not change. Same goes for hulls, only there we unique entire rows and cols. This addresses a problem with texturing wrapped surfaces whereby the texture repeats itself in the wrapped portion of the surface.\n\nNo change sameclosure -Open open -Close Straight closesharp -Close Rounded closeround -Unroll unroll -"
+      },
+      {
+        "label": "Close V",
+        "name": "closev",
+        "desc": "Close the primitive in U / V. Select from: Open, Closed Straight, Close Rounded, and Unroll. When you unroll a closed curve you duplicate the wrapped points (you make them unique) and turn the curve into an open curve. The shape of the curve does not change. Same goes for hulls, only there we unique entire rows and cols. This addresses a problem with texturing wrapped surfaces whereby the texture repeats itself in the wrapped portion of the surface.\n\nNo change sameclosure -Open open -Close Straight closesharp -Close Rounded closeround -Unroll unroll -"
+      },
+      {
+        "label": "Clamp U",
+        "name": "clampu",
+        "desc": "Clamp the primitive in U / V. Select from: Clamp, Unclamp.\n\nNo change sameclamp -Clamp clamp -Unclamp unclamp -"
+      },
+      {
+        "label": "Clamp V",
+        "name": "clampv",
+        "desc": "Clamp the primitive in U / V. Select from: Clamp, Unclamp.\n\nNo change sameclamp -Clamp clamp -Unclamp unclamp -"
+      },
+      {
+        "label": "Vertex",
+        "name": "vtxsort",
+        "desc": "Reorder the vertices in a number of ways.\n\nNo change samevertex - Does not affect the ordering of the vertices.Reverse reverse - Reverses both U and V for hulls, and just U for faces.For example:Reverse U reverseu - Reverses column order of hulls.Reverse V reversev - Reverses row order of hulls.Swap U and V swapuv - Interchanges rows/columns while preserving topology.Shift shift - Cycles the vertices by \"U Offset\" and \"V Offset\".Flip Face flipfacing -"
+      },
+      {
+        "label": "U Offset",
+        "name": "vtxuoff",
+        "desc": "Cycles face or hull columns / rows when the Shift operation is selected."
+      },
+      {
+        "label": "V Offset",
+        "name": "vtxvoff",
+        "desc": "Cycles face or hull columns / rows when the Shift operation is selected."
+      }
+    ],
+    "Meta": [
+      {
+        "label": "Meta-Surface Weight",
+        "name": "metaweight",
+        "desc": "When selected, allows meta-surface weighting."
+      },
+      {
+        "label": "Weight",
+        "name": "doweight",
+        "desc": "Enter weight of meta-surface here when Meta-surface Weight is selected."
+      }
+    ],
+    "Particles": [
+      {
+        "label": "Particle Render Type",
+        "name": "doprender",
+        "desc": "When On the Particle Type menu below allows section of particle render type."
+      },
+      {
+        "label": "Particle Type",
+        "name": "prtype",
+        "desc": "Selects how the particles are rendered.\n\nRender as Lines lines - Each particle will be rendered as a 2-point line, with the length determined based on the particles velocity. If the particle has no velocity it will just be a single pixel in size.Render as Point Sprites pointprites - For use with the Point Sprite MAT. Each particle is a square of pixels that always face the camera. The size of the square is determined by parameters in the Point Sprite and the pscale vertex/point attribute. The point sprites will have texture coordinates generated for them automatically also ((0,0) in the bottom left and (1,1) in the top right).Render as Point Sprites pointsprites -"
+      }
+    ]
+  }
+}

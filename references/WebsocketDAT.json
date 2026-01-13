@@ -1,0 +1,62 @@
+{
+  "name": "WebsocketDAT",
+  "inherits": "DAT",
+  "summary": "",
+  "members": {},
+  "methods": {
+    "sendText": {
+      "signature": "sendText(message)",
+      "desc": " Send a text frame over the WebSocket connection. Returns the number of bytes sent in the message, or a negative value on error. message - String content to send. Multiple string values can be specified, which are joined without spaces.n = n.sendText('Hello') # send text frame consisting of 'Hello'"
+    },
+    "sendPong": {
+      "signature": "sendPong(contents)",
+      "desc": " Send a pong reply over the WebSocket connection. Returns the number of bytes sent in the message, or a negative value on error. contents - (Optional) Binary contents of the frame. This should match the contents of the original ping request frame. This can include any number of strings, byte arrays, or individual single-byte numeric values. To serialize non-byte values (example floats or integers) there are several python modules to do this, such as pickle or struct.n = n.sendPong( 23, 'TYPE', 255, 12, 0x34, b'\\\\x01\\\\x00\\\\x02\\\\x00\\\\x03\\\\x00\\\\x00\\\\x00') # send pong reply with specific contents."
+    },
+    "sendPing": {
+      "signature": "sendPing(contents)",
+      "desc": " Send a ping request over the WebSocket connection. Returns the number of bytes sent in the message, or a negative value on error. contents - (Optional) Binary contents of the frame. This can include any number of strings, byte arrays, or individual single-byte numeric values. To serialize non-byte values (example floats or integers) there are several python modules to do this, such as pickle or struct.n = n.sendPing( 23, 'TYPE', 255, 12, 0x34, b'\\\\x01\\\\x00\\\\x02\\\\x00\\\\x03\\\\x00\\\\x00\\\\x00') # send ping request with specific contents."
+    },
+    "sendBinary": {
+      "signature": "sendBinary(contents)",
+      "desc": " Send a binary frame over the WebSocket connection. Returns the number of bytes sent in the message, or a negative value on error. contents - (Optional) Binary contents of the frame. This can include any number of strings, byte arrays, or individual single-byte numeric values. To serialize non-byte values (example floats or integers) there are several python modules to do this, such as pickle or struct.n = n.sendBinary( 23, 'TYPE', 255, 12, 0x34, b'\\\\x01\\\\x00\\\\x02\\\\x00\\\\x03\\\\x00\\\\x00\\\\x00') # send binary frame consisting of various byte values."
+    }
+  },
+  "callbacks": [
+    {
+      "name": "onConnect",
+      "args": "dat",
+      "desc": ""
+    },
+    {
+      "name": "onDisconnect",
+      "args": "dat",
+      "desc": ""
+    },
+    {
+      "name": "onReceiveText",
+      "args": "dat, rowIndex, message",
+      "desc": ""
+    },
+    {
+      "name": "onReceiveBinary",
+      "args": "dat, contents",
+      "desc": ""
+    },
+    {
+      "name": "onReceivePing",
+      "args": "dat, contents",
+      "desc": ""
+    },
+    {
+      "name": "onReceivePong",
+      "args": "dat, contents",
+      "desc": ""
+    },
+    {
+      "name": "onMonitorMessage",
+      "args": "dat, message",
+      "desc": ""
+    }
+  ],
+  "parameters": {}
+}

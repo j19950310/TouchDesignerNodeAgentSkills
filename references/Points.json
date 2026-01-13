@@ -1,0 +1,20 @@
+{
+  "name": "Points",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "owner": {
+      "type": "OP",
+      "desc": " The OP to which this object belongs.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "len": {
+      "signature": "len(Points)",
+      "desc": " Returns the total number of points. a = len(op('box1').points)"
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

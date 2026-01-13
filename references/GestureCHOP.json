@@ -1,0 +1,119 @@
+{
+  "name": "GestureCHOP",
+  "inherits": "CHOP",
+  "summary": "The Gesture CHOP records a short segment of the first input and loops this segment in time with options as specified in the Gesture Page. The second input defines the \"listen\" input. The third input is used to reset the gesture. Tip: The gestureCapture component in the palette is much more powerful and flexible to capture and record channels, and has full UI. In the Gesture CHOP, when the first channel of the listen input goes above zero, the Gesture CHOP begins recording the first input's channels. While listen is on, the input channels are output exactly as is. When the listen is turned off, the recorded segment of the channels is processed (trimmed and blended). While listen is off, the recorded segment is looped continuously. The Gesture CHOP determines the number of beats that the listen was on for; this defines the period of the loop. If the beat frequency changes, the period will change with it. If \"Fit to Nearest Cycle\" is Off, the beats are ignored and the gesture length is exactly the time it took to record - the recorded segment will be looped back with a period equal to the recorded length. When On, the captured gesture will be extended or trimmed to be a multiple of the beats per cycle. gestureCHOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Gesture": [
+      {
+        "label": "Play Mode",
+        "name": "playmode",
+        "desc": "Controls the gesture playback.\n\nLocked to Timeline locked - This mode locks the gesture position to the Timeline.Sequential sequential - This mode continually plays the gesture regardless of the timeline position. Reset and Reset Condition parameters below are enabled to allow some control."
+      },
+      {
+        "label": "Fit to Nearest Cycle",
+        "name": "fitmethod",
+        "desc": "When on the captured gesture will be extended or trimmed to be a multiple of the Beats Per Cycle."
+      },
+      {
+        "label": "Beats per Cycle",
+        "name": "numbeats",
+        "desc": "Specifies the number of beats to cycle the recorded animation around. If the recorded animation is longer than a multiple of the Beats Per Cycle, it will loop at that multiplied length."
+      },
+      {
+        "label": "Step Output",
+        "name": "step",
+        "desc": "If on, the cycled animation will adjust up or down each iteration to avoid jumps when looping to the beginning.  For example, it would turn a simple 0-1 ramp gesture into a continuously increasing line."
+      },
+      {
+        "label": "Step Reset",
+        "name": "stepreset",
+        "desc": "When On and you re-record a gesture, the step will be zeroed."
+      },
+      {
+        "label": "Blend Time",
+        "name": "blend",
+        "desc": "How much of the recorded segment to use as a blend region. The blend region is used to blend the beginning of the segment to the end so that a seemless loop is produced."
+      },
+      {
+        "label": "Blend Time Unit",
+        "name": "blendunit",
+        "desc": ""
+      },
+      {
+        "label": "Interpolate Samples",
+        "name": "interp",
+        "desc": "If on, recorded samples are interpolated when scaling occurs, otherwise the nearest sample is selected."
+      },
+      {
+        "label": "Speed",
+        "name": "speed",
+        "desc": "Scales the rate of playback for the segment."
+      },
+      {
+        "label": "Speed Unit",
+        "name": "speedunit",
+        "desc": ""
+      },
+      {
+        "label": "Reset Condition",
+        "name": "resetcondition",
+        "desc": "This menu determines how the Reset input (the third input) triggers a reset of the channel(s).\n\nOff to On offtoon - Channels are reset when the Reset input goes off to on.While On on - Channels are reset when the Reset input goes on. The channel will hold the reset value until the input turns off.On to Off ontooff - Channels are reset when the Reset input goes on to off.While Off off - Channels are reset when the Reset input goes off. The channel will hold the reset value until the input turns on."
+      },
+      {
+        "label": "Reset",
+        "name": "reset",
+        "desc": "Resets the gesture while On when in Sequential Play Mode."
+      },
+      {
+        "label": "Reset Pulse",
+        "name": "resetpulse",
+        "desc": "Resets the gesture."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page. See Pattern Matching."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      },
+      {
+        "label": "Rename from",
+        "name": "commonrenamefrom",
+        "desc": "The channel pattern to rename. See Pattern Matching."
+      },
+      {
+        "label": "Rename to",
+        "name": "commonrenameto",
+        "desc": "The replacement pattern for the names. The default parameters do not rename the channels. See Pattern Replacement.\t\nExample:\n\nChannel Names: c[1-10:2] ambient\nRename From: c* ambient\nRename To: b[1-5] ambThis example fetches channels c1 c3 c5 c7 c9 and ambient.\t\t\t\nThey are then renamed to to b1 b2 b3 b4 b5 and amb.\t\t\t\nSee the Rename CHOP for a further description of rename patterns."
+      }
+    ]
+  }
+}

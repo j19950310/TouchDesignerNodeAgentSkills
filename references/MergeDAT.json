@@ -1,0 +1,59 @@
+{
+  "name": "MergeDAT",
+  "inherits": "DAT",
+  "summary": "The Merged DAT is a multi-input DAT which merges the text or tables from the input DATs together. mergeDAT_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Merge": [
+      {
+        "label": "DAT",
+        "name": "dat",
+        "desc": "Specifies the path to DATs to be merged. Can be used in conjunction with the operator's wired inputs."
+      },
+      {
+        "label": "How",
+        "name": "how",
+        "desc": "Sets how tables are merged together.\n\nAppend Rows row - Merges tables together by adding rows from subsequent tables to the first table. If the By Name option is used, then data from subsequent tables will be added to the column with the same name, and the first row will not be added. If the subsequent tables have more columns than the input table, they will be appended.Append Columns col - Merges tables together by adding columns from subsequent tables to the first table. If the By Name option is used, then data from subsequent tables will be added to the row with the same name, and the first column will not be added. If the subsequent tables have more rows than the input table, they will be appended.Collapse Columns collapsecol - Merges tables together by concatenating all cells in a row into one single cell. You will have one column and one or more rows at the end.Collapse Rows collapserow - Merges tables together by concatenating all cells in a column into one single cell. You will have one row and one or more columns at the end.Collapse Cells collapsecells - Merges tables together by concatenating all cells together. You will have one single cell at the end.Replace Cells by Column repcolcells - Replaces data in the first table with data in subsequent tables, matching by row names. Data from the last table will always be used.Replace Cells by Row reprowcells - Replaces data in the first table with data in subsequent tables, matching by column names. Data from the last table will always be used.For example, if your first input table is Name          Species\t  Age\t\t\t\t\n Birch\t        Ferret\t  6\t\t\t\n Diefenbaker\tFerret\t  4\t\t\t\n\nand you have two more input tables in the order Name          Species\t   Age\t\t\t\t\n Birch\t        Ferret\t   5\t\t\t\n Diefenbaker\tWolverine  5\t\t\t\t\n\n Name          Species\t  Age\t\t\t\t\n Birch\t        Ferret\t   6\t\t\t\n Diefenbaker\tOtter\t   10\t\t\t\n\nyour output table will be Name          Species\t  Age\t\t\t\t\n Birch\t        Ferret\t   5"
+      },
+      {
+        "label": "By Name",
+        "name": "byname",
+        "desc": "Specifies if you are appending columns and rows by name."
+      },
+      {
+        "label": "Concatenate with",
+        "name": "spacer",
+        "desc": "Allows you to separate the cell data with a string when concatenating. The default is a space."
+      },
+      {
+        "label": "Append Unmatched",
+        "name": "unmatched",
+        "desc": "If the subsequent tables have rows or columns that are not found in the first table, these will be added to the output."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Language",
+        "name": "language",
+        "desc": "Select how the DAT decides which script language to operate on.\n\nInput input - The DAT uses the inputs script language.Node node - The DAT uses it's own script language."
+      },
+      {
+        "label": "Edit/View Extension",
+        "name": "extension",
+        "desc": "Select the file extension this DAT should expose to external editors.\n\ndat dat - various common file extensions.frag frag -glsl glsl -html html -md md -py py -rtf rtf -tsv tsv -txt txt -vert vert -xml xml -From Language languageext - pick extension from DATs script language.Custom Extension customext - Specify a custom extension."
+      },
+      {
+        "label": "Custom Extension",
+        "name": "customext",
+        "desc": "Specifiy the custom extension."
+      },
+      {
+        "label": "Word Wrap",
+        "name": "wordwrap",
+        "desc": "Enable Word Wrap for Node Display.\n\nInput input - The DAT uses the inputs setting.On on - Turn on Word Wrap.Off off - Turn off Word Wrap."
+      }
+    ]
+  }
+}

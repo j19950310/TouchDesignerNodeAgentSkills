@@ -1,0 +1,30 @@
+{
+  "name": "Vertex",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "index": {
+      "type": "int",
+      "desc": " The vertex position in its primitive.",
+      "readonly": true
+    },
+    "owner": {
+      "type": "OP",
+      "desc": " The OP to which this object belongs.",
+      "readonly": true
+    },
+    "point": {
+      "type": "td.Point",
+      "desc": " Get or set the point to which the vertex refers.",
+      "readonly": false
+    },
+    "prim": {
+      "type": "td.Prim",
+      "desc": " The prim to which the vertex belongs.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

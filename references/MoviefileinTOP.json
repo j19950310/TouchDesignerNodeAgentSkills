@@ -1,0 +1,157 @@
+{
+  "name": "MoviefileinTOP",
+  "inherits": "TOP",
+  "summary": "",
+  "members": {
+    "fileStartTimecode": {
+      "type": "Timecode",
+      "desc": " Get a Timecode object for the timecode start provided by the file, if availble. Returns None if the file doesn't provide it. See Timecode Class.",
+      "readonly": true
+    },
+    "metadata": {
+      "type": "dict",
+      "desc": " Dictionary containing all the metadata.",
+      "readonly": true
+    },
+    "fileHeight": {
+      "type": "int",
+      "desc": " Height of the movie, in pixels.",
+      "readonly": true
+    },
+    "fileWidth": {
+      "type": "int",
+      "desc": " Width of the movie, in pixels.",
+      "readonly": true
+    },
+    "hasAudio": {
+      "type": "bool",
+      "desc": " True if the movie contains audio.",
+      "readonly": true
+    },
+    "hasDecodeErrors": {
+      "type": "bool",
+      "desc": " True if any frames failed to decode, likely due to file corruption. Currently only works on Hap codec files.",
+      "readonly": true
+    },
+    "index": {
+      "type": "float",
+      "desc": " Current movie index.",
+      "readonly": true
+    },
+    "indexFraction": {
+      "type": "float",
+      "desc": " Current movie index expressed as a fraction of total length.",
+      "readonly": true
+    },
+    "isFullyPreRead": {
+      "type": "bool",
+      "desc": " True if the movie has pre-read all of its Pre-Read frames and is ready to play. For single images this is true when the image is ready to be shown. When a movie is playing, this member will flip between True and False as its pre-read frames get consumed/refilled. When a movie isn't playing forward, this member can tell you if the movie is in an optimal state to start playing back from its currently selected frame/cued frame.",
+      "readonly": true
+    },
+    "isInvalid": {
+      "type": "bool",
+      "desc": " True if the movie has failed to load.",
+      "readonly": true
+    },
+    "isLastFrame": {
+      "type": "bool",
+      "desc": " True if the movie is currently showing its last frame.",
+      "readonly": true
+    },
+    "isLoopFrame": {
+      "type": "bool",
+      "desc": " True if the movie has just looped and is showing the first frame after a loop.",
+      "readonly": true
+    },
+    "isOddField": {
+      "type": "bool",
+      "desc": " True if the current displayed de-interlaced frame is the odd field.",
+      "readonly": true
+    },
+    "isOpen": {
+      "type": "bool",
+      "desc": " True if the file has been opened.",
+      "readonly": true
+    },
+    "isOpening": {
+      "type": "bool",
+      "desc": " True when the file is opening.",
+      "readonly": true
+    },
+    "isPreloading": {
+      "type": "bool",
+      "desc": " True when the file is preloading.",
+      "readonly": true
+    },
+    "lastIndexUploaded": {
+      "type": "float",
+      "desc": " The index of the if the last frame uploaded to the GPU.",
+      "readonly": true
+    },
+    "numHeaders": {
+      "type": "int",
+      "desc": " Returns the number of key-value pairs in the file's header.",
+      "readonly": true
+    },
+    "numImages": {
+      "type": "float",
+      "desc": " The number of images in the movie.",
+      "readonly": true
+    },
+    "numSeconds": {
+      "type": "float",
+      "desc": " The number of seconds in the movie.",
+      "readonly": true
+    },
+    "rate": {
+      "type": "float",
+      "desc": " The movie sample rate.",
+      "readonly": true
+    },
+    "sourceChannels": {
+      "type": "tuple",
+      "desc": " A list of the available channels in the file e.g. R, G, B, A for typical color images.",
+      "readonly": true
+    },
+    "start": {
+      "type": "float",
+      "desc": " The start index of the movie.",
+      "readonly": true
+    },
+    "trueIndex": {
+      "type": "float",
+      "desc": " The actual current index of the movie, disregarding trimming and other options.",
+      "readonly": true
+    },
+    "trueNumImages": {
+      "type": "float",
+      "desc": " The actual number of images contained in the movie, not affected by trimming.",
+      "readonly": true
+    },
+    "timecode": {
+      "type": "tdu.Timecode",
+      "desc": " Get a Timecode object for the timecode data representation of the true current index of the movie. See Timecode Class.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "findHeader": {
+      "signature": "findHeader(key)",
+      "desc": " Returns the value of the header with the given key. This method will return a blank string if the header is not found. key - The name of the header to search for."
+    },
+    "getHeader": {
+      "signature": "getHeader(index)",
+      "desc": " Returns a tuple with the key and value of the header at the given index. This method will throw an error if the index is not valid. The numHeaders member can be used to get the number of valid headers in the file. index - The index of the header to search for starting with 0."
+    },
+    "unload": {
+      "signature": "unload(cacheMemory=False)",
+      "desc": " Unloads the movie and frees its memory usage. The movie will open again next time it cooks, so make sure nothing is still using it to keep it closed. cacheMemory - (Keyword, Optional) If True, this will attempt to avoid freeing the GPU memory used to upload/display the movie. This memory can be then re-used by a future movie that is opened, assuming it has the same resolution and codec. This can help avoid stutters that occur during file loading. This isn't nesseary to do when using preload() within a single Movie File In TOP, since preload() automatically try to re-use memory. It can be useful if a different Movie File In TOP will be later opened with the same resolution/codec. Single frame movies and images are always unloaded after they are done opening, except for the final texture used for the TOP."
+    },
+    "preload": {
+      "signature": "preload(index)",
+      "desc": " Preloads the movie by opening it and pre-reading the first frames. Use the isFullyPreRead member to see if it's ready to play. This is done in a way to minimize impact on the existing playback of the application. If movies are being loaded on startup it's better to just call cook() on the Movie File In TOP instead of preload() since cook() will be more thorough. index - (Optional) If specified the movie will be opened at the specified frame index. If not, then the movie will be opened at the index specified by its parameters."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

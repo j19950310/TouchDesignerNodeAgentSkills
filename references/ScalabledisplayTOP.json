@@ -1,0 +1,40 @@
+{
+  "name": "ScalabledisplayTOP",
+  "inherits": "TOP",
+  "summary": "",
+  "members": {
+    "cameraTransform": {
+      "type": "tdu.Matrix",
+      "desc": " Gets the loaded camera transform matrix for the configuration. This should be referenced in the 'Xform Matrix/CHOP/DAT' parameter of the Camera COMP.",
+      "readonly": true
+    },
+    "projection": {
+      "type": "tdu.Matrix",
+      "desc": " Gets the loaded projection matrix for the configuration. This should be referenced in the 'Proj Matrix/CHOP/DAT' parameter of the Camera COMP, with the 'Projection' set to 'Custom Projection Matrix'.",
+      "readonly": true
+    },
+    "calibWidth": {
+      "type": "int",
+      "desc": " Gets the calibration width as defined by calibration file.",
+      "readonly": true
+    },
+    "calibHeight": {
+      "type": "int",
+      "desc": " Gets the calibration height as defined by calibration file.",
+      "readonly": true
+    },
+    "calibApproxWidth": {
+      "type": "int",
+      "desc": " Gets the calibration approximate width as defined by calibration file.",
+      "readonly": true
+    },
+    "calibApproxHeight": {
+      "type": "int",
+      "desc": " Gets the calibration approximate height as defined by calibration file.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

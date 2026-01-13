@@ -1,0 +1,70 @@
+{
+  "name": "License",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "index": {
+      "type": "int",
+      "desc": " The license index in the list.",
+      "readonly": true
+    },
+    "isEnabled": {
+      "type": "bool",
+      "desc": " True if the license is locally enabled (That is, it has never been disabled).",
+      "readonly": true
+    },
+    "isRemotelyDisabled": {
+      "type": "bool",
+      "desc": " True if the license has been remotely disabled.",
+      "readonly": true
+    },
+    "key": {
+      "type": "str",
+      "desc": " The key sequence.",
+      "readonly": true
+    },
+    "remoteDisableDate": {
+      "type": "tuple[int, int, int]",
+      "desc": " The date the license was remotely disabled, expressed as a tuple (year, month, day).",
+      "readonly": true
+    },
+    "status": {
+      "type": "int",
+      "desc": " The numeric status code. Negative values indicate the license is not applicable to the current application. A value of zero indicates it does.",
+      "readonly": true
+    },
+    "statusMessage": {
+      "type": "str",
+      "desc": " A description of the status code.",
+      "readonly": true
+    },
+    "systemCode": {
+      "type": "str",
+      "desc": " The system code associated with this license.",
+      "readonly": true
+    },
+    "type": {
+      "type": "str",
+      "desc": " The license type, e.g. some products being 'Pro', 'Non-Commercial', 'Commercial'. See also app.product in App Class",
+      "readonly": true
+    },
+    "updateExpiryDate": {
+      "type": "tuple[int, int, int]",
+      "desc": " The date updates for this license expires, expressed as a tuple (year, month, day).",
+      "readonly": true
+    },
+    "version": {
+      "type": "int",
+      "desc": " The numeric license version.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "serverDisable": {
+      "signature": "serverDisable()",
+      "desc": " Disable this license. Use with caution!"
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

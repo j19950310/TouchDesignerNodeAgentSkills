@@ -1,0 +1,106 @@
+{
+  "name": "SortSOP",
+  "inherits": "SOP",
+  "summary": "The Sort SOP allows you to sort points and primitives in different ways. Sometimes the primitives are arranged in the desired order, but the point order is not. There are many possible combinations. To sort vertices, use the Primitive SOP. sortSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Point": [
+      {
+        "label": "Point Sort",
+        "name": "ptsort",
+        "desc": "Sort the points in the input geometry, according to the following criteria:\n\nNo change none - No sorting is applied.By vertex order vtxord - Order points in same order as vertices.By x byx - Sort according to X position.By y byy - Sort according to Y position.By z byz - Sort according to Z position.Reverse rev - Reverse the point order.Random seed - Randomize point order using the specified seed without changing the point positions.Shift shift - Shift points by the amount specified on the Offset parameter.Proximity to Point prox - Sort points by their proximity to the specified point.Along Vector vector - Sorts points along either a user or object-defined vector.Distance to Object object - Sorts points based on distance to the object specified in the Vector Object parameter.Closest Neighbour neighbour - Reorders points based on next closest. Slow nxn search."
+      },
+      {
+        "label": "Seed",
+        "name": "pointseed",
+        "desc": "The random seed when Point Sort is set to Random."
+      },
+      {
+        "label": "Offset",
+        "name": "pointoffset",
+        "desc": "Shift point order by the amount specified on the offset line."
+      },
+      {
+        "label": "Point",
+        "name": "pointprox",
+        "desc": "The X, Y and Z coordinates to reference when sorting by Proximity to Point.\n\nX pointproxx -Y pointproxy -Z pointproxz -"
+      },
+      {
+        "label": "Vector Object",
+        "name": "pointobj",
+        "desc": "Sort points along a vector defined by the object's transformation values."
+      },
+      {
+        "label": "Vector",
+        "name": "pointdir",
+        "desc": "Allows you to specify a unique vector along which points can be sorted.\n\nX pointdirx -Y pointdiry -Z pointdirz -"
+      }
+    ],
+    "Primitive": [
+      {
+        "label": "Primitive Sort",
+        "name": "primsort",
+        "desc": "Sort the primitives according to the following criteria:\n\nNo change none - No sorting is applied.By x byx - Sort according to X position.By y byy - Sort according to Y position.By z byz - Sort according to Z position.By Type bytype -Reverse rev - Reverse primitive order.Random seed - Randomize primitive order using the specified seed without changing the primitive positions.Shift shift - Shift primitives by the amount the specified on the Offset parameter.Proximity to Point prox - Sort primitives by their proximity to the specified point.Along Vector vector - Sorts primitives along either a user or object-defined vector.Distance to Object object - Sorts primitive based on distance to the object specified in the Vector Object parameter."
+      },
+      {
+        "label": "Seed",
+        "name": "primseed",
+        "desc": "Random seed when sorting by Random."
+      },
+      {
+        "label": "Offset",
+        "name": "primoffset",
+        "desc": "Shift primitive order by the amount specified on the offset line."
+      },
+      {
+        "label": "Point",
+        "name": "primprox",
+        "desc": "The X, Y and Z coordinates to reference when sorting by Proximity to Point.\n\nX primproxx -Y primproxy -Z primproxz -"
+      },
+      {
+        "label": "Vector Object",
+        "name": "primobj",
+        "desc": "Sort primitives along a vector defined by the object's translation."
+      },
+      {
+        "label": "Vector",
+        "name": "primdir",
+        "desc": "Allows you to specify a unique vector along which primitives can be sorted.\n\nX primdirx -Y primdiry -Z primdirz -"
+      }
+    ],
+    "Particle": [
+      {
+        "label": "Particle Sort",
+        "name": "partsort",
+        "desc": "Sort the primitives according to the following criteria:\n\nNo change none - No sorting is applied.By x byx - Sort according to X position.By y byy - Sort according to Y position.By z byz - Sort according to Z position.Reverse rev - Reverse particle order.Shift shift - Shift particles by the amount the specified on the Offset parameter.Proximity to Point prox - Sort particle by their proximity to the specified point.Along Vector vector - Sorts particles along either a user or object-defined vector.Distance to Object object - Sorts particles based on distance to the object specified in the Vector Object parameter."
+      },
+      {
+        "label": "Reverse Results",
+        "name": "partreverse",
+        "desc": "Reverses the result from the Particle Sort as defined above."
+      },
+      {
+        "label": "Offset",
+        "name": "partoffset",
+        "desc": "Shift particle order by the amount specified on the offset line."
+      },
+      {
+        "label": "Point",
+        "name": "partprox",
+        "desc": "The X, Y and Z coordinates to reference when sorting by Proximity to Point.\n\nX partproxx -Y partproxy -Z partproxz -"
+      },
+      {
+        "label": "Vector Object",
+        "name": "partobj",
+        "desc": "Sort particles along a vector defined by the object's translation."
+      },
+      {
+        "label": "Vector",
+        "name": "partdir",
+        "desc": "Allows you to specify a unique vector along which particles can be sorted.\n\nX partdirx -Y partdiry -Z partdirz -"
+      }
+    ]
+  }
+}

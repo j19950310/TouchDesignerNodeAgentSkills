@@ -1,0 +1,20 @@
+{
+  "name": "AbletonlinkCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [
+    {
+      "name": "onNumPeersChanged",
+      "args": "dat, numPeers",
+      "desc": ""
+    },
+    {
+      "name": "onTempoChanged",
+      "args": "dat, tempo",
+      "desc": ""
+    }
+  ],
+  "parameters": {}
+}

@@ -1,0 +1,37 @@
+{
+  "name": "KinectSOP",
+  "inherits": "SOP",
+  "summary": "The Kinect SOP uses the Kinect v1 sensor to scan and create geometry. kinectSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Hardware Version",
+        "name": "hwversion",
+        "desc": "Only Kinect v1 sensors supported at this time.\n\nVersion 1 version1 -"
+      },
+      {
+        "label": "Sensor",
+        "name": "sensor",
+        "desc": "Selects which Kinect sensor to use. Only available when using Kinect v1."
+      },
+      {
+        "label": "Skeleton",
+        "name": "skeleton",
+        "desc": "Only used for Kinect 1 devices. Specify whether to track full skeleton or seated skeleton.\n\nFull full -Seated seated -"
+      },
+      {
+        "label": "Near Depth Mode",
+        "name": "neardepthmode",
+        "desc": "Only used for Kinect 1 devices. Enables near mode which allows camera to see objects as close as 40cm to the camera (instead of the default 80cm)."
+      },
+      {
+        "label": "Compute Normals",
+        "name": "normals",
+        "desc": "Creates normals on the geometry."
+      }
+    ]
+  }
+}

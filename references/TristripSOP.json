@@ -1,0 +1,27 @@
+{
+  "name": "TristripSOP",
+  "inherits": "SOP",
+  "summary": "The Tristrip SOP convert geometry into triangle strips. Triangle strips are faster to render than regular triangles or quads. tristripSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Source Group",
+        "name": "group",
+        "desc": "Specify a group of primitive to convert to tristrips. If no group is specified, then the entire geometry will be converted."
+      },
+      {
+        "label": "Constrain Strip Length",
+        "name": "constrainstriplength",
+        "desc": "When checked on, the length (number of triangles) of the tristrips can be constrained to a maximum using the Maximum Strip Length parameter below."
+      },
+      {
+        "label": "Maximum Strip Length",
+        "name": "maxstriplength",
+        "desc": "Set the maximum number of triangles in each tristrip."
+      }
+    ]
+  }
+}

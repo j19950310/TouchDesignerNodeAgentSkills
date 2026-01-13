@@ -1,0 +1,110 @@
+{
+  "name": "Segment",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "beginFrames": {
+      "type": "int",
+      "desc": " The beginning point of the segment expressed in frames.",
+      "readonly": true
+    },
+    "beginSamples": {
+      "type": "int",
+      "desc": " The beginning point of the segment expressed in samples.",
+      "readonly": true
+    },
+    "beginSeconds": {
+      "type": "float",
+      "desc": " The beginning point of the segment expressed in seconds.",
+      "readonly": true
+    },
+    "custom": {
+      "type": "dict",
+      "desc": " dictionary of all the extra column values associated with the segment.",
+      "readonly": true
+    },
+    "cycle": {
+      "type": "bool",
+      "desc": " Whether or not the segment will repeat itself.",
+      "readonly": true
+    },
+    "cycleEndAlertFrames": {
+      "type": "int",
+      "desc": " The amount of time before cycling the callback will be executed, expressed in frames.",
+      "readonly": true
+    },
+    "cycleEndAlertSamples": {
+      "type": "int",
+      "desc": " The amount of time before cycling the callback will be executed, expressed in samples.",
+      "readonly": true
+    },
+    "cycleEndAlertSeconds": {
+      "type": "float",
+      "desc": " The amount of time before cycling the callback will be executed, expressed in seconds.",
+      "readonly": true
+    },
+    "cycleLimit": {
+      "type": "bool",
+      "desc": " Whether or not the segment will repeat itself indefinitely.",
+      "readonly": true
+    },
+    "delayFrames": {
+      "type": "int",
+      "desc": " The delay portion of the segment expressed in frames.",
+      "readonly": true
+    },
+    "delaySamples": {
+      "type": "int",
+      "desc": " The delay portion of the segment expressed in samples.",
+      "readonly": true
+    },
+    "delaySeconds": {
+      "type": "float",
+      "desc": " The delay portion of the segment expressed in seconds.",
+      "readonly": true
+    },
+    "lengthFrames": {
+      "type": "int",
+      "desc": " The length portion of the segment expressed in frames.",
+      "readonly": true
+    },
+    "lengthSamples": {
+      "type": "int",
+      "desc": " The length portion of the segment expressed in samples.",
+      "readonly": true
+    },
+    "lengthSeconds": {
+      "type": "float",
+      "desc": " The length portion of the segment expressed in seconds.",
+      "readonly": true
+    },
+    "maxCycles": {
+      "type": "int",
+      "desc": " The maximum number of repetitions.",
+      "readonly": true
+    },
+    "owner": {
+      "type": "OP",
+      "desc": " The OP to which this object belongs.",
+      "readonly": true
+    },
+    "row": {
+      "type": "int",
+      "desc": " Named tuple of all the parameter or column values describing the segment.",
+      "readonly": true
+    },
+    "speed": {
+      "type": "float",
+      "desc": " The speed multiplier of the segment.",
+      "readonly": true
+    },
+    "index": {
+      "type": "int",
+      "desc": " The numeric index of this segment.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

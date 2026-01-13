@@ -1,0 +1,113 @@
+{
+  "name": "ConstantCHOP",
+  "inherits": "CHOP",
+  "summary": "The Constant CHOP creates new constant-value channels. Each channel can be named and assigned a different value. To create a channel, simply enter a channel name in a name parameter on the Constant page, then adjust the below value. The CHOP interval (length of time) is one sample long by default (one sample at index 0 = frame 1). An interval range can be optionally set in the Channel page. You can use Pattern Expansion like geo[1-4][xyz] to generate multiple channels in one line. A simple Constant CHOP with no inputs is the most common use of the CHOP. However, the channels names and values can be set up by connecting any CHOP to its input and clicking the Snapshot Input button (Snap page). This allows you to get some channels from another CHOP and adjust them with sliders in the Constant CHOP. The second input can be used to add offsets to the constant values. When the second input (Active) is greater than zero, any change to the first input will be added to the output of the CHOP. This is useful for adjusting Constant CHOP values from external input devices like a MIDI slider box. For example you can connect the mouse or a MIDI slider box to a Mouse In CHOP or MIDI In CHOP, and you can raise/lower the Constant CHOP values by holding the Active input On, while moving the mouse or sliders. constantCHOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Constant": [
+      {
+        "label": "Constant",
+        "name": "const",
+        "desc": "Sequence of name/value pairs defining the channels\n\nName const0name - The name of the channel.\n\n\n\nValue const0value - The value of the channel."
+      }
+    ],
+    "Snap": [
+      {
+        "label": "Snapshot Input",
+        "name": "snap",
+        "desc": "The optional first CHOP input on Constant is used when the Snapshot Input button is pressed. At this time, the channel names and values at the CHOP input at the current frame are used to initialize the channel names and values of the constant sliders.\t\nTo snap channels from other OPs, connect a Parameter CHOP to the Constant CHOP and hit Snapshot Input.\t\t\t\nYou can simulate the pressing of the Snapshot Input button from a script. To simulate the clicking of a CHOP dialog box button from a script use the Par Class pulse() Method:\nExample:\n\nop('constant1').par.snap.pulse()"
+      },
+      {
+        "label": "First Channel",
+        "name": "first",
+        "desc": "The First Channel parameter is used to select a smaller set of the incoming channels. This is useful if the number of incoming channels is greater than the 40 channels the Constant CHOP can hold, and you must break it into several CHOPs."
+      },
+      {
+        "label": "Active Needs Current",
+        "name": "current",
+        "desc": "This is used with the second input as described above, when you want to add a displacement to channels by using external devices or sources.\t\nWhen Active Needs Current is On, the second CHOP input (the Active input) has an effect only if the Constant CHOP is the current CHOP.\nWhen Active Needs Current is Off, the Constant CHOP is affected any time the Active input is on (greater than 0).\nThis is used by the Channel Editor when editing keyframes using CHOPs. An input device like a button in the Keyboard In CHOP or a MIDI keyboard can be fed to the Active input of many Constant CHOPs. Only the current CHOP will be affected if this option is On."
+      }
+    ],
+    "Channel": [
+      {
+        "label": "Single Sample",
+        "name": "single",
+        "desc": "Turn this Off to make constant channels that are longer than one Sample."
+      },
+      {
+        "label": "Start",
+        "name": "start",
+        "desc": "Start and end of the interval, expressed in Units (seconds, frames or samples). The parameters are expressed in the Units found on the Common page. To set the CHOP to be 100 samples long, Set Units to Samples, Single Frame Off and Start / End to 0 and 99."
+      },
+      {
+        "label": "Start Unit",
+        "name": "startunit",
+        "desc": "Select the units to use for this parameter, Samples, Frames, or Seconds.\n\nI samples -F frames -S seconds -"
+      },
+      {
+        "label": "End",
+        "name": "end",
+        "desc": "Start and end of the interval, expressed in Units (seconds, frames or samples). The parameters are expressed in the Units found on the Common page. To set the CHOP to be 100 samples long, Set Units to Samples, Single Frame Off and Start / End to 0 and 99."
+      },
+      {
+        "label": "End Unit",
+        "name": "endunit",
+        "desc": "Select the units to use for this parameter, Samples, Frames, or Seconds.\n\nI samples -F frames -S seconds -"
+      },
+      {
+        "label": "Sample Rate",
+        "name": "rate",
+        "desc": "The sample rate of the channels, in samples per second."
+      },
+      {
+        "label": "Extend Left",
+        "name": "left",
+        "desc": "The left extend conditions (before range).\n\nHold hold - Hold the current value of the channel.Slope slope - Continue the slope before the start of the channel.Cycle cycle - Cycle the channel repeatedly.Mirror mirror - Cycle the channel repeatedly, mirroring every other cycle.Default Value default - Use the constant value specified in the Default Value parameter."
+      },
+      {
+        "label": "Extend Right",
+        "name": "right",
+        "desc": "The right extend conditions (after range).\n\nHold hold - Hold the current value of the channel.Slope slope - Continue the slope after the end of the channel.Cycle cycle - Cycle the channel repeatedly.Mirror mirror - Cycle the channel repeatedly, mirroring every other cycle.Default Value default - Use the constant value specified in the Default Value parameter."
+      },
+      {
+        "label": "Default Value",
+        "name": "defval",
+        "desc": "The value used for the Default Value extend condition."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      }
+    ]
+  }
+}

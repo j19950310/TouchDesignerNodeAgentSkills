@@ -1,0 +1,98 @@
+{
+  "name": "FitSOP",
+  "inherits": "SOP",
+  "summary": "The Fit SOP fits a Spline curve to a sequence of points or a Spline surface to an m X n mesh of points. Any type of face or surface represents a valid input. The Fit SOP looks only at the control vertices (CVs) of the primitives, treating the CVs as data points to run the fit through. For example, if a cubic NURBS surface and a mesh have the same number of rows and columns and identical points, they will yield an identical fit because the Spline bases of the input NURBS surface are ignored. The Fit SOP generates two types of outputs: primitives that roughly follow the path of the data points without necessarily going through the data points; and primitives that touch all the data points. The first type, known as \"approximation\", is used primarily to extract a lean, smooth shape from a heavy data set, lending itself well to data reduction. The second type, known as \"interpolation\", often serves as a smoothing tool for paths that must go through specified target positions. fitSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Group",
+        "name": "group",
+        "desc": "If there are input groups, specifying a group name in this field will cause this SOP to act only upon the group specified. Accepts patterns, as described in Pattern Matching."
+      }
+    ],
+    "Fit": [
+      {
+        "label": "Method",
+        "name": "method",
+        "desc": "Specifies one of two fitting styles: approximation or interpolation. Each style has a number of parameters that are accessible from the respective folder. For more information see the Approximation and Interpolation pages below.\n\nApproximation approx -Interpolation interp -"
+      },
+      {
+        "label": "Primitive Type",
+        "name": "type",
+        "desc": "The output of the Fit SOP is a NURBS or Bzier primitive. All input faces are fitted to Spline curves, and all input surfaces are fitted to spline surfaces. The resulting shapes are identical whether created as NURBS or as Bzier primitives.\n\nNURBS nurbs -Bezier bezier -"
+      },
+      {
+        "label": "Connectivity",
+        "name": "surftype",
+        "desc": "This option is used to select the type of surface, when using a Mesh Primitive Type.\n\nRows rows - Creates horizontal lines.Columns cols - Creates vertical lines.Rows and Columns rowcol - Both Rows and Columns. Looks like Quads in wire frame display, but all polygons are open (if the primitive type is polygon).Triangles triangles - Build the grid with Triangles.Quadrilaterals quads - Generates sides composed of quadrilaterals (default).Alternating Triangles alttriangles - Generates triangles that are opposed; similar to the Triangles option."
+      },
+      {
+        "label": "U Order",
+        "name": "orderu",
+        "desc": "If the input is a face, this is the order of the Spline curve to be generated. If the input is a surface, this is the order of the fitted spline surface in the U parametric direction."
+      },
+      {
+        "label": "V Order",
+        "name": "orderv",
+        "desc": "If the input is a surface, this is the order of the fitted Spline surface in the V parametric direction. The V order is irrelevant if the input is a face."
+      }
+    ],
+    "Approximation": [
+      {
+        "label": "Tolerance",
+        "name": "tol",
+        "desc": "This is the primary precision factor in approximation fitting. The smaller the tolerance, the closer the fit and the higher the number of generated vertices. If a small tolerance causes unwanted twists or contortions in the fitted primitive, it may help to vary the Spline order and/or enable the Multiple Knots flag."
+      },
+      {
+        "label": "Smoothness",
+        "name": "smooth",
+        "desc": "For a set tolerance, the smoothness factor allows for more or less roundness in the generated shape. If this parameter is zero, it does not mean that the fit will be sharp. It simply indicates that no additional smoothing is required past the level of smoothness already achieved with the given tolerance."
+      },
+      {
+        "label": "U Multiple Knots",
+        "name": "multipleu",
+        "desc": "Sometimes the data set has sharp bends that must be preserved in the fitted shape. In this case, inserting multiple knots in the areas of sharp curvature will usually produce the right effect. Sometimes, however, the simulated sharpness induces unwanted twists immediately before or after the corner. Lowering the Spline order and/or reducing the tolerance may help diminish this side-effect."
+      },
+      {
+        "label": "V Multiple Knots",
+        "name": "multiplev",
+        "desc": "Sometimes the data set has sharp bends that must be preserved in the fitted shape. In this case, inserting multiple knots in the areas of sharp curvature will usually produce the right effect. Sometimes, however, the simulated sharpness induces unwanted twists immediately before or after the corner. Lowering the Spline order and/or reducing the tolerance may help diminish this side-effect."
+      }
+    ],
+    "Interpolation": [
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "Scope establishes the interpolation method.\n\nGlobal global - Global interpolation take the whole data set into account at once and generates exactly as many CVs as data points is it given.Local (Curves Only) local - Local interpolation takes a more geometric approach, building the curve or surface one span at a time, using only local data at each step. The local method generates more CVs than the number of data points it is given, but it usually yields a tighter fit than the global method. The local approach is also less computationally expensive than the global one, and handles cusps and local perturbations better. Local interpolation is available only for curves.Breakpoints breakpnt - Breakpoint interpolation is a variant of global interpolation that satisfies the requirement that the locations of data points coincide with the breakpoints of the generated curve. The breakpoints of a Spline curve are the image of the Spline basis on the curve. Breakpoint interpolation is available only for curves."
+      },
+      {
+        "label": "U Data Parameter",
+        "name": "dataparmu",
+        "desc": "Specifies the parameterization of the data in the U direction (the only direction if the input is a curve). The data parameterization can be uniform, chord length, or centripetal.\t\nUniform Uniform parameterization uses equally spaced parameter values. It works best when the geometry is very regular. When the data is unevenly spaced, this approach can produce very unintuitive shapes, and is not recommended.\nChord Length Chord length computes the parameterization of the data based on the relative distances between successive data points. It is the most commonly used approach because is tends to produce the most accurate results.\nCentripetal Centripetal parameterization is similar to chord length, but yields better results when the data has very sharp corners.\nUniform uniform -Chord Length chrdlen -Centripetal centrip -"
+      },
+      {
+        "label": "V Data Parameter",
+        "name": "dataparmv",
+        "desc": "V data parameterization is identical to U data parameterization, but it affects the V direction when the input is a surface. It is not used when the input is a face.\n\nUniform uniform -Chord Length chrdlen -Centripetal centrip -"
+      },
+      {
+        "label": "U Wrap",
+        "name": "closeu",
+        "desc": "This menu determines whether the fitted curve should be closed, or whether the fitted surface should be wrapped in the U parametric direction. The options are to open (Off), close (On), or inherit the closure type from the input primitive.\n\nOff nonewu -On wu -If Primitive does ifprimwu -"
+      },
+      {
+        "label": "V Wrap",
+        "name": "closev",
+        "desc": "This menu determines whether the fitted surface should be wrapped in the V parametric direction. The options are to open (Off), close (On), or inherit the closure type from the input primitive. V Wrap is ignored when the input is a face.\n\nOff nonewv -On wv -If Primitive does ifprimwv -"
+      },
+      {
+        "label": "Fit Corners",
+        "name": "corners",
+        "desc": "Specifies whether corners in the data should be preserved when doing local curve interpolation."
+      }
+    ]
+  }
+}

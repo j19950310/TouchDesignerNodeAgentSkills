@@ -1,0 +1,15 @@
+{
+  "name": "LtcoutCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {
+    "timecode": {
+      "type": "tdu.Timecode",
+      "desc": " Get a Timecode object for the timecode data representation of the LTC Out CHOP. See Timecode Class.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

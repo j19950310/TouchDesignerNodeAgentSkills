@@ -1,0 +1,20 @@
+{
+  "name": "ZedTOP",
+  "inherits": "TOP",
+  "summary": "",
+  "members": {
+    "calibrationParameters": {
+      "type": "dict",
+      "desc": " Dictionary containing the intrinsics and extrinsic stereo parameters for rectified/undistorted images. This includes focal point, optical center, distortion, field of view, and stereo transformation matrix.",
+      "readonly": true
+    },
+    "calibrationParametersRaw": {
+      "type": "dict",
+      "desc": " Dictionary containing the intrinsics and extrinsic stereo parameters for unrectified/distorted images. This includes focal point, optical center, distortion, field of view, and stereo transformation matrix.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

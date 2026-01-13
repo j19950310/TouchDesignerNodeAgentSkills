@@ -1,0 +1,86 @@
+{
+  "name": "AddSOP",
+  "inherits": "SOP",
+  "summary": "The Add SOP can both create new Points and Polygons on its own, or it can be used to add Points and Polygons to an existing input. If an input is specified, this SOP adds points and polygons to it as specified below. If no input is specified, then it generates the points and polygons below as a new entity. It can read points and vertices from DATs. See also DAT to SOP. addSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Points": [
+      {
+        "label": "Points DAT",
+        "name": "pointdat",
+        "desc": "Path to a Table DAT containing point data. By default, x, y, z, and w can be defined in the first 4 columns of the table using un-named columns. \t\t\nIf the Named Attributes parameter below is turned on, the following attributes can be defined in the Points Table DAT using named columns:\t\t\t\t\n\nP(0) P(1) P(2) P(3)\nN(0) N(1) N(2)\nCd(0) Cd(1) Cd(2) Cd(3)\nuv(0) uv(1) uv(2)Any other columns are added as single-float attributes.\t\t\t\t\nNOTE: Turn off Compute Normals on the Polygon parameter page when supplying N(0) N(1) N(2) in the Points Table DAT."
+      },
+      {
+        "label": "Named Attributes",
+        "name": "namedattribs",
+        "desc": "Allows extra attributes to be defined in the Point Table DAT above."
+      },
+      {
+        "label": "Delete Geometry, Keep Points",
+        "name": "keep",
+        "desc": "Use this option to remove any unused points. When checked, existing geometry in the input are discarded, but the polygons created by this SOP are kept, as well as any points in the input."
+      },
+      {
+        "label": "Add Points",
+        "name": "addpts",
+        "desc": "When On you can add individual points with position and weight of your choosing by using the parameters below."
+      },
+      {
+        "label": "Point",
+        "name": "point",
+        "desc": "Sequence of points to add\n\nPosition point0pos - ⊞ - The three input fields represent the X, Y and Z coordinates of the point. These values can be constants (numbers) or variables. Below are three examples:\t\t\n0.2    0.42    1.3\n\n0.2    op('xform1').par.tx    1.36\n\n# read the sixth point (first point is 0) from the SOP, grid1\nop('grid1').points[5].x    op('grid1').points[5].y    op('grid1').points[5].z\n\n\nPosition point0posx -Position point0posy -Position point0posz -\n\n\n\nWeight point0weight - The spline weight of the point. If the point is later used to create a spline (nurbs or Bezier) primitive, the weight will influence the shape of the primitive and may cause that primitive to become rational. Polygons and metaballs are not affected by this weight."
+      }
+    ],
+    "Polygons": [
+      {
+        "label": "Method",
+        "name": "method",
+        "desc": "Specify to create polygons from the points by using a Group method or Pattern Method.\n\nBy Group group - Create as many polygons as determined by the group field and by the grouping / skipping rules.By Pattern pattern - Specify the points to use to create polygons using the parameters Polygon Table or Polygon 0 below."
+      },
+      {
+        "label": "Group",
+        "name": "group",
+        "desc": "Subset of points to be connected."
+      },
+      {
+        "label": "Add",
+        "name": "add",
+        "desc": "Optionally join subgroups of points.\n\nAll Points all - Adds all points just as if you added them manually in the Points page.Groups of N Points group - Adds only the number of points specified.Skip Every Nth Point skip - Adds points, buts skips every Nth one.Each Group Separately sep - Creates separate polygons for each group specified in the Group parameter. For example, if you have a Group SOP creating a group called group1 and using the Create Boundary Groups option, you can connect this to an Add SOP and enter group1__* in the Group parameter. If Each Group Separately is chosen, polygons will be created for each boundary on the surface.Tip: The Each Group Separately option is useful when pasting surfaces. Boundary groups can be created for the boundaries of two adjacent surfaces, and then the PolyLoft SOP (using the Points option) can be used to stitch these surfaces together."
+      },
+      {
+        "label": "N",
+        "name": "inc",
+        "desc": "Increment / skip amount to use for adding points."
+      },
+      {
+        "label": "Closed",
+        "name": "closedall",
+        "desc": "Closes the generated polygons."
+      },
+      {
+        "label": "Polygons Table",
+        "name": "polydat",
+        "desc": "Path to a Table DAT containing polygon data. Accepts rows of polygons specified by point number in the first column. The second column indicates if the polygons are closed (1) or open (0)."
+      },
+      {
+        "label": "Polygon",
+        "name": "poly",
+        "desc": "Sequence of polygon patterns\n\nPattern poly0pattern - Create a fixed number of polygons by specifying a point pattern for each polygon. Enter connection lists here to add polygons. These consist of a list of point numbers to define the order in which the points are to be connected. The form is: {from}-{to}[:{every}][,{of}].\nExamples of Valid Connection Lists:\n\n1 2 3 4 - Makes a polygon by connecting point numbers 1,2,3,4.\n1 3-15 16 8 - All points from 3-15 are included.\n1-234 820-410 235-409 - Points from 1-820 are included, in the specified order.\n0-15:2 - Every other point from 0 to 15 is included.\n0-15:2,3 - Every 2 of 3 points are included (i.e. 0, 1, 3, 4, 6, 7, 9, 10, 12, 13, 15).\n!4 - Every point except 4 is included.\n!100-200 - Every point <100 and >200 is included.\n* - Include all points.\n9-0 - The first ten points are included in reverse order.\n!9-0 - All but the first ten points are included in reverse order.\n\n\nClosed poly0closed - To create a closed polygon, check the Closed button."
+      }
+    ],
+    "Post": [
+      {
+        "label": "Remove Unused Points",
+        "name": "remove",
+        "desc": "Keep only the connected points, and discard unused points."
+      },
+      {
+        "label": "Compute Normals",
+        "name": "normals",
+        "desc": "Creates normals on the geometry."
+      }
+    ]
+  }
+}

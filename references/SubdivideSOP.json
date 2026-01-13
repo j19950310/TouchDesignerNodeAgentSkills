@@ -1,0 +1,62 @@
+{
+  "name": "SubdivideSOP",
+  "inherits": "SOP",
+  "summary": "The Subdivide SOP takes an input polygon surface (which can be piped into one or both inputs), and divides each face to create a smoothed polygon surface using a Catmull-Clark subdivision algorithm. Especially useful for avoiding the angular appearance often associated with polygonal models - without adding lots of extra geometry to the entire object. For best results, polygons should be convex and relatively uniform in distribution. Subdivision surfaces also allows you to create the smoothed surface based on a polygon control shape. As the control shape changes, so does the smooth shape within. subdivideSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Group",
+        "name": "subdivide",
+        "desc": "Subset of input to use as a polygonal mesh to subdivide. Accepts patterns, as described in Pattern Matching."
+      },
+      {
+        "label": "Creases",
+        "name": "creases",
+        "desc": "This field allows you to specify a subset of the second input to use as creases. The elements of the second input specified by the Creases field are used as creases. Each edge in a crease polygon corresponds to the edge in the polygon mesh which has the same point numbers. Point position is irrelevant. For polygon edges to be classified as the same edge, they must share the same points. Merely being physically close is not sufficient.\t\nThe primitive attribute creasesharpness is used to determine the sharpness of the specified creases unless overridden."
+      },
+      {
+        "label": "Depth",
+        "name": "iterations",
+        "desc": "How many iterations to subdivide. Higher numbers give a smoother surface."
+      },
+      {
+        "label": "Override Crease Weight Attribute",
+        "name": "overridecrease",
+        "desc": "Determine if the crease sharpness should be determined by the primitive or vertex creaseweight attribute or by overridden by this SOP."
+      },
+      {
+        "label": "Crease Weight",
+        "name": "creaseweight",
+        "desc": "If the crease weight is overriden, this is the weight used.\t\nTip: The default is to have the Override Crease Weight Attribute enabled. So you can simply set a value which applies to all the creases. You can, however, set a crease attribute using the Vertex or Primitive SOPs which allows for more control."
+      },
+      {
+        "label": "Generate Resulting Creases",
+        "name": "outputcrease",
+        "desc": "If any creases are sharper than the Depth, they will be left over in the resulting geometry. With this parameter enabled, these left over creases are created with the appropriate primitive attribute values, and placed in the specified group."
+      },
+      {
+        "label": "New Group",
+        "name": "outcreasegroup",
+        "desc": "Name of the group to place the generated creases into."
+      },
+      {
+        "label": "Close Cracks",
+        "name": "closeholes",
+        "desc": "Choose how gaps are handled in the output geometry.\n\nDo Not Close noclose - Don't close cracks.Pull Cracks Closed pull - Move points on boundary of subdivided area in order to close cracks formed during the subdivision.Stitch Cracks Together stitch - Add polygons (triangles) to close the cracks caused by subdividing."
+      },
+      {
+        "label": "Surrounding Faces",
+        "name": "surroundpoly",
+        "desc": "Choose how to handle the polygons on either side of a crack when pulling or stitching it closed.\n\nNo Edge Division nodiv - When No Edge Division is chosen, many triangles are created, each having one vertex on one point of the non-subdivided edge.Divide Edges edges - Divides edges surrounding the subdivided area when pulling or stitching cracks by inserting new polygons (triangles) to close up the cracks.Triangulate triangulate - Does exactly the same thing as Divide Edges, except it also triangulates the non-subdivided polygon. This is desirable because pulling the non-subdivided boundary towards the curved subdivided boundary will likely generate a non-planar polygon, so Triangulate will divide this polygon into smaller (planar) ones. Pulling cracks with a Bias of 1 and triangulating usually produces the nicest results."
+      },
+      {
+        "label": "Bias",
+        "name": "bias",
+        "desc": "Determines which points are moved when pulling crack closed.\t\n0 means move points on subdivided area to meet boundary.\n1 means move points on boundary to meet subdivided area."
+      }
+    ]
+  }
+}

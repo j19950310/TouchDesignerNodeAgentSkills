@@ -1,0 +1,183 @@
+{
+  "name": "ArmSOP",
+  "inherits": "SOP",
+  "summary": "The Arm SOP creates all the necessary geometry for an arm, and provides a smooth, untwisted skin that connects the arm to the body. It is controlled through inverse kinematics linked to a handprint. armSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Arm": [
+      {
+        "label": "Capture Type",
+        "name": "capttype",
+        "desc": "You can use either Ellipses or Capture Regions as deformation geometry. Ellipses are for use with the Skeleton SOP. Capture Regions are for use with the Capture SOP.\n\nEllipses ellipses -Capture Regions cregions -"
+      },
+      {
+        "label": "Arm Axis",
+        "name": "axis",
+        "desc": "Position the model along the +X or -X axis.\n\n+ X posx -- X negx -"
+      },
+      {
+        "label": "Radius",
+        "name": "bonerad",
+        "desc": "Controls the scale of the circle radii."
+      },
+      {
+        "label": "Rotate Hand",
+        "name": "rotatehand",
+        "desc": "This parameter rotates the hand and the wrist joint to match the orientation of the hand-print object. In order to operate correctly, the end-affector (hand print) scale transformations must remain at 1.\t\nNote: If the channel is set to 0, then the hand rotations are relative to the forearm. If the channel is set to 1, the hand rotations are the same orientation as the end affector."
+      },
+      {
+        "label": "Auto Elbow Twist",
+        "name": "autoelbow",
+        "desc": "This parameter affects the default twist of the elbow joint to a more natural position."
+      },
+      {
+        "label": "Elbow Twist",
+        "name": "elbowtwist",
+        "desc": "Specifies the rotation angle of the elbow joint."
+      },
+      {
+        "label": "Flip Elbow",
+        "name": "flipelbow",
+        "desc": "This toggle positions the arm using an alternative elbow position solution."
+      }
+    ],
+    "Lengths": [
+      {
+        "label": "Clavicle",
+        "name": "clavlength",
+        "desc": "Control bone lengths, as illustrated above."
+      },
+      {
+        "label": "Humerous",
+        "name": "humlength",
+        "desc": "Control bone lengths, as illustrated above."
+      },
+      {
+        "label": "Ulna",
+        "name": "ulnalength",
+        "desc": "Control bone lengths, as illustrated above."
+      },
+      {
+        "label": "Hand",
+        "name": "handlength",
+        "desc": "Control bone lengths, as illustrated above."
+      },
+      {
+        "label": "Shoulder Joint",
+        "name": "shoulder",
+        "desc": "Control the joint lengths, as illustrated above."
+      },
+      {
+        "label": "Elbow Joint",
+        "name": "elbow",
+        "desc": "Control the joint lengths, as illustrated above."
+      },
+      {
+        "label": "Wrist Joint",
+        "name": "wrist",
+        "desc": "Control the joint lengths, as illustrated above."
+      }
+    ],
+    "Transforms": [
+      {
+        "label": "Shoulder 1",
+        "name": "shoulder1t",
+        "desc": "The X, Z position of the first shoulder circle, as well as its overall scale.\n\nX shoulder1tx - The X position of the first shoulder circle.Y shoulder1ty - The Z position of the first shoulder circle. (Note: the parameter is labelled Y).Z shoulder1tz - The overall scale of the first shoulder circle. (Note: the parameter is labelled Z)."
+      },
+      {
+        "label": "Shoulder 2",
+        "name": "shoulder2t",
+        "desc": "The X, Z position of the second shoulder circle, as well as its overall scale.\n\nX shoulder2tx - The X position of the second shoulder circle.Y shoulder2ty - The Z position of the second shoulder circle. (Note: the parameter is labelled Y).Z shoulder2tz - The overall scale of the second shoulder circle. (Note: the parameter is labelled Z)."
+      },
+      {
+        "label": "Shoulder 3",
+        "name": "shoulder3t",
+        "desc": "The X, Z position of the third shoulder circle, as well as its overall scale.\n\nX shoulder3tx - The X position of the third shoulder circle.Y shoulder3ty - The Z position of the third shoulder circle. (Note: the parameter is labelled Y).Z shoulder3tz - The overall scale of the third shoulder circle. (Note: the parameter is labelled Z)."
+      },
+      {
+        "label": "Shoulder 4",
+        "name": "shoulder4t",
+        "desc": "The X, Z position of the fourth shoulder circle, as well as its overall scale.\n\nX shoulder4tx - The X position of the fourth shoulder circle.Y shoulder4ty - The Z position of the fourth shoulder circle. (Note: the parameter is labelled Y).Z shoulder4tz - The overall scale of the fourth shoulder circle. (Note: the parameter is labelled Z)."
+      },
+      {
+        "label": "Shoulder 5",
+        "name": "shoulder5t",
+        "desc": "The X, Z position of the fifth shoulder circle, as well as its overall scale.\n\nX shoulder5tx - The X position of the fifth shoulder circle.Y shoulder5ty - The Z position of the fifth shoulder circle. (Note: the parameter is labelled Y).Z shoulder5tz - The overall scale of the fifth shoulder circle. (Note: the parameter is labelled Z)."
+      },
+      {
+        "label": "Elbow 1",
+        "name": "elbow1t",
+        "desc": "The X, Z position of the first elbow circle, as well as its overall scale.\n\nX elbow1tx - The X position of the first elbow circle.Y elbow1ty - The Z position of the first elbow circle. (Note: the parameter is labelled Y).Z elbow1tz - The overall scale of the first elbow circle. (Note: the parameter is labelled Z)."
+      },
+      {
+        "label": "Elbow 2",
+        "name": "elbow2t",
+        "desc": "The X, Z position of the second elbow circle, as well as its overall scale.\n\nX elbow2tx - The X position of the second elbow circle.Y elbow2ty - The Z position of the second elbow circle. (Note: the parameter is labelled Y).Z elbow2tz - The overall scale of the second elbow circle. (Note: the parameter is labelled Z)."
+      },
+      {
+        "label": "Elbow 3",
+        "name": "elbow3t",
+        "desc": "The X, Z position of the third elbow circle, as well as its overall scale.\n\nX elbow3tx - The X position of the third elbow circle.Y elbow3ty - The Z position of the third elbow circle. (Note: the parameter is labelled Y).Z elbow3tz - The overall scale of the third elbow circle. (Note: the parameter is labelled Z)."
+      },
+      {
+        "label": "Elbow 4",
+        "name": "elbow4t",
+        "desc": "The X, Z position of the fourth elbow circle, as well as its overall scale.\n\nX elbow4tx - The X position of the fourth elbow circle.Y elbow4ty - The overall scale of the fourth elbow circle. (Note: the parameter is labelled Z).Z elbow4tz - The overall scale of the fourth elbow circle. (Note: the parameter is labelled Z)."
+      },
+      {
+        "label": "Elbow 5",
+        "name": "elbow5t",
+        "desc": "The X, Z position of the fifth elbow circle, as well as its overall scale.\n\nX elbow5tx - The X position of the fifth elbow circle.Y elbow5ty - The overall scale of the fifth elbow circle. (Note: the parameter is labelled Z).Z elbow5tz - The overall scale of the fifth elbow circle. (Note: the parameter is labelled Z)."
+      },
+      {
+        "label": "Wrist 1",
+        "name": "wrist1t",
+        "desc": "The X, Z position of the first wrist circle, as well as its overall scale.\n\nX wrist1tx - The X position of the first wrist circle.Y wrist1ty - The overall scale of the first wrist circle. (Note: the parameter is labelled Z).Z wrist1tz - The overall scale of the first wrist circle. (Note: the parameter is labelled Z)."
+      },
+      {
+        "label": "Wrist 2",
+        "name": "wrist2t",
+        "desc": "The X, Z position of the second wrist circle, as well as its overall scale.\n\nX wrist2tx - The X position of the second wrist circle.Y wrist2ty - The overall scale of the second wrist circle. (Note: the parameter is labelled Z).Z wrist2tz - The overall scale of the second wrist circle. (Note: the parameter is labelled Z)."
+      },
+      {
+        "label": "Wrist 3",
+        "name": "wrist3t",
+        "desc": "The X, Z position of the third wrist circle, as well as its overall scale.\n\nX wrist3tx - The X position of the third wrist circle.Y wrist3ty - The overall scale of the third wrist circle. (Note: the parameter is labelled Z).Z wrist3tz - The overall scale of the third wrist circle. (Note: the parameter is labelled Z)."
+      },
+      {
+        "label": "Wrist 4",
+        "name": "wrist4t",
+        "desc": "The X, Z position of the fourth wrist circle, as well as its overall scale.\n\nX wrist4tx - The X position of the fourth wrist circle.Y wrist4ty - The overall scale of the fourth wrist circle. (Note: the parameter is labelled Z).Z wrist4tz - The overall scale of the fourth wrist circle. (Note: the parameter is labelled Z)."
+      },
+      {
+        "label": "Wrist 5",
+        "name": "wrist5t",
+        "desc": "The X, Z position of the fifth wrist circle, as well as its overall scale.\n\nX wrist5tx - The X position of the fifth wrist circle.Y wrist5ty - The overall scale of the fifth wrist circle. (Note: the parameter is labelled Z).Z wrist5tz - The overall scale of the fifth wrist circle. (Note: the parameter is labelled Z)."
+      }
+    ],
+    "End Affector": [
+      {
+        "label": "Affector Object",
+        "name": "affector",
+        "desc": "Allows the end affector to be another object, or simply defined by a default box, which is controlled by the transformations below."
+      },
+      {
+        "label": "Translate",
+        "name": "t",
+        "desc": "End Affector Translation. For a full explanation of transforms, see the Transform SOP.\n\nX tx - End Affector X Translate.Y ty - End Affector Y Translate.Z tz - End Affector Z Translate."
+      },
+      {
+        "label": "Rotate",
+        "name": "r",
+        "desc": "End Affector Rotation. For a full explanation of transforms, see the Transform SOP.\n\nX rx - End Affector X Rotate.Y ry - End Affector Y Rotate.Z rz - End Affector Z Rotate."
+      },
+      {
+        "label": "Scale",
+        "name": "s",
+        "desc": "End Affector Scale. For a full explanation of transforms, see the Transform SOP.\n\nX sx - End Affector X Scale.Y sy - End Affector Y Scale.Z sz - End Affector Z Scale."
+      }
+    ]
+  }
+}

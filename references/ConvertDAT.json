@@ -1,0 +1,54 @@
+{
+  "name": "ConvertDAT",
+  "inherits": "DAT",
+  "summary": "The Convert DAT changes the text format from simple text to table form and vice-versa. convertDAT_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Convert": [
+      {
+        "label": "How",
+        "name": "how",
+        "desc": "Convert text format.\n\nTo Text text - Converts table format into regular text.To Table table - Converts regular text into table format."
+      },
+      {
+        "label": "Remove Blank Lines",
+        "name": "removeblank",
+        "desc": "When enabled, do not convert blank lines into empty rows."
+      },
+      {
+        "label": "Split Cells at",
+        "name": "delimiters",
+        "desc": "A list of individual characters to use to split the string into cells. The delimiters are used independently. That is, if $% is used in this parameter, the cells will be split at $ OR %, not only at $%. A Substitute DAT can be used to collapse a more complex delimiter into a single character to be use for the conversion."
+      },
+      {
+        "label": "Concatenate with",
+        "name": "spacers",
+        "desc": "Insert this string between each cell when converting from a table to text."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Language",
+        "name": "language",
+        "desc": "Select how the DAT decides which script language to operate on.\n\nInput input - The DAT uses the inputs script language.Node node - The DAT uses it's own script language."
+      },
+      {
+        "label": "Edit/View Extension",
+        "name": "extension",
+        "desc": "Select the file extension this DAT should expose to external editors.\n\ndat dat - various common file extensions.frag frag -glsl glsl -html html -md md -py py -rtf rtf -tsv tsv -txt txt -vert vert -xml xml -From Language languageext - pick extension from DATs script language.Custom Extension customext - Specify a custom extension."
+      },
+      {
+        "label": "Custom Extension",
+        "name": "customext",
+        "desc": "Specifiy the custom extension."
+      },
+      {
+        "label": "Word Wrap",
+        "name": "wordwrap",
+        "desc": "Enable Word Wrap for Node Display.\n\nInput input - The DAT uses the inputs setting.On on - Turn on Word Wrap.Off off - Turn off Word Wrap."
+      }
+    ]
+  }
+}

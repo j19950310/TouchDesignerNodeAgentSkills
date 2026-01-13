@@ -1,0 +1,9 @@
+{
+  "name": "AudiowebrenderCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

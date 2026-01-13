@@ -1,0 +1,243 @@
+{
+  "name": "ReplicatorCOMP",
+  "inherits": "COMP",
+  "summary": "The Replicator COMP creates copies of a component, one for every row in a table or using a Number of Replicants parameter - it is the \"for-loop\" of operators. Unlike Clone, it automatically creates copies of a master component. It creates replicant nodes (\"replicants\") and deletes them as the table changes or the replicant count changes. The replicant master can be a full component and its contents or a single node. It takes the node specified in the Master Node parameter, and makes a copy of the master for every row in the Template Table (or specified by the Number of Replicant parameter). The nodes that are created can be named in two ways. Copies can be named/numbered sequentially using the prefix specified by the Node Prefix parameter: item1, item2, ... Alternately, copies can be named based on the string in a column of the table, specified with the Name from Table parameter. If you want to create a node for the first row of the table, un-set the Ignore First Row parameter. The replicants get laid out in a grid in the network, determined by the Layout and Layout Origin parameters. The Replicator does not assume or require that the master and replicants are components – they can all be Movie File In TOPs if you want. It also does not assume or require that the replicants are Clones. However the Master Node can be a component whose Clone parameter is set to itself, so that all nodes created are clones of the master. For every replicant, you can run a script in the callback DAT where you can see some examples of typical cases that you can adapt. Here are some others: If only one line of a table changes, the other existing replicants are not changed or re-created. In the callback DAT, removing onRemoveReplicant() will keep the replicants around to be re-used when the table grows again. This is an extremely powerful node type. Examples: (1) A button gadget for each row of the table. a geometry component, which is replicated at every point of a 3D particle system, each behaving separately. (2) You can feed the table of a Multi Touch In DAT directly to the Replicator to create something at each fingertip. replicatorCOMP_Class",
+  "members": {
+    "curItem": {
+      "type": "OP",
+      "desc": " Reference to the current operator replicant.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [
+    {
+      "name": "onReplicate",
+      "args": "comp, allOps, newOps, template, master",
+      "desc": ""
+    }
+  ],
+  "parameters": {
+    "Replicator": [
+      {
+        "label": "Replication Method",
+        "name": "method",
+        "desc": "Choose between using a Template DAT Table where each row will create a replicant or using the Number of Replicants parameter below to set how many replications to make.\n\nBy Number bynum -By Table bytable -"
+      },
+      {
+        "label": "Number of Replicants",
+        "name": "numreplicants",
+        "desc": "Set number of replicants when using Replication Method = By Number above."
+      },
+      {
+        "label": "Template DAT Table",
+        "name": "template",
+        "desc": "Path to the table DAT that will drive the replicating."
+      },
+      {
+        "label": "Name from Table",
+        "name": "namefromtable",
+        "desc": "How the node names will be generated.\n\nRow Index rowindex - Uses the Node Prefix parameter followed by the row number. The default creates nodes named item1, item2, item3 .... (The top row is 0).Column by Index colbyindex - The node name is in the column specified by a column number.Column by Name colbyname - The node name is in a column specified by a column name in the first row."
+      },
+      {
+        "label": "Ignore First Row",
+        "name": "ignorefirstrow",
+        "desc": "Do not create a node for the first row."
+      },
+      {
+        "label": "Column Name",
+        "name": "colname",
+        "desc": "Name at the top of the column."
+      },
+      {
+        "label": "Column Index",
+        "name": "colindex",
+        "desc": "Column number, starting from 0."
+      },
+      {
+        "label": "Operator Prefix",
+        "name": "opprefix",
+        "desc": "Add this prefix to all nodes."
+      },
+      {
+        "label": "Master Operator",
+        "name": "master",
+        "desc": "Which node or component to replicate."
+      },
+      {
+        "label": "Destination",
+        "name": "destination",
+        "desc": "Where to put the replicant nodes. If the location is .., it puts the nodes inside the parent, which is actually alongside the Replicator component. If you put ., it will put it inside itself, that is, inside the Replicator component.  If left blank, it will error."
+      },
+      {
+        "label": "Maximum Operators",
+        "name": "domaxops",
+        "desc": "Enable the parameter below to set a maximum number of allowed replicants."
+      },
+      {
+        "label": "Maximum Operators",
+        "name": "maxops",
+        "desc": "Max number of nodes replicated."
+      },
+      {
+        "label": "Script",
+        "name": "tscript",
+        "desc": "Tscript only (use callback DAT in python): For every replicant, you can run a script to customize it relative to the master, such as setting the Display or Clone parameters, or a Render flag. Replicator runs the script command to customize each replicant versus the master. me.curItem can be used here to access the current item and make changes to it.  Select one of the 3 entries in the drop menu to the right for some examples.\t\nIf you are using Tscript, some local variables are defined:\n\n$ITEM Name of current node being replicated.\n$MASTER Name of master node.\n$LOCATION Name of the location component.The most common need is for the master to not display, and the replicants to display. For Panel components it is most commonly \"opparm $ITEM paneldisplay ( 1 )\", and for Geometry components it is most commonly \"opset -d on $ITEM\".  Use the popup menu for some common scripts."
+      },
+      {
+        "label": "Script Names",
+        "name": "scriptmenu",
+        "desc": "Select from some commonly used scripts (Tscript) in this menu."
+      },
+      {
+        "label": "Callbacks DAT",
+        "name": "callbacks",
+        "desc": "Path to a DAT containing callbacks for each event received.  See replicatorCOMP_Class for usage."
+      },
+      {
+        "label": "Layout",
+        "name": "layout",
+        "desc": "How to lay out the new nodes - all in one place (Off), horizontally, vertically, or in a grid.\n\nOff off -Horizontal horizontal -Vertical vertical -Grid grid -"
+      },
+      {
+        "label": "Layout Origin",
+        "name": "layoutorigin",
+        "desc": "Where to lay out the new nodes, giving the XY location of the top-left node's bottom-left corner.\n\nlayoutorigin1 -layoutorigin2 -"
+      },
+      {
+        "label": "Incremental Update",
+        "name": "doincremental",
+        "desc": "Enables the parameter below for incremental creation of replicants."
+      },
+      {
+        "label": "Incremental Update",
+        "name": "increment",
+        "desc": "Staggers the replication of operators to avoid large frame drops when creating replicants. It will create the specified number of replicants per frame at most, by default 1 per frame, if Incremental Update is on."
+      },
+      {
+        "label": "Recreate All Operators",
+        "name": "recreateall",
+        "desc": "Deletes all nodes it has created, then re-creates them using the template and its current parameters."
+      },
+      {
+        "label": "Recreate Missing Operators",
+        "name": "recreatemissing",
+        "desc": "Re-creates missing operators from the template table but does not delete and re-create already existing replicants."
+      }
+    ],
+    "Extensions": [
+      {
+        "label": "Re-Init Extensions",
+        "name": "reinitextensions",
+        "desc": "Recompile all extension objects. Normally extension objects are compiled only when they are referenced and their definitions have changed."
+      },
+      {
+        "label": "Init Extensions On Start",
+        "name": "initextonstart",
+        "desc": "Perform a Re-Init automatically when TouchDEsigner Starts"
+      },
+      {
+        "label": "Extension",
+        "name": "ext",
+        "desc": "Sequence of info for creating extensions on this component"
+      },
+      {
+        "label": "Object",
+        "name": "ext0object",
+        "desc": "A number of class instances that can be attached to the component."
+      },
+      {
+        "label": "Name",
+        "name": "ext0name",
+        "desc": "Optional name to search by, instead of the instance class name."
+      },
+      {
+        "label": "Promote",
+        "name": "ext0promote",
+        "desc": "Controls whether or not the extensions are visible directly at the component level, or must be accessed through the .ext member.  Example:  n.Somefunction vs n.ext.Somefunction"
+      }
+    ],
+    "Common": [
+      {
+        "label": "Parent Shortcut",
+        "name": "parentshortcut",
+        "desc": "Specifies a name you can use anywhere inside the component as the path to that component. See Parent Shortcut."
+      },
+      {
+        "label": "Global OP Shortcut",
+        "name": "opshortcut",
+        "desc": "Specifies a name you can use anywhere at all as the path to that component. See Global OP Shortcut."
+      },
+      {
+        "label": "Internal OP",
+        "name": "iop",
+        "desc": "Sequence header for internal operators.\n\nShortcut iop0shortcut - Specifies a name you can use anywhere inside the component as a path to \"Internal OP\" below. See Internal Operators.\n\n\n\nOP iop0op - The path to the Internal OP inside this component. See Internal Operators."
+      },
+      {
+        "label": "Operator Viewer",
+        "name": "opviewer",
+        "desc": "Select which operator's node viewer to use when the Node View parameter above is set to Operator Viewer."
+      },
+      {
+        "label": "Enable Cloning",
+        "name": "enablecloning",
+        "desc": "Control if the OP should be actively cloneing. Turning this off causes this node to stop cloning it's 'Clone Master'."
+      },
+      {
+        "label": "Enable Cloning Pulse",
+        "name": "enablecloningpulse",
+        "desc": "Instantaneously clone the contents."
+      },
+      {
+        "label": "Clone Master",
+        "name": "clone",
+        "desc": "Path to a component used as the Master Clone."
+      },
+      {
+        "label": "Load on Demand",
+        "name": "loadondemand",
+        "desc": "Loads the component into memory only when required. Good to use for components that are not always used in the project."
+      },
+      {
+        "label": "Enable External .tox",
+        "name": "enableexternaltox",
+        "desc": "When on (default), the external .tox file will be loaded when the .toe starts and the contents of the COMP will match that of the external .tox. This can be turned off to avoid loading from the referenced external .tox on startup if desired (the contents of the COMP are instead loaded from the .toe file). Useful if you wish to have a COMP reference an external .tox but not always load from it unless you specifically push the Re-Init Network parameter button."
+      },
+      {
+        "label": "Enable External .tox Pulse",
+        "name": "enableexternaltoxpulse",
+        "desc": "This button will re-load from the external .tox file (if present)."
+      },
+      {
+        "label": "External .tox Path",
+        "name": "externaltox",
+        "desc": "Path to a .tox file on disk which will source the component's contents upon start of a .toe. This allows for components to contain networks that can be updated independently. If the .tox file can not be found, whatever the .toe file was saved with will be loaded."
+      },
+      {
+        "label": "Reload Custom Parameters",
+        "name": "reloadcustom",
+        "desc": "When this checkbox is enabled, the values of the component's Custom Parameters are reloaded when the .tox is reloaded. This only affects top-level parameters on the component, all parameters on nodes inside the component are always reloaded with the .tox."
+      },
+      {
+        "label": "Reload Built-In Parameters",
+        "name": "reloadbuiltin",
+        "desc": "When this checkbox is enabled, the values of the component's built-in parameters are reloaded when the .tox is reloaded. This only affects top-level parameters on the component, all parameters on nodes inside the component are always reloaded with the .tox."
+      },
+      {
+        "label": "Save Backup of External",
+        "name": "savebackup",
+        "desc": "When this checkbox is enabled, a backup copy of the component specified by the External .tox parameter is saved in the .toe file.  This backup copy will be used if the External .tox can not be found. This may happen if the .tox was renamed, deleted, or the .toe file is running on another computer that is missing component media."
+      },
+      {
+        "label": "Sub-Component to Load",
+        "name": "subcompname",
+        "desc": "When loading from an External .tox file, this option allows you to reach into the .tox and pull out a COMP and make that the top-level COMP, ignoring everything else in the file (except for the contents of that COMP). For example if a .tox file named project1.tox contains project1/geo1, putting geo1 as the Sub-Component to Load, will result in geo1 being loaded in place of the current COMP. If this parameter is blank, it just loads the .tox file normally using the top level COMP in the file."
+      },
+      {
+        "label": "Relative File Path Behavior",
+        "name": "relpath",
+        "desc": "Set whether the child file paths within this COMP are relative to the .toe itself or the .tox, or inherit from parent.\n\nUse Parent's Behavior inherit - Inherit setting from parent.Relative to Project File (.toe) project - The path, when specified as a relative path, will be relative to the .toe file.Relative to External COMP File (.tox) externaltox - The path, when specified as a relative path, will be relative to the .tox file. When no external COMP file is specified, or when Enable External .tox is not toggled on, this doesn't have any impact."
+      }
+    ]
+  }
+}

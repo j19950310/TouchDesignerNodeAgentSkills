@@ -1,0 +1,99 @@
+{
+  "name": "SOP",
+  "inherits": "",
+  "summary": "See Category:SOPs for a full list of articles related to SOPs. Surface Operators, also known as SOPs, are operators that can generate, import, modify and combine 3D surfaces (also called geometry). The surface types include 3D points, polygons, lines, particles, surfaces, spheres and meatballs. Particles and point clouds are now done primarily on the GPU using TOPs - see particlesGpu in the palette and components in the PointClouds folder of the palette. See also: Geometry Detail, Point, Point List, Point Class, Primitive, Prims Class, Polygon, Vertex, SOP Class, SOP to DAT, Script SOP, Point Groups, Primitive Groups, Attributes. SOP Class",
+  "members": {
+    "compare": {
+      "type": "bool",
+      "desc": " Get or set Compare Flag.",
+      "readonly": false
+    },
+    "template": {
+      "type": "bool",
+      "desc": " Get or set Template Flag.",
+      "readonly": false
+    },
+    "points": {
+      "type": "td.Points",
+      "desc": " The set of points contained in this SOP.",
+      "readonly": true
+    },
+    "prims": {
+      "type": "td.Prims",
+      "desc": " The set of primitives contained in this SOP.",
+      "readonly": true
+    },
+    "numPoints": {
+      "type": "int",
+      "desc": " The number of points contained in this SOP.",
+      "readonly": true
+    },
+    "numVertices": {
+      "type": "int",
+      "desc": " The number of vertices contained in all primitives within this SOP.",
+      "readonly": true
+    },
+    "numPrims": {
+      "type": "int",
+      "desc": " The number of primitivies contained in this SOP.",
+      "readonly": true
+    },
+    "pointAttribs": {
+      "type": "td.Attributes",
+      "desc": " The set of point attributes defined in this SOP.",
+      "readonly": true
+    },
+    "primAttribs": {
+      "type": "td.Attributes",
+      "desc": " The set of primitive attributes defined in this SOP.",
+      "readonly": true
+    },
+    "vertexAttribs": {
+      "type": "td.Attributes",
+      "desc": " The set of vertex attributes defined in this SOP.",
+      "readonly": true
+    },
+    "pointGroups": {
+      "type": "dict",
+      "desc": " Returns a dictionary of point groups defined for this SOP.",
+      "readonly": true
+    },
+    "primGroups": {
+      "type": "dict",
+      "desc": " Returns a dictionary of primitive groups defined for this SOP.",
+      "readonly": true
+    },
+    "center": {
+      "type": "tdu.Position",
+      "desc": " Get or set the barycentric coordinate of this operator's geometry. It is expressed as a Position.",
+      "readonly": false
+    },
+    "min": {
+      "type": "tdu.Position",
+      "desc": " The minimum coordinates of this operator's geometry along each dimension, expressed as a Position.",
+      "readonly": true
+    },
+    "max": {
+      "type": "tdu.Position",
+      "desc": " The maximum coordinates of this operator's geometry along each dimension, expressed as Position.",
+      "readonly": true
+    },
+    "size": {
+      "type": "tdu.Position",
+      "desc": " The size of this operator's geometry along each dimension, expressed as a Position.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "bounds": {
+      "signature": "bounds(display=False, render=False)",
+      "desc": " Returns an object with the bounds, center and size of the SOP's geometry. Note: This method replaces the deprecated computeBounds method. The method works the same, but the keywords now default to false. display - (Keyword, Optional) If set to True, only SOP operators whose display flag are turned on are included in the calculation. When False, the states of the display flag is ignored. render - (Keyword, Optional) If set to True, only SOP operators whose render flag are turned on are included in the calculation. When False, the state of the render flag is ignored."
+    },
+    "save": {
+      "signature": "save(filepath, createFolders=False)",
+      "desc": " Saves the geometry to the file system. Multiple file types are supported. Returns the filename and path saved. filepath - (Optional) The path and filename to save to. If not given then a default filename will be used, and the file will be saved in the project.folder folder. createFolders - (Keyword, Optional) If True, it creates the not existent directories provided by the filepath.name = n.save() #save in native format with default name. n.save('output.bgeo') #alternate format compatible with some other modelling packages."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

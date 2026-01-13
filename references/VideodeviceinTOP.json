@@ -1,0 +1,25 @@
+{
+  "name": "VideodeviceinTOP",
+  "inherits": "TOP",
+  "summary": "",
+  "members": {
+    "isConnected": {
+      "type": "bool",
+      "desc": " True if any device is currently streaming to this operator..",
+      "readonly": true
+    },
+    "inputSignalFormat": {
+      "type": "str",
+      "desc": " If available for the current Library, returns a string for the input signal format. This string can be used to set the 'Signal Format' menu on the Video Device Out TOP.",
+      "readonly": true
+    },
+    "timecode": {
+      "type": "tdu.Timecode",
+      "desc": " If the device supports timecode, then returns a Timecode object for the latest received frame. see Timecode Class.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

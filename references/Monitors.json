@@ -1,0 +1,99 @@
+{
+  "name": "Monitors",
+  "inherits": "",
+  "summary": "The Monitors DAT is a table of data about all currently detected monitors with information on the resolution, screen positioning, monitor name and description, GPU, and a flag indicating whether it is a primary monitor or not. You can also set it to display the overall bounds of all the detected monitors. It runs a callback script when a change in the monitors has been detected. These changes can be that a monitor was plugged in, a monitor was unplugged, the resolution of a monitor has changed, or the primary monitor has changed. The Monitor DAT returns top/bottom values in lower-left origin coordinates, (0,0) is the lower-left corner of the monitor. monitorsDAT_Class",
+  "members": {
+    "primary": {
+      "type": "int",
+      "desc": " The primary monitor display.",
+      "readonly": true
+    },
+    "width": {
+      "type": "int",
+      "desc": " The width of the combined monitor area, measured in pixels.",
+      "readonly": true
+    },
+    "height": {
+      "type": "int",
+      "desc": " The height of the combined monitor area, measured in pixels.",
+      "readonly": true
+    },
+    "left": {
+      "type": "int",
+      "desc": " The leftmost edge of the combined monitor area, measured in pixels.",
+      "readonly": true
+    },
+    "right": {
+      "type": "int",
+      "desc": " The rightmost edge of the combined monitor area, measured in pixels.",
+      "readonly": true
+    },
+    "top": {
+      "type": "int",
+      "desc": " The topmost position of the combined monitor area, measured in pixels.",
+      "readonly": true
+    },
+    "bottom": {
+      "type": "int",
+      "desc": " The bottommost position of the combined monitor area, measured in pixels.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "locate": {
+      "signature": "locate(x,y)",
+      "desc": " Return the monitor at the specified mouse coordinates, or None."
+    },
+    "refresh": {
+      "signature": "refresh()",
+      "desc": " Causes the application to behave as if a monitor device has changed. Monitors DAT and other sources will be updated. This is typically done automatically by the operating system, but in special cases can be triggered manually with this method."
+    }
+  },
+  "callbacks": [],
+  "parameters": {
+    "Monitors": [
+      {
+        "label": "Callbacks DAT",
+        "name": "callbacks",
+        "desc": "Runs this script once for each change to the table (ie. monitor state change). See monitorsDAT_Class for usage."
+      },
+      {
+        "label": "Bounds",
+        "name": "bounds",
+        "desc": "While on, an additional \"bounds\" row will be added to the table. The dimensions correspond to a bounding box around all the detected monitors. In this row, \"primary\" refers to the index in the table of the primary monitor."
+      },
+      {
+        "label": "Monitors",
+        "name": "monitors",
+        "desc": "Specify which monitors to report information about.\n\nAll all -Primary primary -Non-Primary nonprimary -Affinity affinity -None none -"
+      },
+      {
+        "label": "Units",
+        "name": "units",
+        "desc": "Specify if the numbers are reported in Native Pixel units or DPI Scaled units.\n\nNative native -DPI Scaled dpiscaled -"
+      }
+    ],
+    "Common": [
+      {
+        "label": "Language",
+        "name": "language",
+        "desc": "Select how the DAT decides which script language to operate on.\n\nInput input - The DAT uses the inputs script language.Node node - The DAT uses it's own script language."
+      },
+      {
+        "label": "Edit/View Extension",
+        "name": "extension",
+        "desc": "Select the file extension this DAT should expose to external editors.\n\ndat dat - various common file extensions.From Language language - pick extension from DATs script language.Custom Extension custom - Specify a custom extension."
+      },
+      {
+        "label": "Custom Extension",
+        "name": "customext",
+        "desc": "Specifiy the custom extension."
+      },
+      {
+        "label": "Word Wrap",
+        "name": "wordwrap",
+        "desc": "Enable Word Wrap for Node Display.\n\nInput input - The DAT uses the inputs setting.On on - Turn on Word Wrap.Off off - Turn off Word Wrap."
+      }
+    ]
+  }
+}

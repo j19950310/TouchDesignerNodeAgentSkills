@@ -1,0 +1,116 @@
+{
+  "name": "ExtrudeSOP",
+  "inherits": "SOP",
+  "summary": "The Extrude SOP can be used for: The default is a 1 unit extrusion directly backwards from the input geometry's normals. It uses the normal of the surface to determine the direction of extrusion. In the case of planar or open polygons, the normal is difficult to determine, and may not always provide the result that you expect. Turn on the Primitive Normals display in the Viewer display options to see the normals. The extrusion is created by extending surfaces from the vertices of the input geometry along the cross-section curve given in the second input (Input 1). The first vertex of the cross-section curve is placed by default at the vertices of the input geometry and aligned so that the curve's positive Y axis extends opposite to the input geometry's normal. The cross-section's positive X axis by default extends outwards from center of the input geometry. If no cross-section curve is given, a vertical line going from (0,0,0) to (0,1,0) is used. This results in a 1 unit extrusion directly backwards from the input geometry's normals. As another example, using a straight line from (0,0,0) to (.1,.1,0) will result in an extrusion that extends 1 unit backwards from the input and flares .1 unit outwards on all sides. The Thickness and Depth parameters can be used to shift and scale the cross-section without directly changing the curve. Note: The shape of the cross-section is always relative to its first vertex, so shifting the entire cross-section curve will have no effect. Also, only the X and Y axes of the curve are used i.e. Z position values are ignored. After the new geometry is created, normals are computed by default. Warning: If you take a default output from a Text SOP and Extrude it, it may have bad rendering artifacts (and too many polygons) as it's extruding each of the triangles of the triangulated letters. You need to change the Output parameter of the Text SOP to Closed Polygons. See OP Snippets. extrudeSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Source Group",
+        "name": "sourcegrp",
+        "desc": "If there are input groups, specifying a group name in this field will cause this SOP to act only upon the group specified for the source. Accepts patterns, as described in Pattern Matching."
+      },
+      {
+        "label": "X-Section Group",
+        "name": "xsectiongrp",
+        "desc": "If there are input groups, specifying a group name in this field will cause this SOP to act only upon the group specified for the cross-section. Accepts patterns, as described in Pattern Matching."
+      }
+    ],
+    "Values": [
+      {
+        "label": "Fuse Points",
+        "name": "dofuse",
+        "desc": "This should almost always be turned on when cross-sections are used. It consolidates points of polygons that would otherwise cross or overlap when the bevel takes place.\n\nNo fusion off -Clamp all points all -Clamp minimal set min -Clamp individual face on -Clamp straight straight -"
+      },
+      {
+        "label": "Front Face",
+        "name": "fronttype",
+        "desc": "Control how the front face of the extrusion should be built. You may wish to have a \"No Output\" because some faces are never actually seen when doing animation and, therefore, would only take up additional overhead if left on.\n\nNo Output off - No face is created.Output Face face - Faces are created.Convex Face convex - Create faces built with Convex Polygons (use this option if faces are to be deformed, i.e. Twist SOP, Lattice SOP)."
+      },
+      {
+        "label": "Back Face",
+        "name": "backtype",
+        "desc": "This value controls whether or not the back of the extruded object will have a face or not. The options are the same as the Front Face options above.\n\nNo Output off -Output Face face -Convex Face convex -"
+      },
+      {
+        "label": "Side Mesh",
+        "name": "sidetype",
+        "desc": "Controls how the cross-section(s) will be extruded. If the input cross-section is a Bzier or NURBS curve, the surface will be constructed with a patch of the same geometry type.\n\nNo Output off - No mesh is created.Rows rows - Creates horizontal lines.Columns cols - Creates vertical lines.Rows and Columns rowcol - Both Rows and Columns. Looks like Quads in wire frame display, but all polygons are open (if the primitive type is polygon). Compare them in the Model Editor.Triangles triangles - Build the grid with Triangles.Quadrilaterals quads - Generates sides composed of quadrilaterals (default).Alternating triangles alttriangles - Generates triangles that are opposed; similar to the Triangles option."
+      },
+      {
+        "label": "Initialize Extrusion",
+        "name": "initextrude",
+        "desc": "If the cross-section face that you created doesn't match up nicely to the size of the geometry you are extruding, this command will scale and translate it so that it fits nicely.\t\nThe reason it might not be nice to begin with is that the curve wasn't drawn exactly on the world-axis in Model-mode and/or was drawn at a grossly different scale than the object it is extruding."
+      },
+      {
+        "label": "Thickness Translate",
+        "name": "thickxlate",
+        "desc": "Shifts the cross-section profile perpendicularly to the normals of the input geometry. This relates to the X axis of the cross-section profile. When used with text, this typically has the effect of making the text lighter (narrower) or heavier (bolder)."
+      },
+      {
+        "label": "Thickness Scale",
+        "name": "thickscale",
+        "desc": "Scales the cross-section profile perpendicularly to the normals of the input geometry. This is equivalent to scaling the cross-section in its X axis. This parameter has no effect on the default profile, which is equivalent to a vertical line along the Y axis. Negative scaling values are allowed."
+      },
+      {
+        "label": "Depth Translate",
+        "name": "depthxlate",
+        "desc": "Moves the cross-section in the direction of the normal. Positive values will move backwards to the direction of the normal. Depth movement relates to the Y axis of the input cross-section. Using this parameter will shift the position of the output geometry in direction of the normal."
+      },
+      {
+        "label": "Depth Scale",
+        "name": "depthscale",
+        "desc": "Scales the cross-section in the direction of the source geometry's normals. This is equivalent to scaling the input cross-section in its Y axis and will determine how deep (thick) the resulting extrusion is."
+      },
+      {
+        "label": "Vertex",
+        "name": "vertex",
+        "desc": "Translates the cross-section such that the vertex specified is at the cross-section origin."
+      },
+      {
+        "label": "Cusp Polygonal Sides",
+        "name": "docusp",
+        "desc": "Determines whether or not sides are to be smooth-shaded or faceted using the angle value in Side Cusp Angle field.\t\nCusping lets you specify at which angle between adjacent polygons, a sharp edge (faceted edge where vertices are un-shared) should be displayed instead."
+      },
+      {
+        "label": "Side Cusp Angle",
+        "name": "cuspangle",
+        "desc": "When checked, this value will control the angle at which faceting of the sides will occur. A value of 20 is default."
+      },
+      {
+        "label": "Consolidate Faces to Mesh",
+        "name": "sharefaces",
+        "desc": "If selected the extrusion will share points between the front face and the first row of the side mesh and between the last face and the last row of the side mesh."
+      },
+      {
+        "label": "Remove Shared Sides",
+        "name": "removesharedsides",
+        "desc": "Prevents the creation of duplicate sides."
+      }
+    ],
+    "Groups": [
+      {
+        "label": "Create Output Groups",
+        "name": "newg",
+        "desc": "When this option is checked, it causes the Extrude SOP to generate three new groups representing the primitives belonging to the front faces, back faces, and the side bevel/extrusion. The name of the groups are determined by the three option fields below."
+      },
+      {
+        "label": "Front Group",
+        "name": "frontgrp",
+        "desc": "Output group name to create for front face geometry."
+      },
+      {
+        "label": "Back Group",
+        "name": "backgrp",
+        "desc": "Output group name to create for back face geometry."
+      },
+      {
+        "label": "Side Group",
+        "name": "sidegrp",
+        "desc": "Output group name to create for side bevel/extrude geometry."
+      }
+    ]
+  }
+}

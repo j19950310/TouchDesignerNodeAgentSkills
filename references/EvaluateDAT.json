@@ -1,0 +1,202 @@
+{
+  "name": "EvaluateDAT",
+  "inherits": "DAT",
+  "summary": "The Evaluate DAT changes the cells of the incoming DAT using string-editing and math expressions. In its simplest form, without an input DAT attached, you can put any python expression in the Expression parameter of an Evaluate DAT. To evaluate the expression every frame you may need to put the parameter into Expression Parameter Mode. With a DAT attached, it outputs a table with the same number of rows and columns as the input. The Scope page can be used to restrict which rows and columns of cells are affected. If the second DAT is one cell, like the Expression parameter, it applies its expression to all the input cells. A one-cell second DAT with me.inputCell.val+1 adds 1 to all the first input's cells. If the second DAT is then the first row and first column are left intact and the rest of the cells get their sin() computed. The Evaluate DAT maintains the format of the first input DAT (table or text) unless the Output Table Size parameter is used. See also the Substitute DAT, Expression CHOP. evaluateDAT_Class",
+  "members": {
+    "exprCell": {
+      "type": "",
+      "desc": " The current expression cell being evaluated. From the cell you can get its row, column and value. e.g. me.exprCell.val or use the specific members listed below. Too see how a Cell Class such as me.exprCell is automatically converted to a string or number in an expression see Casting to a Value.",
+      "readonly": true
+    },
+    "exprCol": {
+      "type": "int",
+      "desc": " The current expression column being evaluated.",
+      "readonly": true
+    },
+    "exprRow": {
+      "type": "int",
+      "desc": " The current expression row being evaluated.",
+      "readonly": true
+    },
+    "exprTable": {
+      "type": "DAT",
+      "desc": " The input DAT containing the expressions.",
+      "readonly": true
+    },
+    "inputCell": {
+      "type": "Cell",
+      "desc": " The current input cell being evaluated. From the cell you can get its row, column and value. e.g. me.inputCell.val or use the specific members listed below. To see how a Cell Class such as me.inputCell is automatically converted to a string or number in an expression see Casting to a Value.",
+      "readonly": true
+    },
+    "inputCol": {
+      "type": "int",
+      "desc": " The current input column being evaluated.",
+      "readonly": true
+    },
+    "inputRow": {
+      "type": "int",
+      "desc": " The current input row being evaluated.",
+      "readonly": true
+    },
+    "inputTable": {
+      "type": "DAT",
+      "desc": " The input DAT containing the source values.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Evaluate": [
+      {
+        "label": "Input Data DAT",
+        "name": "dat",
+        "desc": "An alternative DAT table to be used in place of an input table."
+      },
+      {
+        "label": "Expressions DAT",
+        "name": "datexpr",
+        "desc": "An alternative DAT table to be used in place of a formula table."
+      },
+      {
+        "label": "Output",
+        "name": "output",
+        "desc": "Determines what format will be used for output from the DAT.\n\nEvaluate evaluate - Evaluates input data as python expressions. Compiled.\nInput Data data - Passes through data from first input without manipulation.\nInput Expression expression - Passes through first input if there is no second input. Otherwise passes through second input. If the first input has more rows or columns than the second one, then the last row or column of the second is repeated to fill out the extra cells."
+      },
+      {
+        "label": "Expression",
+        "name": "expr",
+        "desc": "Expression used to evaluate each cell if an Expression input or DAT is not supplied."
+      },
+      {
+        "label": "Output Table Size",
+        "name": "outputsize",
+        "desc": "If the Output Table Size parameter is Strings, Expressions, or Commands, and there is a second input, you can choose the output table size to be either Input DAT or the Formula DAT.  If the Formula DAT is chosen and its table size is greater than the input data table, then the last cell in each row or column will be used when evaluating the remaining formulas.\n\nInput 1 (Data) in1 -Input 2 (Expressions) in2 -"
+      },
+      {
+        "label": "Monitor Data Dependencies",
+        "name": "dependency",
+        "desc": "If the Output parameter is set to Strings or Expressions, the DAT will monitor any nodes used by the data, as well as check for time dependencies, and cook accordingly. This toggle is on by default. If you only want the DAT to cook based on input changes, you can turn this off to avoid unnecessary updates."
+      },
+      {
+        "label": "Convert Backslash Characters",
+        "name": "backslash",
+        "desc": "Will convert things like \\n to newlines, \\t to tabs etc. Note that \\n, \\t will be converted to spaces if the input DAT is a table."
+      }
+    ],
+    "Scope": [
+      {
+        "label": "Exclude First Row",
+        "name": "xfirstrow",
+        "desc": "Forces the first row to be selected even if it is not specified by the Select Rows settings."
+      },
+      {
+        "label": "Exclude First Col",
+        "name": "xfirstcol",
+        "desc": "Forces the first column to be selected even if it is not specified by the Select Cols settings."
+      },
+      {
+        "label": "Select Rows",
+        "name": "extractrows",
+        "desc": "This parameter allows you to pick different ways of specifying the rows selected.\n\nAll all - All rows selected.by Name byname - Rows selected using Start Row Name and End Row Name parameters.by Index byindex - Rows selected using Start Row Index and End Row Index parameters.by Start Name, End Index bynameindex - Rows selected using Start Row Name and End Row Index parameters.by Start Index, End Name byindexname - Rows selected using Start Row Index and End Row Name parameters.by Values bynames - Rows selected by specifying the row values explicitly.by Condition byexpr - Rows selected by an expression to be evaluated for the from column."
+      },
+      {
+        "label": "Start Row Name",
+        "name": "rownamestart",
+        "desc": "Specify the row name to start the selection range from."
+      },
+      {
+        "label": "Start Row Index",
+        "name": "rowindexstart",
+        "desc": "Specify the row index to start the selection range from."
+      },
+      {
+        "label": "End Row  Name",
+        "name": "rownameend",
+        "desc": "Specify the row name to end the selection range."
+      },
+      {
+        "label": "End Row Index",
+        "name": "rowindexend",
+        "desc": "Specify the row index to end the selection range."
+      },
+      {
+        "label": "Row Select Values",
+        "name": "rownames",
+        "desc": "Specify actual row names that you want to select. You can use pattern matching, for example row[1-4] will select all the rows names row1 thru row4."
+      },
+      {
+        "label": "Row Select Condition",
+        "name": "rowexpr",
+        "desc": "Specify an expression that will be evaluated.  If the expression evaluates to true, the row will be selected.  \t\nExpand the parameter and you will see that it is in expression mode.\t\t\t\n\nBy default, the Python expression is re.match('.*',me.inputCell.val) != None.  '.*' means match any character multiple times, so this expression matches all values.  If you want to match the parent's operator name followed by any numeric number you can use parent().name+'[0-9]*', where '[0-9]*' matches any numerical string.  '.*'+parent().name+'.*' will match any cell that contains the operator's parent name.  You can check  Regular Expression Operations for additional information on how to use the Python Regular Expression module.\t\t\t\nIn Tscript, you can access the cell value with the local variable $V, and the row and column with $R and $C"
+      },
+      {
+        "label": "From Column",
+        "name": "fromcol",
+        "desc": "When selecting rows by values, this parameter selects which column to use when matching cell values to Selected Row Values to determine which rows are selected."
+      },
+      {
+        "label": "Select Cols",
+        "name": "extractcols",
+        "desc": "This parameter allows you to pick different ways of specifying the columns selected.\n\nAll all - All columns selected.by Name byname - Columns selected using Start Col Name and End Col Name parameters.by Index byindex - Columns selected using Start Col Index and End Col Index parameters.by Start Name, End Index bynameindex - Columns selected using Start Col Name and End Col Index parameters.by Start Index, End Name byindexname - Columns selected using Start Col Index and End Col Name parameters.by Values bynames - Columns selected by specifying the column values explicitly.by Condition byexpr - Rows selected by an expression to be evaluated for the from row."
+      },
+      {
+        "label": "Start Col Name",
+        "name": "colnamestart",
+        "desc": "Specify the column name to start the selection range from."
+      },
+      {
+        "label": "Start Col Index",
+        "name": "colindexstart",
+        "desc": "Specify the column index to start the selection range from."
+      },
+      {
+        "label": "End Col Name",
+        "name": "colnameend",
+        "desc": "Specify the column name to end the selection range."
+      },
+      {
+        "label": "End Col Index",
+        "name": "colindexend",
+        "desc": "Specify the column index to end the selection range."
+      },
+      {
+        "label": "Col Select Values",
+        "name": "colnames",
+        "desc": "Specify actual column names that you want to select. You can use pattern matching, for example colvalue[1-4] will select all the columns named colvalue1 thru colvalue4."
+      },
+      {
+        "label": "Col Select Condition",
+        "name": "colexpr",
+        "desc": "Specify an expression that will be evaluated. If the expression evaluates to true, the column will be selected. See Row Select Condition for more details."
+      },
+      {
+        "label": "From Row",
+        "name": "fromrow",
+        "desc": "When extracting columns by Specified Names, this parameter selects which row to use when matching cell values to Selected Col Values to determine which columns are selected."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Language",
+        "name": "language",
+        "desc": "Select how the DAT decides which script language to operate on.\n\nInput input - The DAT uses the inputs script language.Node node - The DAT uses it's own script language."
+      },
+      {
+        "label": "Edit/View Extension",
+        "name": "extension",
+        "desc": "Select the file extension this DAT should expose to external editors.\n\ndat dat - various common file extensions.From Language language - pick extension from DATs script language.Custom Extension custom - Specify a custom extension."
+      },
+      {
+        "label": "Custom Extension",
+        "name": "customext",
+        "desc": "Specifiy the custom extension."
+      },
+      {
+        "label": "Word Wrap",
+        "name": "wordwrap",
+        "desc": "Enable Word Wrap for Node Display.\n\nInput input - The DAT uses the inputs setting.On on - Turn on Word Wrap.Off off - Turn off Word Wrap."
+      }
+    ]
+  }
+}

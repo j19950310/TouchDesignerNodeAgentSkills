@@ -1,0 +1,25 @@
+{
+  "name": "CUDAMemory",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "ptr": {
+      "type": "int",
+      "desc": " Returns the raw memory pointer address for the CUDA memory.",
+      "readonly": true
+    },
+    "size": {
+      "type": "int",
+      "desc": " Returns the size of the CUDA Memory, in bytes.",
+      "readonly": true
+    },
+    "shape": {
+      "type": "CUDAMemoryShape",
+      "desc": " Returns the CUDAMemoryShape Class describing this CUDA memory. See the help for that class for notes about channel order for different data types.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

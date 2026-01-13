@@ -1,0 +1,9 @@
+{
+  "name": "FileoutCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

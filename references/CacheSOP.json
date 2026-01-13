@@ -1,0 +1,57 @@
+{
+  "name": "CacheSOP",
+  "inherits": "SOP",
+  "summary": "The Cache SOP collects its input geometry in a cache for faster random-access playback of multiple SOPs. It should be used when cook times for a chain of SOPs is long and a quicker playback is needed. Once cached, the geometries can be accessed in any order. This is advantageous to a 2D flipbook or scene render since the geometry is still fully 3-Dimensional. The upshot being that you can scrub otherwise sluggish animations in real time because things are precomputed and stored in a cache. cacheSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Active",
+        "name": "active",
+        "desc": "While On, this node will cache a single snapshot of it's input's geometry each cook."
+      },
+      {
+        "label": "Pre-Fill",
+        "name": "prefill",
+        "desc": "Cooks 'Cache Size' number of times to fill the Cache SOP with geometry. When set > 0, it will fill the cache. If set > 0 during playback, it will fill immediately. If set > 0 and saved out, then next time the file is opened the cache will pre-fill. While this is > 0, the node behaves as if the 'On' parameter is 0. If set to 0, then back > 0, it will clear the previous data, and pre-fill again. For more information refer to the Pre-Filling article."
+      },
+      {
+        "label": "Cache Size",
+        "name": "cachesize",
+        "desc": "The size of the cache."
+      },
+      {
+        "label": "Step Size",
+        "name": "step",
+        "desc": "The number of frames that the node will cook before it caches another geometry. When set to 1, it will cache every cook, when set to 2, it will cache every two cooks, etc."
+      },
+      {
+        "label": "Output Index",
+        "name": "outputindex",
+        "desc": "Determines which cached geometry to output. 0 is the most recent cached geometry. Valid values are between 0 and cachesize - 1."
+      },
+      {
+        "label": "Cache Points Only",
+        "name": "cachepoints",
+        "desc": "Store a single topology for the first cached geometry and only point data for the remaining geometries."
+      },
+      {
+        "label": "Blend Position",
+        "name": "blendpos",
+        "desc": "Interpolate points between geometries."
+      },
+      {
+        "label": "Reset",
+        "name": "reset",
+        "desc": "When On, clears out all of the cached geometry."
+      },
+      {
+        "label": "Reset Pulse",
+        "name": "resetpulse",
+        "desc": "Instantly clears out all of the cached geometry."
+      }
+    ]
+  }
+}

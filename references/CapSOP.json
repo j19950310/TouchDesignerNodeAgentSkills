@@ -1,0 +1,91 @@
+{
+  "name": "CapSOP",
+  "inherits": "SOP",
+  "summary": "The Cap SOP is used to close open areas with flat or rounded coverings. Meshes are capped by extending the mesh in either the U or V direction (e.g. a NURBS tube). Faces are capped by appending a separate face or hull cap. capSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Group",
+        "name": "group",
+        "desc": "Specify the Primitive Group to apply the caps to. See Group SOP to create primitive groups."
+      }
+    ],
+    "U Caps": [
+      {
+        "label": "Preserve NURB Shape U",
+        "name": "pshapeu",
+        "desc": "When capping a NURBS surface, use this option to preserve the original surface by clamping it at the point of capping."
+      },
+      {
+        "label": "First U Cap",
+        "name": "firstu",
+        "desc": "Select an option from the menu:\n\nNo End Cap none - Leave this side of the primitive unaffected.End Cap Faceted facet - Cap by creating a face of a similar type which uses unique points.End Cap Shared share - Cap by creating a face of a similar type which shares points with the original primitive.End Cap Rounded round - Cap by creating / extending a mesh containing a number of concentric circular regions. This creates a bullet or domed shaped cap.End Cap Tangential tangent -"
+      },
+      {
+        "label": "Divisions",
+        "name": "divsu1",
+        "desc": "Number of cross sections in the rounded cap."
+      },
+      {
+        "label": "Scale",
+        "name": "scaleu1",
+        "desc": "Affects the height of the rounded cap (both positive and negative)."
+      },
+      {
+        "label": "Last U Cap",
+        "name": "lastu",
+        "desc": "Similar to First Cap U / V, but builds a cap on the other end of the primitive in the opposite direction.\n\nNo End Cap none -End Cap Faceted facet -End Cap Shared share -End Cap Rounded round -End Cap Tangential tangent -"
+      },
+      {
+        "label": "Divisions",
+        "name": "divsu2",
+        "desc": "Number of cross sections in the rounded cap."
+      },
+      {
+        "label": "Scale",
+        "name": "scaleu2",
+        "desc": "Affects the height of the rounded cap (both positive and negative)."
+      }
+    ],
+    "V Caps": [
+      {
+        "label": "Preserve NURB Shape V",
+        "name": "pshapev",
+        "desc": "When capping a NURBS surface, use this option to preserve the original surface by clamping it at the point of capping."
+      },
+      {
+        "label": "First V Cap",
+        "name": "firstv",
+        "desc": "Select an option from the menu:\n\nNo End Cap none - Leave this side of the primitive unaffected.End Cap Faceted facet - Cap by creating a face of a similar type which uses unique points.End Cap Shared share - Cap by creating a face of a similar type which shares points with the original primitive.End Cap Rounded round - Cap by creating / extending a mesh containing a number of concentric circular regions. This creates a bullet or domed shaped cap.End Cap Tangential tangent -"
+      },
+      {
+        "label": "Divisions",
+        "name": "divsv1",
+        "desc": "Number of cross sections in the rounded cap."
+      },
+      {
+        "label": "Scale",
+        "name": "scalev1",
+        "desc": "Affects the height of the rounded cap (both positive and negative)."
+      },
+      {
+        "label": "Last V Cap",
+        "name": "lastv",
+        "desc": "Similar to First Cap U / V, but builds a cap on the other end of the primitive in the opposite direction.\n\nNo End Cap none -End Cap Faceted facet -End Cap Shared share -End Cap Rounded round -End Cap Tangential tangent -"
+      },
+      {
+        "label": "Divisions",
+        "name": "divsv2",
+        "desc": "Number of cross sections in the rounded cap."
+      },
+      {
+        "label": "Scale",
+        "name": "scalev2",
+        "desc": "Affects the height of the rounded cap (both positive and negative)."
+      }
+    ]
+  }
+}

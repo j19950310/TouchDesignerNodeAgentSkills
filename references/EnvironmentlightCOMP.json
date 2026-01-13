@@ -1,0 +1,9 @@
+{
+  "name": "EnvironmentlightCOMP",
+  "inherits": "COMP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

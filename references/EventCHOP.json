@@ -1,0 +1,201 @@
+{
+  "name": "EventCHOP",
+  "inherits": "CHOP",
+  "summary": "The Event CHOP manages the birth and life of overlapping events triggered by devices like a MIDI keyboard. It can be seen as a simple particle system designed for MIDI keyboards. The Event CHOP generates one sample for each off-to-on event in the input channels, which would often come from a MIDI In CHOP, MIDI In Map CHOP, Keyboard In CHOP, or python events sent to the Event CHOP. The sample exists for the duration of the event's attack+decay+sustain+release time. NOTE: See the examples in Help->OP Snippets The Event CHOP can used to follow a polyphonic music keyboard with MIDI velocity, and can generate generating one object, polygon or geometry instance for each event. It assures the object, polygon or instance exists until the event ends after an attack-decay-sustain-release phase. The Event CHOP is often fed through other OPs to the Instance parameters of a Geometry component. The Event CHOP outputs up to 8 channels, with one sample generated per off-to-on event that is active. The sample is active until the attack-decay-sustain-release is over, at which moment the sample disappears (like particle death). Watch the channel graph of the Event CHOP to understand what it is doing. It can be sent to a Limit SOP or a Channel SOP to place geometry for each event. You can send event information to the SOP via the Event CHOP channels that get transformed into geometry channels like tx, ty, scale, texture v (giving movie time offsets), alpha, r, g and b colors. On a MIDI keyboard, you can trigger many events simultaneously, and, like particles, you may want to launch objects that remain in existence the next time you press the same key. The Event CHOP is designed to handle this. It creates one sample every time you press any key, and that sample lives for any length of time. This CHOP is lightweight - the minimum number of channels and samples are created, even with 88-key MIDI keyboards and lots of pounding on the keyboard. There are channels that represent age, note number and MIDI velocity when you pressed the key, as well as a flag telling if the key has since been released. Each event has a unique ID, held in the id channel that can be used to generate random XY displacements of each note, for example. A movie index is set by the state channel which rises from 0 to 1 and loops between 1 to 2 continuously until the note goes into its release state at which time it goes from 2 to 3. So for a bird cycle, you use the 0 to 1 state for the jump phase, 1 to 2 for the flappin in flight phase, and 2 to 3 for the landing phase. The Event CHOP's 1st input is for event triggers. The 2nd input resets the triggers. The 3rd input is optional and allows for sampling values for each event. See also: Timer CHOP, Count CHOP, Speed CHOP, Trigger CHOP eventCHOP_Class",
+  "members": {},
+  "methods": {
+    "releaseEvent": {
+      "signature": "releaseEvent(id)",
+      "desc": " Manually release an event created with createEvent(hold=True) method above. Returns the number of events released. id - (Optional) Specifies the event to release. If not specified, all events are released.op('event1').releaseEvent(id=4)"
+    },
+    "createEvent": {
+      "signature": "createEvent(hold=False, samples=[], index=0, attackTime=None, attackLevel=None, decayTime=None, sustainTime=None, sustainMin=None, sustainMax=None, releaseTime=None, releaseLevel=None, speed=None)",
+      "desc": " Manually create an event for this CHOP. You still need an input attached, but it can stay at 0 and you can create events from this method. Returns the id of the created particle. hold - (Optional) Specifies whether the event will hold the sustain state. When True, can be released with the releaseEvent method. samples - (Optional) A list of values to override the Samples Input. index - (Optional) Specifies the input trigger index to assign to this event. attackTime - (Optional) If not specified, read from parameter. attackLevel - (Optional) If not specified, read from parameter. decayTime - (Optional) If not specified, read from parameter. sustainTime - (Optional) If not specified, read from parameter. sustainMin - (Optional) If not specified, read from parameter. sustainMax - (Optional) If not specified, read from parameter. releaseTime - (Optional) If not specified, read from parameter. releaseLevel - (Optional) If not specified, read from parameter. speed - (Optional) If not specified, read from parameter."
+    }
+  },
+  "callbacks": [
+    {
+      "name": "onCreate",
+      "args": "eventOp, id",
+      "desc": ""
+    },
+    {
+      "name": "onDestroy",
+      "args": "eventOp, id",
+      "desc": ""
+    }
+  ],
+  "parameters": {
+    "Channels": [
+      {
+        "label": "ID",
+        "name": "id",
+        "desc": "The sequence # of the event, starting from 0 and incrementing by 1 for each event."
+      },
+      {
+        "label": "Index",
+        "name": "index",
+        "desc": "The channel index of the incoming CHOP that caused the event."
+      },
+      {
+        "label": "Active",
+        "name": "active",
+        "desc": "While the input is greater than 0 this channel goes to 1, ie when the input channel goes \"On\"."
+      },
+      {
+        "label": "Input",
+        "name": "input",
+        "desc": "The value of the input channel when the input went on (at the birth of the event). It is often the note velocity value. If you pass the Midi In CHOP into the Event CHOP, and set the Midi In option to output the velocity, velocity will end up in this channel and preserved until the event ends."
+      },
+      {
+        "label": "Time",
+        "name": "time",
+        "desc": "Time in seconds from the start of the event."
+      },
+      {
+        "label": "ADSR",
+        "name": "adsr",
+        "desc": "The value according to the Attack, Decay, Sustain, Release. It uses the parameters on the ADSR page, regulating the speed and values, with extended parameters: Attack Time, Attack Level, Decay Time, Sustain Time, Sustain Min, Sustain Max, Release Time, Release Level."
+      },
+      {
+        "label": "State",
+        "name": "state",
+        "desc": "This is good for playing back movies. You divide your movie into 4 parts that correspond to the (0=attack, 1=decay, 2=sustain, 3=release) phases. The state channel outputs fractional values, so you can watch it climb through all the transitions, including multiple sustain-sections. e.g., 0...1...2...2...2...2...3...4. If your movie is 8 seconds long, take the state channel and multiply by 2, passing it as the time-index of the movie.\t\nGoes from 0 to 1 during the attack phase, 1 to 2 as it repeats in the sustain phase, and 2 to 3 in the release phase. It is suitable for indexing movies."
+      },
+      {
+        "label": "Reset Condition",
+        "name": "resetcondition",
+        "desc": "Determines the reset behavior of using the 2nd Input Reset Trigger. This parameter is only active if there is an input connected to the CHOP's 2nd input.\n\nOff to On offtoon -While On on -On to Off ontooff -While Off off -"
+      },
+      {
+        "label": "Reset",
+        "name": "reset",
+        "desc": "When set to 'On' it resets the CHOP clearing all events."
+      },
+      {
+        "label": "Reset Pulse",
+        "name": "resetpulse",
+        "desc": "Immediately resets the CHOP and clears all events in the frame it was clicked."
+      },
+      {
+        "label": "Callbacks DAT",
+        "name": "callbacks",
+        "desc": "The path to a DAT containing onCreate() and onDestroy() callbacks for each event."
+      }
+    ],
+    "ADSR": [
+      {
+        "label": "Attack Time",
+        "name": "attacktime",
+        "desc": "Affects adsr and state channel. Time to rise to max attack level."
+      },
+      {
+        "label": "Attack Time Unit",
+        "name": "attacktunit",
+        "desc": "Select the units to use for this parameter, Samples, Frames, or Seconds."
+      },
+      {
+        "label": "Attack Level",
+        "name": "attacklevel",
+        "desc": "Affects adsr channel. Peak attack level."
+      },
+      {
+        "label": "Decay Time",
+        "name": "decaytime",
+        "desc": "Affects adsr channel and state channel. Time after peak to sustain level."
+      },
+      {
+        "label": "Decay Time Unit",
+        "name": "decaytunit",
+        "desc": "Select the units to use for this parameter, Samples, Frames, or Seconds."
+      },
+      {
+        "label": "Sustain Time",
+        "name": "sustaintime",
+        "desc": "Affects adsr channel."
+      },
+      {
+        "label": "Sustain Time Unit",
+        "name": "sustaintunit",
+        "desc": "Select the units to use for this parameter, Samples, Frames, or Seconds."
+      },
+      {
+        "label": "Sustain Min",
+        "name": "sustainmin",
+        "desc": "Affects adsr channel. Level at start of sustain time."
+      },
+      {
+        "label": "Sustain Max",
+        "name": "sustainmax",
+        "desc": "Affects adsr channel. Level at end of sustain time."
+      },
+      {
+        "label": "Release Time",
+        "name": "releasetime",
+        "desc": "Affects adsr and state channels."
+      },
+      {
+        "label": "Release Time Unit",
+        "name": "releasetunit",
+        "desc": "Select the units to use for this parameter, Samples, Frames, or Seconds."
+      },
+      {
+        "label": "Release Level",
+        "name": "releaselevel",
+        "desc": "Affects adsr channel. Level at end of life cycle."
+      },
+      {
+        "label": "Speed",
+        "name": "speed",
+        "desc": "Affects the speed of the event, letting you stretch out or shorten the life of an event."
+      },
+      {
+        "label": "Global Speed",
+        "name": "globalspeed",
+        "desc": ""
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page. See Pattern Matching."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      },
+      {
+        "label": "Rename from",
+        "name": "commonrenamefrom",
+        "desc": "The channel pattern to rename. See Pattern Matching."
+      },
+      {
+        "label": "Rename to",
+        "name": "commonrenameto",
+        "desc": "The replacement pattern for the names. The default parameters do not rename the channels. See Pattern Replacement.\t\nExample:\n\nChannel Names: c[1-10:2] ambient\nRename From: c* ambient\nRename To: b[1-5] ambThis example fetches channels c1 c3 c5 c7 c9 and ambient.\t\t\t\nThey are then renamed to to b1 b2 b3 b4 b5 and amb.\t\t\t\nSee the Rename CHOP for a further description of rename patterns."
+      }
+    ]
+  }
+}

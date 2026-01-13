@@ -1,0 +1,106 @@
+{
+  "name": "FunctionCHOP",
+  "inherits": "CHOP",
+  "summary": "The Function CHOP provides more complicated math functions than found in the Math CHOP : trigonometic functions, logarithmic functions and exponential functions, and also audio decibels (dB)-power-amplitude conversions. Most of the functions require only one parameter, and they are applied as a unary operator to each input channel. Some functions take two parameters, and these require the use of the second input. The first parameter, X, is always a value from a channel in the first input. The second parameter, Y, is a value from a corresponding channel in the second input. Channels from each input are paired by name or index. Since many of these functions can produce math errors, an error handling tab is provided for error handling and recovery. Errors can be handled by replacing the bad sample with a pre-defined value or by using the value of the previous sample. Alternatively, cooking can be aborted upon error for debugging networks. Function types in decibels: as you would employ for audio or other signal strengths. -10dB means 1/10 the power, -20dB means 1/100 the power. It turns out that each 3dB means almost exactly double the power, so +12dB is 2*2*2*2 = 16 times the power. Power is proportional to the square of the amplitude. So -20dB means 1/10 the amplitude, and 6dB is double the amplitude. functionCHOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Function": [
+      {
+        "label": "Function",
+        "name": "func",
+        "desc": "Which math function to apply to the channels. All of the functions are unary functions except for the binary functions 'arctan (Input1/Input2)' and 'Input1 ^ Input2'. In the cases of power functions, a negative base is inverted first to avoid imaginary numbers, and the result is negated.\n\nsqrt(x)         Square Root sqrt - Square Root of Input 1.abs(x)         Absolute Value abs - Absolute Value of Input 1.sign(x)         Sign sign - Sign of Input 1.cos(x)         Cosine cos - Cosine of Input 1.sin(x)          Sine sin - Sine of Input 1.tan(x)         Tangent tan - Tangent of Input 1.acos(x)       Arccosine acos - Arccosine of Input 1.asin(x)        Arcsine asin - Arcsine of Input 1.atan(x)        Arctan( Input1 ) atan - Arctan of Input 1.atan2(y,x)   Arctan( Input1 / Input2 ) atan2 - Arctan of (Input 1 / Input 2).cosh(x)       Hyperbolic Cosine cosh - Hyperbolic Cosine of Input 1.sinh(x)        Hyperbolic Sine sinh - Hyperbolic Sine of Input 1.tanh(x)        Hyperbolic Tangent tanh - Hyperbolic Tangent of Input 1.log10(x)       Log base 10 log - Log base 10 of Input 1.logN(x)         Log base N logb - Log base Base Value of Input 1.ln(x)            Natural Log ln - Natural Log of Input 1.pow(10,x)    10 ^ Input1 pow10 - 10 to the power of Input 1.exp(x)          e ^ Input1 exp - e to the power of Input 1.pow(x)         Base ^ Input1 powe - Base value to the power of Input 1. If Base value is negative result is -((-Base Value) ^ Input 1)pow(x)         Input1 ^ Exponent powb - Input 1 to the power of Exponent value.  If Input 1 is negative result is -((-Input 1) ^ Exponent Value).pow(x,y)      Input1 ^ Input2 pow - ((-Input 1) ^ Input 2)dB to Power dbtopower - Decibel (Input 1) to amplitude.Power to dB powertodb - Amplitude (Input 1) to decibel.dB to Amplitude dbtoamp - Decibel (Input 1) to amplitude.Amplitude to dB amptodb - Amplitude (Input 1) to decibel."
+      },
+      {
+        "label": "Base Value",
+        "name": "baseval",
+        "desc": "The value of the base for 'Log base N' and 'Base ^ Input1'. parameter name /baseval"
+      },
+      {
+        "label": "Exponent Value",
+        "name": "expval",
+        "desc": "The value of the exponent for 'Input1 ^ Exponent'. channel name /expval"
+      },
+      {
+        "label": "Angle Units",
+        "name": "angunit",
+        "desc": "For trigonometric functions, the angles can be measured in Degrees, Radians, or Cycles (0 to 1).\n\nDegrees deg -Radians rad -Cycles cycle -"
+      },
+      {
+        "label": "Match by",
+        "name": "match",
+        "desc": "How to pair channels together from the two inputs for the binary functions, by name or by channel index.\n\nChannel Number index -Channel Name name -"
+      }
+    ],
+    "Error": [
+      {
+        "label": "Error Handling",
+        "name": "error",
+        "desc": "How to correct samples with math errors:\n\nAbort With Error Message abort - Cooking aborts.Replace With Specified Values replace - Values specified below.Use The Previous Value useprev - Uses the last good result."
+      },
+      {
+        "label": "+ Infinity Value",
+        "name": "pinfval",
+        "desc": "Value to use when an infinity error occurs. Caused by sinh(), cosh() and tan()."
+      },
+      {
+        "label": "- Infinity Value",
+        "name": "ninfval",
+        "desc": "Value to use when a negative infinity error occurs. Caused by sinh() and tan()."
+      },
+      {
+        "label": "Domain Error Value",
+        "name": "domval",
+        "desc": "Value to use when a domain error occurs. Caused by asin(), acos(), log10(), logN(), ln() and sqrt()."
+      },
+      {
+        "label": "Divide Error Value",
+        "name": "divval",
+        "desc": "Value to use when a divide by zero error occurs. Caused by pow(x,y)."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page. See Pattern Matching."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      },
+      {
+        "label": "Rename from",
+        "name": "commonrenamefrom",
+        "desc": "The channel pattern to rename. See Pattern Matching."
+      },
+      {
+        "label": "Rename to",
+        "name": "commonrenameto",
+        "desc": "The replacement pattern for the names. The default parameters do not rename the channels. See Pattern Replacement.\t\nExample:\n\nChannel Names: c[1-10:2] ambient\nRename From: c* ambient\nRename To: b[1-5] ambThis example fetches channels c1 c3 c5 c7 c9 and ambient.\t\t\t\nThey are then renamed to to b1 b2 b3 b4 b5 and amb.\t\t\t\nSee the Rename CHOP for a further description of rename patterns."
+      }
+    ]
+  }
+}

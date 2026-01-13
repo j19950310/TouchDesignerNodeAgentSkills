@@ -1,0 +1,20 @@
+{
+  "name": "AudiomovieCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {
+    "hasAudio": {
+      "type": "bool",
+      "desc": " True if the movie has audio.",
+      "readonly": true
+    },
+    "playbackRate": {
+      "type": "float",
+      "desc": " The current movie playback rate.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

@@ -1,0 +1,20 @@
+{
+  "name": "ParGroupUnit",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "unit": {
+      "type": "Par",
+      "desc": " The unit parameter in this ParGroupUnit object.",
+      "readonly": true
+    },
+    "unitPar": {
+      "type": "Par",
+      "desc": " The unit parameter in this ParGroupUnit object.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

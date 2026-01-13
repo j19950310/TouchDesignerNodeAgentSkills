@@ -1,0 +1,91 @@
+{
+  "name": "TOP",
+  "inherits": "",
+  "summary": "See also Category:TOPs for a full list of articles related to TOPs. Texture Operators, also known as TOPs, are image operators that provide real-time, GPU-based compositing and image manipulation. All calculations for TOPs are performed on the system's GPU. TOPs can be used for preparing textures, compositing streams images and movies, building control panel elements, manipulation of 32-bit floating point data, and almost any other image task you might have. TOPs support many formats, including floating-point image formats for working with high-dynamic range (HDR) images. All renders and composites occur offscreen with TOPs. Data can be scaled to any resolution, limited only by the amount of graphics RAM and the maximum resolution of the graphics card. TOPs that are being used to hold point cloud data, where R G B holds 32-bit X Y Z data can be viewed as a 3D set of points by right-clicking on the viewer and selecting View as Points. NOTE: TouchDesigner Non-Commercial is limited to 1280x1280 resolution. TOP Class",
+  "members": {
+    "width": {
+      "type": "int",
+      "desc": " Texture width, measured in pixels.",
+      "readonly": true
+    },
+    "height": {
+      "type": "int",
+      "desc": " Texture height, measured in pixels.",
+      "readonly": true
+    },
+    "aspect": {
+      "type": "float",
+      "desc": " Texture aspect ratio, width divided by height.",
+      "readonly": true
+    },
+    "aspectWidth": {
+      "type": "float",
+      "desc": " Texture aspect ratio, width.",
+      "readonly": true
+    },
+    "aspectHeight": {
+      "type": "float",
+      "desc": " Texture aspect ratio, height.",
+      "readonly": true
+    },
+    "depth": {
+      "type": "int",
+      "desc": " Texture depth, when using a 3 dimensional texture.",
+      "readonly": true
+    },
+    "gpuMemory": {
+      "type": "int",
+      "desc": " The amount of GPU memory this TOP is using, in bytes.",
+      "readonly": true
+    },
+    "curPass": {
+      "type": "int",
+      "desc": " The current cooking pass iteration, beginning at 0. The total can be set with the 'Passes' parameter on the operator's common page.",
+      "readonly": true
+    },
+    "isTOP": {
+      "type": "bool",
+      "desc": " True if the operators is a TOP.",
+      "readonly": true
+    },
+    "newestSliceWOffset": {
+      "type": "int",
+      "desc": " When a Texture3D TOP fills it's contents, it keeps track of the newest slice it's filled so texturing can be offset this so a '0' coordinate results in the first slice. This member give you access to this value.",
+      "readonly": true
+    },
+    "pixelFormat": {
+      "type": "str",
+      "desc": " Returns the pixel Format of the TOP. The returned string format resembles the pixel format on the operator's common page. This value is only useful for display purposes, not for python handling or interacting with parms. For the latter, use pixelFormatName.",
+      "readonly": true
+    },
+    "pixelFormatName": {
+      "type": "str",
+      "desc": " Returns the menuName corresponding to the pixel format of the TOP. This value should be used for all python handling, interacting with parameters etc, not the value returned by pixelFormat. The latter should only be used for display purposes.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "sample": {
+      "signature": "sample(x=None,y=None,z=None,u=None,v=None,w=None)",
+      "desc": " Returns a 4-tuple representing the color value at the specified texture location. One horizontal and one vertical component must be specified. Note that this is a very expensive operation currently. It will always stall the graphics pipeline if the TOP is currently queued to get updated, and then downloads the entire texture (not just the requested pixel). Use this for debugging and non-realtime workflows only. x - (Keyword, Optional) The horizontal pixel coordinate to be sampled. y - (Keyword, Optional) The vertical pixel coordinate to be sampled. z - (Keyword, Optional) The depth pixel coordinate to be sampled. Available in builds 2022.23800 and later. u - (Keyword, Optional) The normalized horizontal coordinate to be sampled. v - (Keyword, Optional) The normalized vertical coordinate to be sampled. w - (Keyword, Optional) The normalized depth pixel coordinate to be sampled. Available in builds 2022.23800 and later.r = n.sample(x=25,y=100)[0] #The red component at pixel 25,100. g = n.sample(u=0.5,v=0.5)[1] #The green component at the central location. b = n.sample(x=25,v=0.5)[2] #The blue 25 pixels across, and half way down."
+    },
+    "numpyArray": {
+      "signature": "numpyArray(delayed=False, writable=False)",
+      "desc": " Returns the TOP image as a Python NumPy array. Note that since NumPy arrays are referenced by line first, pixels are addressed as [h, w]. Currently data will always be in floating point, regardless of what the texture data format is on the GPU. delayed - (Keyword, Optional) If set to True, the download results will be delayed until the next call to numpyArray(), avoiding stalling the GPU waiting for the result immediately. This is useful to avoid long stalls that occur if immediately asking for the result. Each call with return the image that was 'current' on the previous call to numpyArray(). None will be returned if there isn't a result available. You should always check the return value against None to make sure you have a result. Call numpyArray() again, ideally on the next frame or later, to get the result. If you always need a result, you can call numpyArray() a second time in the event None is returned on the first call. writable - (Keyword, Optional) If set to True, the memory in the numpy array will be allocated in such a way that writes to it arn't slow. By default the memory the numpy array holds can be allocated in such a way that is very slow to write to. Note that in either case, writing to the numpy array will *not* change the data in the TOP."
+    },
+    "save": {
+      "signature": "save(filepath, asynchronous=False, createFolders=False, quality=1.0, metadata=[])",
+      "desc": " Saves the image to the file system. Support file formats are: .tif, .tiff, .jpg, .jpeg, .bmp, .png, .exr and .dds. Returns a FileSaveStatus Class object that can be cast to a str to return filename and path used, and the isCompleted() member can be queried to check if file finished saving which is useful for asynchronous saving. filepath - (Optional) The path and filename to save to. If not given then a default filename will be used, and the file will be saved in the project.folder folder. aysnchronous - (Keyword, Optional) If True, the save will occur in another thread. The file may not be done writing at the time this function returns. createFolders - (Keyword, Optional) If True, folders listed in the path that don't exist will be created. quality - (Keyword, Optional) Specify the compression quality used. Values range from 0 (lowest quality, small size) to 1 (best quality, largest size). metadata - (Keyword, Optional) A list of string pairs that will be inserted into the file's metadata section. Any type of list structure is supported (dictionary, tuple, etc) as long as each metadata item has two entries (key & value).name = n.save() #save in default format with default name. n.save('picture.jpg') n.save('image.exr', metadata=[ (\"my_key\", \"my_value\"), (\"author_name\", \"derivative\") ] ); # save as .exr with custom metadata a = n.save('picture2.jpg', asynchronous=True) #save asynchronously a.isCompleted() #query if the asynchronous file save completed"
+    },
+    "saveByteArray": {
+      "signature": "saveByteArray(filetype, quality=1.0, metadata=[])",
+      "desc": " Saves the image to a bytearray object in the requested file format. Support file formats are: .tif, .tiff, .jpg, .jpeg, .bmp, .png, .exr and .dds. Returns the bytearray object. To get the raw image data use numpyArray() or cudaArray() instead. filetype - (Optional) A string specifying the file type to save as. If not given the default file type '.tiff' will be used. Just the suffix of the string is used to determine the file type. E.g '.tiff', 'file.tiff', 'C:/Files/file.tiff' will all work. Suffix must include the period. quality - (Keyword, Optional) Specify the compression quality used. Values range from 0 (lowest quality, small size) to 1 (best quality, largest size). metadata - (Keyword, Optional) A list of string pairs that will be inserted into the file's metadata section. Any type of list structure is supported (dictionary, tuple, etc) as long as each metadata item has two entries (key & value).arr = n.saveByteArray() # save in default format. arr = n.saveByteArray('.jpg') # save as .jpg arr = n.saveByteArray('.exr', metadata=[ (\"my_key\", \"my_value\"), (\"author_name\", \"derivative\") ] ); # save as .exr with custom metadata"
+    },
+    "cudaMemory": {
+      "signature": "cudaMemory(stream=None)",
+      "desc": " Copies the contents of the TOP to a newly allocated block of raw CUDA memory. The CUDA memory will be deallocated when the returned CUDAMemory object is deallocated. Ensure you keep a reference to the returned object around as long as you are using it. stream - (Optional) A CUDA stream handle to synchronize the operation with. Any CUDA subsequent operations occurring on this stream will wait for this CUDA memory to be filled before executing their operation. If this is left as None, then the default CUDA stream will be used (which results in poor performance). pixelFormat - (Keyword, Optional) Specify the pixel format in which the image data for the CUDA memory block is desired. Useful when colorspace settings force format for TOPs. The argument should be passed in as the pixel format menu name str, as returned by .pixelFormatName."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

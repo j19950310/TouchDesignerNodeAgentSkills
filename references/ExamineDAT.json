@@ -1,0 +1,114 @@
+{
+  "name": "ExamineDAT",
+  "inherits": "DAT",
+  "summary": "The Examine DAT lets you inspect an operator's python storage, locals, globals, expressions, and extensions. examineDAT_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Examine": [
+      {
+        "label": "Operator",
+        "name": "op",
+        "desc": "Path to the operator to examine."
+      },
+      {
+        "label": "Source",
+        "name": "source",
+        "desc": "Specifies what part of the operator to examine.\n\nOperator Storage storage - Examine the operator's storage.Operator Locals locals - Examine the local dictionary associated with the operator's module. (DATs only).Extensions extensions - Examine any extension objects defined in the Component.Globals globals - Examine the global dictionary associated with the project (accessible via the textport).Expression expression - Specify the object to be examined."
+      },
+      {
+        "label": "Subkey",
+        "name": "subkey",
+        "desc": "If the object to be examined is a dictionary you can specify which element to examine here."
+      },
+      {
+        "label": "Expression",
+        "name": "expression",
+        "desc": "When source is set to Expression, enter your expression in this parameter."
+      },
+      {
+        "label": "Level",
+        "name": "level",
+        "desc": "Clamp the maximum depth level."
+      },
+      {
+        "label": "Key",
+        "name": "key",
+        "desc": "Filter Key results."
+      },
+      {
+        "label": "Type",
+        "name": "type",
+        "desc": "Filter Type results."
+      },
+      {
+        "label": "Value",
+        "name": "value",
+        "desc": "Filter Value results."
+      },
+      {
+        "label": "Expand Classes",
+        "name": "expandclasses",
+        "desc": "When true, complex object structures (example OP) are further expanded."
+      },
+      {
+        "label": "Max Levels",
+        "name": "maxlevels",
+        "desc": "Specify the maximum depth in which to expand a python object."
+      },
+      {
+        "label": "Format",
+        "name": "format",
+        "desc": "Determines whether the output is raw text or in table format.\n\nText text -Table table -"
+      },
+      {
+        "label": "Output Headers",
+        "name": "outputheaders",
+        "desc": "Turn this on to display the column names when Format is set to Table."
+      },
+      {
+        "label": "Output Level",
+        "name": "outputlevel",
+        "desc": "Turn this on to output the Level column of the results."
+      },
+      {
+        "label": "Output Key",
+        "name": "outputkey",
+        "desc": "Turn this on to output the Key column of the results."
+      },
+      {
+        "label": "Output Type",
+        "name": "outputtype",
+        "desc": "Turn this on to output the Type column of the results."
+      },
+      {
+        "label": "Output Value",
+        "name": "outputvalue",
+        "desc": "Turn this on to output the Value column of the results."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Language",
+        "name": "language",
+        "desc": "Select how the DAT decides which script language to operate on.\n\nInput input - The DAT uses the inputs script language.Node node - The DAT uses it's own script language."
+      },
+      {
+        "label": "Edit/View Extension",
+        "name": "extension",
+        "desc": "Select the file extension this DAT should expose to external editors.\n\ndat dat - various common file extensions.From Language language - pick extension from DATs script language.Custom Extension custom - Specify a custom extension."
+      },
+      {
+        "label": "Custom Extension",
+        "name": "customext",
+        "desc": "Specifiy the custom extension."
+      },
+      {
+        "label": "Word Wrap",
+        "name": "wordwrap",
+        "desc": "Enable Word Wrap for Node Display.\n\nInput input - The DAT uses the inputs setting.On on - Turn on Word Wrap.Off off - Turn off Word Wrap."
+      }
+    ]
+  }
+}

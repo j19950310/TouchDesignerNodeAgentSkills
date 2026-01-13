@@ -1,0 +1,9 @@
+{
+  "name": "SharedmemoutCOMP",
+  "inherits": "COMP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

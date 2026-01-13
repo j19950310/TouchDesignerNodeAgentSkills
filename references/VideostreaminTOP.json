@@ -1,0 +1,55 @@
+{
+  "name": "VideostreaminTOP",
+  "inherits": "TOP",
+  "summary": "",
+  "members": {
+    "connectionsFailed": {
+      "type": "int",
+      "desc": " The number of times this operator has failed to make a connection to any URL.",
+      "readonly": true
+    },
+    "connectionsLost": {
+      "type": "int",
+      "desc": " The number of times this operator has lost a connection it has previous successfully established.",
+      "readonly": true
+    },
+    "frameTime": {
+      "type": "float",
+      "desc": " The timestamp of the currently shown frame, in seconds.",
+      "readonly": true
+    },
+    "isConnected": {
+      "type": "bool",
+      "desc": " True if connected to target URL.",
+      "readonly": true
+    },
+    "isConnecting": {
+      "type": "bool",
+      "desc": " True if attempting to connect to target URL.",
+      "readonly": true
+    },
+    "isOddField": {
+      "type": "bool",
+      "desc": " When de-interlacing, this tells if the odd field is currently being shown.",
+      "readonly": true
+    },
+    "videoHeight": {
+      "type": "int",
+      "desc": " Height of the movie, in pixels.",
+      "readonly": true
+    },
+    "videoWidth": {
+      "type": "int",
+      "desc": " Width of the movie, in pixels.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "unload": {
+      "signature": "unload(cacheMemory=False)",
+      "desc": " Unloads the video stream and frees it's memory usage. The stream will open again next time it cooks, so make sure nothing is still using it to keep it closed. cacheMemory - (Keyword, Optional) If True the memory (textures, upload buffers) of the movie will be cached for use by another movie later on. Useful if you are opening/closing many movies with the same codec and resolution."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

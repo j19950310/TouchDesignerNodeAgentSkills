@@ -1,0 +1,731 @@
+{
+  "name": "TableCOMP",
+  "inherits": "COMP",
+  "summary": "The Table Component creates a grid of user interface gadgets. These panels are laid out in a grid format where the contents of each cell are defined by DAT tables. tableCOMP_Class",
+  "members": {},
+  "methods": {
+    "getRowFromID": {
+      "signature": "getRowFromID(id)",
+      "desc": " Return the table row value, given a cell ID. id - The cell id. Usually taken from panel values: celloverid, cellfocusid, etc."
+    },
+    "click": {
+      "signature": "click(row, col, clickCount=1, force=False, left=False, middle=False, right=False)",
+      "desc": " Simulate a mouse click on a cell of the table. (0,0) is the top-left cell. row, col - The row and column of the cell to click. clickCount - (Keyword, Optional), Sets the number of clicks, for double clicking etc. force - (Keyword, Optional) Forces the panel click, even if it's disabled. left,middle,right - (Keyword, Optional) Override the default mouse button used. When none are set to true, the left mouse button is pressed, and the other buttons released.op('table1').click(2,3) #row 2, column 3"
+    },
+    "getColFromID": {
+      "signature": "getColFromID(id)",
+      "desc": " Return the table column value, given a cell ID. id - The cell id. Usually taken from panel values: celloverid, cellfocusid, etc."
+    },
+    "clickID": {
+      "signature": "clickID(id, clickCount=1, force=False, left=False, middle=False, right=False)",
+      "desc": " The same as the click method, except it uses a cell ID instead of the row/col to specify the cell to click. op('table1').clickID(5) # cell id 5"
+    },
+    "getCellID": {
+      "signature": "getCellID(row, col)",
+      "desc": " Return the cell ID value, given a row and column. row, col - The table component row and column of interest."
+    },
+    "setKeyboardFocus": {
+      "signature": "setKeyboardFocus(row, col, selectAll=False)",
+      "desc": " Selects and sets the keyboard focus in a cell of the table if the cell is a field. row, col - The row and column of the cell to set the keyboard focus. selectAll - (Keyword, Optional) If True, then all text will be selected.op('table1').select(0, 5) # row 0, column 5, do not select all text"
+    }
+  },
+  "callbacks": [],
+  "parameters": {
+    "Table": [
+      {
+        "label": "Cell Attributes DAT",
+        "name": "attributes",
+        "desc": "A list of attribute DATs, one per cell."
+      },
+      {
+        "label": "Row Attributes DAT",
+        "name": "rowattributes",
+        "desc": "A list of attribute DATs, one per row."
+      },
+      {
+        "label": "Col Attributes DAT",
+        "name": "colattributes",
+        "desc": "A list of attribute DATs, one per column."
+      },
+      {
+        "label": "Table Attributes DAT",
+        "name": "tableattributes",
+        "desc": "A single reference to an attribute DAT."
+      },
+      {
+        "label": "Values DAT",
+        "name": "values",
+        "desc": "A list of values that contain the contents of each cell when the cell is a field type."
+      },
+      {
+        "label": "Table Rows",
+        "name": "tablerows",
+        "desc": "The number of rows in the table."
+      },
+      {
+        "label": "Table Columns",
+        "name": "tablecols",
+        "desc": "The number of columns in the table."
+      },
+      {
+        "label": "Table Align",
+        "name": "tablealign",
+        "desc": "Specifies the order in which cells are arranged:\n\nLayout Horizontal Left to Right horizlr -Layout Horizontal Right to Left horizrl -Layout Vertical Top to Bottom verttb -Layout Vertical Bottom to Top vertbt -"
+      },
+      {
+        "label": "Font Size Unit",
+        "name": "fontsizeunit",
+        "desc": "Lets you choose the unit of the specified font size.\n\nPixels pixels - Specified font sizes will be interpreted as pixels.Points points - Specified font sizes will be interpreted as points (floating point sizes are permissable) where a point is 1/72th of an inch at 72ppi."
+      },
+      {
+        "label": "Info Format",
+        "name": "infoformat",
+        "desc": "Determines how the state information in a connected Info DAT is displayed.\n\nState Column statecol - The state information will be displayed in a single column with the order of the cells determined by the Table Align parameter.State Grid stategrid - The state information will be displayed in a grid mirroring the Table's layout."
+      },
+      {
+        "label": "Table Offset",
+        "name": "tableoffset",
+        "desc": "Offset the Table. This is not offsetting the Table COMP itself but the Table as it is drawn. So when selecting to Crop the Children, the Table will be potentially cut off at the borders of the Table COMP.\n\nX tableoffsetx - Offset Table horizontally.Y tableoffsety - Offset Table vertically."
+      },
+      {
+        "label": "Table Reset",
+        "name": "tablereset",
+        "desc": "Refreshes the Table COMP. This can be useful if certain definition DATs have changed."
+      }
+    ],
+    "Layout": [
+      {
+        "label": "X",
+        "name": "x",
+        "desc": "Specify the horizontal position in pixels relative to its parent."
+      },
+      {
+        "label": "Y",
+        "name": "y",
+        "desc": "Specify the vertical position in pixels relative to its parent."
+      },
+      {
+        "label": "Width",
+        "name": "w",
+        "desc": "Specify the panel's width in pixels."
+      },
+      {
+        "label": "Height",
+        "name": "h",
+        "desc": "Specify the Panel's height in pixels."
+      },
+      {
+        "label": "Fixed Aspect",
+        "name": "fixedaspect",
+        "desc": "Allows easy creation of panels with a specific aspect set in the Aspect Ratio parameter below. Only requires setting the width or height of the panel and the other dimension is calculated based on the Aspect Ratio parameter.\n\nOff off -Use Horizontal horizontal -Use Vertical vertical -"
+      },
+      {
+        "label": "Aspect Ratio",
+        "name": "aspect",
+        "desc": "Specify the ratio when using Fixed Aspect parameter above, the ratio is width/height."
+      },
+      {
+        "label": "Depth Layer",
+        "name": "layer",
+        "desc": "Specifies the order the panel components are drawn in, similar to layers in Photoshop. Higher values will be drawn over any other panel with a lower value (that is at the same level of hierarchy). If two panel components have the same Depth Layer value then they are ordered based on the operator's name."
+      },
+      {
+        "label": "Horizontal Mode",
+        "name": "hmode",
+        "desc": "Select one of 3 modes to determine the horizontal width of the panel.\n\nFixed Width fixed - Uses the Width parameter above to set this panel's width in pixels.Fill fill - The width of this panel will match (fill) the width of the parent panel.Anchors anchors - The width of this panel is set by the Left Anchor and Right Anchor parameters below which will maintain a relative width to the parent panel as the parent panel changes size. This allows for stretchy panels. These anchor parameters are normalized 0-1 like uv coordinates where 0 is the left edge and 1 is the right edge of the parent panel. For example, Left Anchor = 0.2 and Right Anchor = 0.8 will maintain the width proportionally to the parent panel such that the left edge is 20% (0.2) in from the left and the right edge is 20% (0.8) in from the right."
+      },
+      {
+        "label": "Left Anchor",
+        "name": "leftanchor",
+        "desc": "Position of the left anchor of the panel with respect to the parent. This value is normalized 0-1, 0 is the left edge of the parent and 1 is the right edge of the parent."
+      },
+      {
+        "label": "Left Offset",
+        "name": "leftoffset",
+        "desc": "An offset for the left anchor in pixels."
+      },
+      {
+        "label": "Right Anchor",
+        "name": "rightanchor",
+        "desc": "Position of the right anchor of the panel with respect to the parent. This value is normalized 0-1, 0 is the left edge of the parent and 1 is the right edge of the parent."
+      },
+      {
+        "label": "Right Offset",
+        "name": "rightoffset",
+        "desc": "An offset for the right anchor in pixels."
+      },
+      {
+        "label": "Horizontal Origin",
+        "name": "horigin",
+        "desc": "Sets the position of the panel's origin horizontally. The default origin (0,0) is the bottom-left corner of the panel."
+      },
+      {
+        "label": "Horizontal Fill Weight",
+        "name": "hfillweight",
+        "desc": "When multiple panels are using Horizontal Mode = Fill and being aligned by the parent either Left to Right or Right to Left, this fill weight parameter can be used to bias the fill width of the panels."
+      },
+      {
+        "label": "Vertical Mode",
+        "name": "vmode",
+        "desc": "Select one of 3 modes to determine the vertical height of the panel.\n\nFixed Height fixed - Uses the Height parameter above to set this panel's height in pixels.Fill fill - The height of this panel will match (fill) the height of the parent panel.Anchors anchors - The height of this panel is set by the Bottom Anchor and Top Anchor parameters below which will maintain a relative and proportionally height to the parent panel as the parent panel changes size. This allows for stretchy panels. These anchor parameters are normalized 0-1 like uv coordinates where 0 is the bottom edge and 1 is the top edge of the parent panel. For example, Bottom Anchor = 0.3 and Right Anchor = 0.5 will maintain the height proportionally to the parent panel such that the bottom edge is 30% (0.3) up from the bottom and the top edge is 50% (0.5) down from the top."
+      },
+      {
+        "label": "Bottom Anchor",
+        "name": "bottomanchor",
+        "desc": "Position of the bottom anchor of the panel with respect to the parent. This value is normalized 0-1, 0 is the bottom edge of the parent and 1 is the top edge of the parent."
+      },
+      {
+        "label": "Bottom Offset",
+        "name": "bottomoffset",
+        "desc": "An offset for the bottom anchor in pixels."
+      },
+      {
+        "label": "Top Anchor",
+        "name": "topanchor",
+        "desc": "Position of the top anchor of the panel with respect to the parent. This value is normalized 0-1, 0 is the bottom edge of the parent and 1 is the top edge of the parent."
+      },
+      {
+        "label": "Top Offset",
+        "name": "topoffset",
+        "desc": "An offset for the top anchor in pixels."
+      },
+      {
+        "label": "Vertical Origin",
+        "name": "vorigin",
+        "desc": "Sets the position of the panel's origin vertically. The default origin (0,0) is the bottom-left corner of the panel."
+      },
+      {
+        "label": "Vertical Fill Weight",
+        "name": "vfillweight",
+        "desc": "When multiple panels are using Vertical Mode = Fill and being aligned by the parent either Top to Bottom or Bottom to Top, this fill weight parameter can be used to bias the fill height of the panels."
+      },
+      {
+        "label": "Parent Alignment",
+        "name": "alignallow",
+        "desc": "When set to Ignore, the Panel will ignore any Align parameter settings from its parent.\n\nAllow allow - Aligns the panel based on settings in parent.Ignore ignore - Does not align the panel but respects margins.Ignore and Ignore Margins ignoremargin - Does not align the panel and disregards margins."
+      },
+      {
+        "label": "Align Order",
+        "name": "alignorder",
+        "desc": "This parameter allows you to specify the align position when its parent's Align parameter is set to something other then None or Match Network Nodes. Lower numbers are first."
+      },
+      {
+        "label": "Post Offset",
+        "name": "postoffset",
+        "desc": "Adds an offset after all other postions and alignment options have been applied to the panel.\n\nX postoffsetx -Y postoffsety -"
+      },
+      {
+        "label": "Size from Window",
+        "name": "sizefromwindow",
+        "desc": "When enabled the panel component's width and height are set by resizing its floating viewer window."
+      }
+    ],
+    "Panel": [
+      {
+        "label": "Display",
+        "name": "display",
+        "desc": "Specifies if the panel is displayed or hidden. Changing this parameter may incur some layout processing costs.  For simple cases, such as overlays it is more performant to adjust the opacity parameter instead."
+      },
+      {
+        "label": "Enable",
+        "name": "enable",
+        "desc": "Allows you to prevent all interaction with this panel."
+      },
+      {
+        "label": "Help DAT",
+        "name": "helpdat",
+        "desc": "Lets you specify the path to a Text DAT whose content will be displayed as a rollover pop-up help for the control panel."
+      },
+      {
+        "label": "Cursor",
+        "name": "cursor",
+        "desc": "Changes the cursor displayed when cursor is over the panel.\n\nNormal Select pointer -Link Select linkselect -Text Select ibeam -Precision Select cross -Busy busy -Activate activate -Invisible invisible -"
+      },
+      {
+        "label": "Multi-Touch",
+        "name": "multitouch",
+        "desc": "When enabled, this panel will process the first touch it gets in a similar manner to how it processes a mouse click, with updates to u, v, state etc.  The touch event must be initiated from the panel.  Subsequent touches are ignored.  If this panel handles multi-touch events via the Multi Touch In DAT, you may want to disable Built-in Multi-Touch so it won't interfere with script processing.\n\nUse Parent's Multi-Touch Settings mtouchparent - Use the parent's Multi-Touch setting. This defaults to enabled in the root component.Use Built-in Multi-Touch mtouchyes - Enable use of first touch as mouse.Do Not Use Built-in Multi-Touch mtouchno - Disable use of first touch as mouse."
+      },
+      {
+        "label": "Constrain Cursor",
+        "name": "constraincursor",
+        "desc": "Constrains the cursor to this panel, keeping it inside once it enters."
+      },
+      {
+        "label": "Click Through",
+        "name": "clickthrough",
+        "desc": "When enabled all mouse clicks are ignored by this Panel Component."
+      },
+      {
+        "label": "Use Mouse Wheel",
+        "name": "mousewheel",
+        "desc": "Turn on to capture events when the mouse wheel is used over the panel."
+      },
+      {
+        "label": "Mouse UV Buttons",
+        "name": "uvbuttons",
+        "desc": "Allows you to specify which mouse buttons update the uv Panel Values.\n\nLeft uvbuttonsleft -Middle uvbuttonsmiddle -Right uvbuttonsright -"
+      },
+      {
+        "label": "Relative UV",
+        "name": "mouserel",
+        "desc": "When enabled the uv Panel Values will reflect relative mouse movement."
+      },
+      {
+        "label": "Drag Edges to Resize",
+        "name": "resize",
+        "desc": "Four checkboxes allow you to enable resizing a panel by grabbing the corresponding edge or corner: Resize Left, Right, Bottom, Top.\n\nL resizel -R resizer -B resizeb -T resizet -"
+      },
+      {
+        "label": "W Range",
+        "name": "resizew",
+        "desc": "Limits the left-right (width) resizing range.\n\nresizewmin -resizewmax -"
+      },
+      {
+        "label": "H Range",
+        "name": "resizeh",
+        "desc": "Limits the bottom-top (height) resizing range.\n\nresizehmin -resizehmax -"
+      },
+      {
+        "label": "Drag to Reposition",
+        "name": "reposition",
+        "desc": "Enables repositioning of the panel or window by dragging with the mouse.\n\nOff off -Window window -Component component -"
+      },
+      {
+        "label": "Component",
+        "name": "repocomp",
+        "desc": "Enabled by choosing the Component option from the Reposition parameter. Specify the path to the panel component you would like to reposition by mouse."
+      },
+      {
+        "label": "X Range",
+        "name": "repositionx",
+        "desc": "Enabled by choosing the Component option from the Reposition parameter.  Sets the maximum range for  repositioning the panel component horizontally.\n\nrepositionxmin -repositionxmax -"
+      },
+      {
+        "label": "Y Range",
+        "name": "repositiony",
+        "desc": "Enabled by choosing the Component option from the Reposition parameter.  Sets the maximum range for repositioning the panel component vertically.\n\nrepositionymin -repositionymax -"
+      },
+      {
+        "label": "Anchor Drag",
+        "name": "anchordrag",
+        "desc": "When Drag To Reposition parameter is set to Component, and the panel's Horizontal Mode and/or Vertical Mode is set to Anchors, this menu determines whether drag-to-reposition actions change Anchor values or Offset values.\n\nAnchors anchors - Drag-to-reposition actions change Anchor parameter valuesOffsets offsets - Drag-to-reposition actions change Offset parameter values"
+      },
+      {
+        "label": "Scroll Overlay",
+        "name": "scrolloverlay",
+        "desc": "Controls whether the panel is affected by scrollbar position. This allows the creation of panel overlays that aren't affected by the panel's scrollbars.\n\nOff off - Scrollbar affects panel normally.Ignore ignore - Panel will not move when scrollbar is moved. Panel depth is determined by Depth Layer parameter normally.Ignore and Draw Over ignoreover - Panel will not move when scrollbar is moved. Panel is drawn over scrollbars and sibling panels."
+      }
+    ],
+    "Look": [
+      {
+        "label": "Background Color",
+        "name": "bgcolor",
+        "desc": "RGB values for the background. (default: black (0,0,0))\n\nRed bgcolorr -Green bgcolorg -Blue bgcolorb -"
+      },
+      {
+        "label": "Background Alpha",
+        "name": "bgalpha",
+        "desc": "Set the alpha value for the background."
+      },
+      {
+        "label": "Background TOP",
+        "name": "top",
+        "desc": "Allows you to specify a TOP as the background for the panel."
+      },
+      {
+        "label": "TOP Fill",
+        "name": "topfill",
+        "desc": "This menu specifies the way the Background TOP will fill the panel's background.\n\nStretch off -Fill Width horizontal -Fill Height vertical -Fill Best best -Native Resolution native -Fill Outside outside -"
+      },
+      {
+        "label": "TOP Smoothness",
+        "name": "topsmoothness",
+        "desc": "This menu controls background TOP's viewer smoothness settings. In previous builds of TouchDesigner, this was always 'Mipmap Pixels', so old files will load with this setting whereas the default for new Panel COMP's is 'Interpolate Pixels'.\n\nNearest Pixel nearest - Uses nearest pixel or accurate image representation. Images will look jaggy when viewing at any zoom level other than Native Resolution.Interpolate Pixels linear - Uses linear filtering between pixels. Use this to get TOP images in viewers to look good at various zoom levels, especially useful when using any Fill Viewer setting other than Native Resolution.Mipmap Pixels mipmap - Uses mipmap filtering when scaling images. This can be used to reduce artifacts and sparkling in moving/scaling images that have lots of detail. When the input is 32-bit float format, only nearest filtering will be used (regardless of what is selected)."
+      },
+      {
+        "label": "Border A",
+        "name": "bordera",
+        "desc": "RGB values for border A color.\n\nRed borderar -Green borderag -Blue borderab -"
+      },
+      {
+        "label": "Border A Alpha",
+        "name": "borderaalpha",
+        "desc": "Alpha value for border A color."
+      },
+      {
+        "label": "Border B",
+        "name": "borderb",
+        "desc": "RGBA values for border B color.\n\nRed borderbr -Green borderbg -Blue borderbb -"
+      },
+      {
+        "label": "Border B Alpha",
+        "name": "borderbalpha",
+        "desc": "Alpha value for border B color."
+      },
+      {
+        "label": "Left Border",
+        "name": "leftborder",
+        "desc": "What color the 2 left-most pixels are. Options are 0 (no change), Border A (uses color defined in Border A), or Border B (uses color defined in Border B)."
+      },
+      {
+        "label": "Left Border Inside",
+        "name": "leftborderi",
+        "desc": "Same as above parameter but used for an inside border."
+      },
+      {
+        "label": "Right Border",
+        "name": "rightborder",
+        "desc": "What color the 2 right-most pixels are. Options are 0 (no change), Border A (uses color defined in Border A), or Border B (uses color defined in Border B)."
+      },
+      {
+        "label": "Right Border Inside",
+        "name": "rightborderi",
+        "desc": "Same as above parameter but used for an inside border."
+      },
+      {
+        "label": "Bottom Border",
+        "name": "bottomborder",
+        "desc": "What color the 2 bottom-most pixels are. Options are 0 (no change), Border A (uses color defined in Border A), or Border B (uses color defined in Border B)."
+      },
+      {
+        "label": "Bottom Border Inside",
+        "name": "bottomborderi",
+        "desc": "Same as above parameter but used for an inside border."
+      },
+      {
+        "label": "Top Border",
+        "name": "topborder",
+        "desc": "What color the 2 top-most pixels are. Options are 0 (no change), Border A (uses color defined in Border A), or Border B (uses color defined in Border B)."
+      },
+      {
+        "label": "Top Border Inside",
+        "name": "topborderi",
+        "desc": "Same as above parameter but used for an inside border."
+      },
+      {
+        "label": "Border Over Children",
+        "name": "borderover",
+        "desc": "Draws the panel's borders on top of all children panels."
+      },
+      {
+        "label": "Disable Color",
+        "name": "dodisablecolor",
+        "desc": "Enable the use of a unique disable color below when the panel's Enable = Off."
+      },
+      {
+        "label": "Disable Color",
+        "name": "disablecolor",
+        "desc": "RGB values for the disable color. (default: black (0,0,0))\n\nRed disablecolorr -Green disablecolorg -Blue disablecolorb -"
+      },
+      {
+        "label": "Disable Alpha",
+        "name": "disablealpha",
+        "desc": "Set the alpha value for the disable color."
+      },
+      {
+        "label": "Multiply RGB by Alpha",
+        "name": "multrgb",
+        "desc": "Multiplies the RGB channels by the alpha channel."
+      },
+      {
+        "label": "Composite",
+        "name": "composite",
+        "desc": "Selects how the panel is composited with its siblings panels. See the Composite TOP for a description of the various composite methods.\n\nOver over -Under under -Inside inside -Outside outside -Add add -Subtract subtract -Multiply multiply -"
+      },
+      {
+        "label": "Opacity",
+        "name": "opacity",
+        "desc": "Allows you to control the transparency of the panel."
+      }
+    ],
+    "Children": [
+      {
+        "label": "Align",
+        "name": "align",
+        "desc": "This menu allows you to specify how the children inside the Panel Component will be laid out. The options Layout Grid Rows,  Layout Grid Columns and Match Network Nodes will scale the Panel Component's children to fit the Component. They use the Align Order of each of the children to determine the ordering of the children.\n\nNone none -Left to Right horizlr -Right to Left horizrl -Top to Bottom verttb -Bottom to Top vertbt -Grid Rows gridrows -Grid Columns gridcols -Match Network Nodes nodes -"
+      },
+      {
+        "label": "Spacing",
+        "name": "spacing",
+        "desc": "This is enabled by choosing any Align option other than None or Match Network Nodes. It defines the space between the children when they are being aligned."
+      },
+      {
+        "label": "Max per Line",
+        "name": "alignmax",
+        "desc": "This is enabled by choosing any Align option other than None, Layout Grid Horizontal, Layout Grid Vertical, or Match Network Nodes, and defines the maximum number of children placed in one row or column."
+      },
+      {
+        "label": "Margin",
+        "name": "margin",
+        "desc": "The four fields allow you to specify the space that surrounds the Panel Component. The margin is the space between the Panel Component's border and the outer edge. \t\nThe Margin is defined in absolute pixels and does not stretch with the window, as a result margin is not reflected in the node's panel viewer but only when the parent is drawn in a floating window.\n\n\nL marginl -R marginr -B marginb -T margint -"
+      },
+      {
+        "label": "Justify Mathod",
+        "name": "justifymethod",
+        "desc": "This menu specifies if the panel's children are being justified as a group or individually using the Jusitfy Horizontal / Vertical parameters below.\n\nindividual individual - Align all children individually, separately from each other.Group group - Align all children as a group. First group all children into a bounding box, then align that box."
+      },
+      {
+        "label": "Justify Horizontal",
+        "name": "justifyh",
+        "desc": "This menu specifies if the panel's children are being justified horizontally.\n\nOff off -Left left -Center center -Right right -"
+      },
+      {
+        "label": "Justify Vertical",
+        "name": "justifyv",
+        "desc": "This menu specifies if the panel's children are being justified vertically.\n\nOff off -Top top -Center center -Bottom bottom -"
+      },
+      {
+        "label": "Fit",
+        "name": "fit",
+        "desc": "This menu allows you to scale the panel's children. It overrides the Justify Horizontal and Justify Vertical parameters.\n\nOff off -Fit Width horizontal -Fit Height vertical -Fit Best best -"
+      },
+      {
+        "label": "Scale",
+        "name": "scale",
+        "desc": "Allows you to uniformly scale the Panel's children.\n\nX scalex -Y scaley -"
+      },
+      {
+        "label": "Offset",
+        "name": "offset",
+        "desc": "Allows you to offset the Panel's children. This parameter is overwritten by the Align, Justify Horizontal, and Justify Vertical parameters above.\n\nX offsetx -Y offsety -"
+      },
+      {
+        "label": "Crop",
+        "name": "crop",
+        "desc": "This menu determines if any children panels which are positioned partially or completely outside the panel component's dimensions get cropped.\n\nOff (Use Parent) off -On on -Never never -"
+      },
+      {
+        "label": "Horizontal Scrollbar",
+        "name": "phscrollbar",
+        "desc": "Setting for horizontal scrollbar on this panel.\n\nOff off - No scrollbar.On on - Always include scrollbar.Automatic auto - Include scrollbar only when child width is greater than this panel's width."
+      },
+      {
+        "label": "Vertical Scrollbar",
+        "name": "pvscrollbar",
+        "desc": "Setting for vertical scrollbar on this panel.\n\nOff off - No scrollbar.On on - Always include scrollbar.Automatic auto - Include scrollbar only when child height is greater than this panel's height."
+      },
+      {
+        "label": "Thickness",
+        "name": "scrollbarthickness",
+        "desc": "Set the thickness of the scrollbars in pixels."
+      }
+    ],
+    "Drag/Drop": [
+      {
+        "label": "When Dragging This",
+        "name": "drag",
+        "desc": "Specify if this Panel Component can be dragged.\n\nUse Parent's Drag Settings dragparent - Follow the parent Panel Components Drag setting.Legacy Drag System legacy - Allow Dragging for this Panel Component. Use the Paramters Drag Script, Drop Destination Script and Dropped Operator to control the behaviour. 'Use Drag/Drop Callbacks' is a more powerful updated workflow.Do Not Allow Drag dragno - Disallows Dragging for this Panel Component.Use Drag/Drop Callbacks usecallbacks - Specify the behavior exactly with custom scripts specified below."
+      },
+      {
+        "label": "Drag Script",
+        "name": "dragscript",
+        "desc": "Specify a script that will be executed when starting to drag a Panel Component. Please refer to the Drag Script section of the Drag and Drop page."
+      },
+      {
+        "label": "Drop Types",
+        "name": "droptypescript",
+        "desc": "If a drop destination script is specified, you can also add a DAT table with a list of return types that the drop destination script will provide. Return types can be one of the op types (COMP,TOP,CHOP,SOP,MAT,DAT), channel, or supported filetypes. Please refer to the Drop Types section of the Drag and Drop page."
+      },
+      {
+        "label": "Drop Destination Script",
+        "name": "dropdestscript",
+        "desc": "Specify a script that will be executed when the dragged Panel Component is dropped. A temporary network is created and the component (or the alternative operator specified in Dropped Component) is copied to this network. You can add or modify operators in this network. Please refer to the Drop Destination Script section of the Drag and Drop page."
+      },
+      {
+        "label": "Dropped Operator",
+        "name": "paneldragop",
+        "desc": "The Dropped Component parameter is the easiest way to specify an alternative operator to drop. Note that this alternative operator must exist, otherwise the component itself will be dropped. The alternative is only used when dropping onto a network or control panel. Text pasted via dragging and dropping, or files saved via dropping onto the desktop, will still use the original."
+      },
+      {
+        "label": "On Dropping Into",
+        "name": "drop",
+        "desc": "Specify if this Panel Component accepts items that are dropped onto it.\n\nUse Parent's Drop Settings dropparent - Follow the parent Panel Components Drop setting.Legacy Drop System legacy - Allow Dropping onto this Panel Component. Use the Paramter Drop Script to control the behaviour. 'Use Drag/Drop Callbacks' is a more powerful updated workflow.Do Not Allow Drop dropno - Disallows Dropping onto this Panel Component.Use Drag/Drop Callbacks usecallbacks - Specify the behavior exactly with custom scripts specified below.Fill Custom Parameter fillparm - Avoid any scripting and just fill in the custom parameter with the path to the dropped node."
+      },
+      {
+        "label": "Built-In Drop Options",
+        "name": "builtindrop",
+        "desc": "Normally, when dropping over a node, if the viewer is not active, built-in drop options are provided, otherwise custom defined drop options are provided.  When this option is off, custom defined drop options are used exclusively in both cases."
+      },
+      {
+        "label": "Drop Script",
+        "name": "dropscript",
+        "desc": "A component's Drop Script is run when you drop another component or an external file into that component. Please refer to the Drop Scripts - Text section of the Drag and Drop page.\nAlternatively specify a Table DAT in the drop script field. TouchDesigner will automatically look for 2 columns in the table. The first column should indicate the data type and the second should indicate the Text DAT that holds the script to process that data type. Please refer to the Drop Script - Tables section of the Drag and Drop page."
+      },
+      {
+        "label": "Drop Parameter",
+        "name": "dropparm",
+        "desc": "When 'On Dropping Into' is set to Fill Custom Parameter this specifies which parameter to fill. This option together with turning off 'Built-In Drop Options' allows quickly dropping any node onto this viewer and filling a custom parameter with that dropped path."
+      },
+      {
+        "label": "Drag/Drop Callbacks",
+        "name": "dragdropcallbacks",
+        "desc": "Specify which DAT holds the custom drag/drop scripts.  If blank, press 'Add' to create a DAT with default scripts."
+      }
+    ],
+    "Extensions": [
+      {
+        "label": "Re-Init Extensions",
+        "name": "reinitextensions",
+        "desc": "Recompile all extension objects. Normally extension objects are compiled only when they are referenced and their definitions have changed."
+      },
+      {
+        "label": "Init Extensions On Start",
+        "name": "initextonstart",
+        "desc": "Perform a Re-Init automatically when TouchDEsigner Starts"
+      },
+      {
+        "label": "Extension",
+        "name": "ext",
+        "desc": "Sequence of info for creating extensions on this component"
+      },
+      {
+        "label": "Object",
+        "name": "ext0object",
+        "desc": "A number of class instances that can be attached to the component."
+      },
+      {
+        "label": "Name",
+        "name": "ext0name",
+        "desc": "Optional name to search by, instead of the instance class name."
+      },
+      {
+        "label": "Promote",
+        "name": "ext0promote",
+        "desc": "Controls whether or not the extensions are visible directly at the component level, or must be accessed through the .ext member.  Example:  n.Somefunction vs n.ext.Somefunction"
+      }
+    ],
+    "Common": [
+      {
+        "label": "Parent Shortcut",
+        "name": "parentshortcut",
+        "desc": "Specifies a name you can use anywhere inside the component as the path to that component. See Parent Shortcut."
+      },
+      {
+        "label": "Global OP Shortcut",
+        "name": "opshortcut",
+        "desc": "Specifies a name you can use anywhere at all as the path to that component. See Global OP Shortcut."
+      },
+      {
+        "label": "Internal OP",
+        "name": "iop",
+        "desc": "Sequence header for internal operators.\n\nShortcut iop0shortcut - Specifies a name you can use anywhere inside the component as a path to \"Internal OP\" below. See Internal Operators.\n\n\n\nOP iop0op - The path to the Internal OP inside this component. See Internal Operators."
+      },
+      {
+        "label": "Node View",
+        "name": "nodeview",
+        "desc": "Determines what is displayed in the node viewer, also known as the Node Viewer. Some options will not be available depending on the Component type (Object Component, Panel Component, Misc.)\n\nDefault Viewer default - Displays the default viewer for the component type, a 3D Viewer for Object COMPS and a Control Panel Viewer for Panel COMPs.Operator Viewer opviewer - Displays the node viewer from any operator specified in the Operator Viewer parameter below."
+      },
+      {
+        "label": "Operator Viewer",
+        "name": "opviewer",
+        "desc": "Select which operator's node viewer to use when the Node View parameter above is set to Operator Viewer."
+      },
+      {
+        "label": "Keep in Memory",
+        "name": "keepmemory",
+        "desc": ""
+      },
+      {
+        "label": "Enable Cloning",
+        "name": "enablecloning",
+        "desc": "Control if the OP should be actively cloneing. Turning this off causes this node to stop cloning it's 'Clone Master'."
+      },
+      {
+        "label": "Enable Cloning Pulse",
+        "name": "enablecloningpulse",
+        "desc": "Instantaneously clone the contents."
+      },
+      {
+        "label": "Clone Master",
+        "name": "clone",
+        "desc": "Path to a component used as the Master Clone."
+      },
+      {
+        "label": "Load on Demand",
+        "name": "loadondemand",
+        "desc": "Loads the component into memory only when required. Good to use for components that are not always used in the project."
+      },
+      {
+        "label": "Enable External .tox",
+        "name": "enableexternaltox",
+        "desc": "When on (default), the external .tox file will be loaded when the .toe starts and the contents of the COMP will match that of the external .tox. This can be turned off to avoid loading from the referenced external .tox on startup if desired (the contents of the COMP are instead loaded from the .toe file). Useful if you wish to have a COMP reference an external .tox but not always load from it unless you specifically push the Re-Init Network parameter button."
+      },
+      {
+        "label": "Enable External .tox Pulse",
+        "name": "enableexternaltoxpulse",
+        "desc": "This button will re-load from the external .tox file (if present)."
+      },
+      {
+        "label": "External .tox Path",
+        "name": "externaltox",
+        "desc": "Path to a .tox file on disk which will source the component's contents upon start of a .toe. This allows for components to contain networks that can be updated independently. If the .tox file can not be found, whatever the .toe file was saved with will be loaded."
+      },
+      {
+        "label": "Reload Custom Parameters",
+        "name": "reloadcustom",
+        "desc": "When this checkbox is enabled, the values of the component's Custom Parameters are reloaded when the .tox is reloaded. This only affects top-level parameters on the component, all parameters on nodes inside the component are always reloaded with the .tox."
+      },
+      {
+        "label": "Reload Built-In Parameters",
+        "name": "reloadbuiltin",
+        "desc": "When this checkbox is enabled, the values of the component's built-in parameters are reloaded when the .tox is reloaded. This only affects top-level parameters on the component, all parameters on nodes inside the component are always reloaded with the .tox."
+      },
+      {
+        "label": "Save Backup of External",
+        "name": "savebackup",
+        "desc": "When this checkbox is enabled, a backup copy of the component specified by the External .tox parameter is saved in the .toe file.  This backup copy will be used if the External .tox can not be found. This may happen if the .tox was renamed, deleted, or the .toe file is running on another computer that is missing component media."
+      },
+      {
+        "label": "Sub-Component to Load",
+        "name": "subcompname",
+        "desc": "When loading from an External .tox file, this option allows you to reach into the .tox and pull out a COMP and make that the top-level COMP, ignoring everything else in the file (except for the contents of that COMP). For example if a .tox file named project1.tox contains project1/geo1, putting geo1 as the Sub-Component to Load, will result in geo1 being loaded in place of the current COMP. If this parameter is blank, it just loads the .tox file normally using the top level COMP in the file."
+      },
+      {
+        "label": "Relative File Path Behavior",
+        "name": "relpath",
+        "desc": "Set whether the child file paths within this COMP are relative to the .toe itself or the .tox, or inherit from parent.\n\nUse Parent's Behavior inherit - Inherit setting from parent.Relative to Project File (.toe) project - The path, when specified as a relative path, will be relative to the .toe file.Relative to External COMP File (.tox) externaltox - The path, when specified as a relative path, will be relative to the .tox file. When no external COMP file is specified, or when Enable External .tox is not toggled on, this doesn't have any impact."
+      },
+      {
+        "label": "Parameter Color Space",
+        "name": "parmcolorspace",
+        "desc": "Controls how all color parameters on this node are interpreted. The color values as treated as being in the selected color space, and are converted to the Working Color Space before they are used as part of the node's operation. Note that this does not change the color space of the node itself, as that is always in the Working Color Space.\n\nsRGB srgb - sRGB color space, with sRGB transfer function. Considered an SDR color space with respect to Reference White.\nsRGB - Linear srgblinear - sRGB color space, with linear transfer function. Considered an SDR color space with respect to Reference White.\nRec.601 (NTSC) rec601ntsc - Rec.601 with NTSC primaries color space, with Rec.601 transfer function. Considered an SDR color space with respect to Reference White.\nRec.709 rec709 - Rec.709 color space, with Rec.709 (same as Rec.2020) transfer function. Considered an SDR color space with respect to Reference White.\nRec.2020 rec2020 - Rec.2020 color space, with Rec.2020 (same as Rec.709) transfer function. Considered an HDR color space with respect to Reference White.\nDCI-P3 dcip3 - DCI-P3 color space, with D65 white point and 2.6 gamma transfer function. Considered an HDR color space with respect to Reference White.\nDCI-P3 (D60) dcip3d60 - DCI-P3 \"D60 sim\" color space, with D60 white point, and 2.6 gamma transfer function. Considered an HDR color space with respect to Reference White.\nDisplay-P3 (D65) displayp3d65 - Display-P3 color space, with D65 white point, and sRGB gamma transfer function. Considered an HDR color space with respect to Reference White.\nACES2065-1 aces2065-1 - ACES 2065-1 (also known as ACES AP0) color space, with a linear gamma transfer function. Considered an HDR color space with respect to Reference White.\nACEScg acescg - ACEScg (also known as ACES AP1) color space, with a linear gamma transfer function. Considered an HDR color space with respect to Reference White.\nPassthrough passthrough - When selected, the color values will be used as-is in the operation, without any modification or attempt to convert them into the Working Color Space."
+      },
+      {
+        "label": "Parameter Reference White",
+        "name": "parmreferencewhite",
+        "desc": "When converting a parameter color value to the Working Color Space, this controls how it should be treated with respect to Reference White. If the Working Color Space is the same Reference White, then no adjustment is done. If they are different, then the Reference White level (brightness) of this color will be adjusted to the range expected by the Working Color Space. For example if the project is set to have a SDR Reference White of 120 nits, and the HDR Reference White is 80 nits, then a color of (1, 1, 1), which is 120 nits in the SDR color space, will be converted to be (1.5, 1.5, 1.5), which is 120 nits still in the HDR Working Color Space.\n\nDefault For Color Space default - Will use either the SDR or the HDR Reference White, based on the color space selected.\nUse Parent Panel useparent - Will use the Reference White that the parent panel has selected. If the top-level panel also has 'Use Parent' selected, then 'UI Reference White' will be used.\nStandard (SDR) sdr - Will treat the Parameter Color Space as SDR for it's reference white value.\nHigh (HDR) hdr - Will treat the Parameter Color Space as HDR for it's reference white value.\nUI ui - Will treat the Parameter Color Space as UI for it's reference white value. This uses the 'UI Reference White Nits' value for it's brightness."
+      },
+      {
+        "label": "Parameter Color Space",
+        "name": "parmcolorspace",
+        "desc": "Controls how all color parameters on this node are interpreted. The color values as treated as being in the selected color space, and are converted to the Working Color Space before they are used as part of the node's operation. Note that this does not change the color space of the node itself, as that is always in the Working Color Space.\n\nsRGB srgb - sRGB color space, with sRGB transfer function. Considered an SDR color space with respect to Reference White.\nsRGB - Linear srgblinear - sRGB color space, with linear transfer function. Considered an SDR color space with respect to Reference White.\nRec.601 (NTSC) rec601ntsc - Rec.601 with NTSC primaries color space, with Rec.601 transfer function. Considered an SDR color space with respect to Reference White.\nRec.709 rec709 - Rec.709 color space, with Rec.709 (same as Rec.2020) transfer function. Considered an SDR color space with respect to Reference White.\nRec.2020 rec2020 - Rec.2020 color space, with Rec.2020 (same as Rec.709) transfer function. Considered an HDR color space with respect to Reference White.\nDCI-P3 dcip3 - DCI-P3 color space, with D65 white point and 2.6 gamma transfer function. Considered an HDR color space with respect to Reference White.\nDCI-P3 (D60) dcip3d60 - DCI-P3 \"D60 sim\" color space, with D60 white point, and 2.6 gamma transfer function. Considered an HDR color space with respect to Reference White.\nDisplay-P3 (D65) displayp3d65 - Display-P3 color space, with D65 white point, and sRGB gamma transfer function. Considered an HDR color space with respect to Reference White.\nACES2065-1 aces2065-1 - ACES 2065-1 (also known as ACES AP0) color space, with a linear gamma transfer function. Considered an HDR color space with respect to Reference White.\nACEScg acescg - ACEScg (also known as ACES AP1) color space, with a linear gamma transfer function. Considered an HDR color space with respect to Reference White.\nPassthrough passthrough - When selected, the color values will be used as-is in the operation, without any modification or attempt to convert them into the Working Color Space."
+      },
+      {
+        "label": "Parameter Reference White",
+        "name": "parmreferencewhite",
+        "desc": "When converting a parameter color value to the Working Color Space, this controls how it should be treated with respect to Reference White. If the Working Color Space is the same Reference White, then no adjustment is done. If they are different, then the Reference White level (brightness) of this color will be adjusted to the range expected by the Working Color Space. For example if the project is set to have a SDR Reference White of 120 nits, and the HDR Reference White is 80 nits, then a color of (1, 1, 1), which is 120 nits in the SDR color space, will be converted to be (1.5, 1.5, 1.5), which is 120 nits still in the HDR Working Color Space.\n\nDefault For Color Space default - Will use either the SDR or the HDR Reference White, based on the color space selected.\nUse Parent Panel useparent - Will use the Reference White that the parent panel has selected. If the top-level panel also has 'Use Parent' selected, then 'UI Reference White' will be used.\nStandard (SDR) sdr - Will treat the Parameter Color Space as SDR for it's reference white value.\nHigh (HDR) hdr - Will treat the Parameter Color Space as HDR for it's reference white value.\nUI ui - Will treat the Parameter Color Space as UI for it's reference white value. This uses the 'UI Reference White Nits' value for it's brightness."
+      },
+      {
+        "label": "Parameter Color Space",
+        "name": "parmcolorspace",
+        "desc": "Controls how all color parameters on this node are interpreted. The color values as treated as being in the selected color space, and are converted to the Working Color Space before they are used as part of the node's operation. Note that this does not change the color space of the node itself, as that is always in the Working Color Space.\n\nsRGB srgb - sRGB color space, with sRGB transfer function. Considered an SDR color space with respect to Reference White.\nsRGB - Linear srgblinear - sRGB color space, with linear transfer function. Considered an SDR color space with respect to Reference White.\nRec.601 (NTSC) rec601ntsc - Rec.601 with NTSC primaries color space, with Rec.601 transfer function. Considered an SDR color space with respect to Reference White.\nRec.709 rec709 - Rec.709 color space, with Rec.709 (same as Rec.2020) transfer function. Considered an SDR color space with respect to Reference White.\nRec.2020 rec2020 - Rec.2020 color space, with Rec.2020 (same as Rec.709) transfer function. Considered an HDR color space with respect to Reference White.\nDCI-P3 dcip3 - DCI-P3 color space, with D65 white point and 2.6 gamma transfer function. Considered an HDR color space with respect to Reference White.\nDCI-P3 (D60) dcip3d60 - DCI-P3 \"D60 sim\" color space, with D60 white point, and 2.6 gamma transfer function. Considered an HDR color space with respect to Reference White.\nDisplay-P3 (D65) displayp3d65 - Display-P3 color space, with D65 white point, and sRGB gamma transfer function. Considered an HDR color space with respect to Reference White.\nACES2065-1 aces2065-1 - ACES 2065-1 (also known as ACES AP0) color space, with a linear gamma transfer function. Considered an HDR color space with respect to Reference White.\nACEScg acescg - ACEScg (also known as ACES AP1) color space, with a linear gamma transfer function. Considered an HDR color space with respect to Reference White.\nPassthrough passthrough - When selected, the color values will be used as-is in the operation, without any modification or attempt to convert them into the Working Color Space."
+      },
+      {
+        "label": "Parameter Reference White",
+        "name": "parmreferencewhite",
+        "desc": "When converting a parameter color value to the Working Color Space, this controls how it should be treated with respect to Reference White. If the Working Color Space is the same Reference White, then no adjustment is done. If they are different, then the Reference White level (brightness) of this color will be adjusted to the range expected by the Working Color Space. For example if the project is set to have a SDR Reference White of 120 nits, and the HDR Reference White is 80 nits, then a color of (1, 1, 1), which is 120 nits in the SDR color space, will be converted to be (1.5, 1.5, 1.5), which is 120 nits still in the HDR Working Color Space.\n\nDefault For Color Space default - Will use either the SDR or the HDR Reference White, based on the color space selected.\nUse Parent Panel useparent - Will use the Reference White that the parent panel has selected. If the top-level panel also has 'Use Parent' selected, then 'UI Reference White' will be used.\nStandard (SDR) sdr - Will treat the Parameter Color Space as SDR for it's reference white value.\nHigh (HDR) hdr - Will treat the Parameter Color Space as HDR for it's reference white value.\nUI ui - Will treat the Parameter Color Space as UI for it's reference white value. This uses the 'UI Reference White Nits' value for it's brightness."
+      },
+      {
+        "label": "Parameter Color Space",
+        "name": "parmcolorspace",
+        "desc": "Controls how all color parameters on this node are interpreted. The color values as treated as being in the selected color space, and are converted to the Working Color Space before they are used as part of the node's operation. Note that this does not change the color space of the node itself, as that is always in the Working Color Space.\n\nsRGB srgb - sRGB color space, with sRGB transfer function. Considered an SDR color space with respect to Reference White.\nsRGB - Linear srgblinear - sRGB color space, with linear transfer function. Considered an SDR color space with respect to Reference White.\nRec.601 (NTSC) rec601ntsc - Rec.601 with NTSC primaries color space, with Rec.601 transfer function. Considered an SDR color space with respect to Reference White.\nRec.709 rec709 - Rec.709 color space, with Rec.709 (same as Rec.2020) transfer function. Considered an SDR color space with respect to Reference White.\nRec.2020 rec2020 - Rec.2020 color space, with Rec.2020 (same as Rec.709) transfer function. Considered an HDR color space with respect to Reference White.\nDCI-P3 dcip3 - DCI-P3 color space, with D65 white point and 2.6 gamma transfer function. Considered an HDR color space with respect to Reference White.\nDCI-P3 (D60) dcip3d60 - DCI-P3 \"D60 sim\" color space, with D60 white point, and 2.6 gamma transfer function. Considered an HDR color space with respect to Reference White.\nDisplay-P3 (D65) displayp3d65 - Display-P3 color space, with D65 white point, and sRGB gamma transfer function. Considered an HDR color space with respect to Reference White.\nACES2065-1 aces2065-1 - ACES 2065-1 (also known as ACES AP0) color space, with a linear gamma transfer function. Considered an HDR color space with respect to Reference White.\nACEScg acescg - ACEScg (also known as ACES AP1) color space, with a linear gamma transfer function. Considered an HDR color space with respect to Reference White.\nPassthrough passthrough - When selected, the color values will be used as-is in the operation, without any modification or attempt to convert them into the Working Color Space."
+      },
+      {
+        "label": "Parameter Reference White",
+        "name": "parmreferencewhite",
+        "desc": "When converting a parameter color value to the Working Color Space, this controls how it should be treated with respect to Reference White. If the Working Color Space is the same Reference White, then no adjustment is done. If they are different, then the Reference White level (brightness) of this color will be adjusted to the range expected by the Working Color Space. For example if the project is set to have a SDR Reference White of 120 nits, and the HDR Reference White is 80 nits, then a color of (1, 1, 1), which is 120 nits in the SDR color space, will be converted to be (1.5, 1.5, 1.5), which is 120 nits still in the HDR Working Color Space.\n\nDefault For Color Space default - Will use either the SDR or the HDR Reference White, based on the color space selected.\nUse Parent Panel useparent - Will use the Reference White that the parent panel has selected. If the top-level panel also has 'Use Parent' selected, then 'UI Reference White' will be used.\nStandard (SDR) sdr - Will treat the Parameter Color Space as SDR for it's reference white value.\nHigh (HDR) hdr - Will treat the Parameter Color Space as HDR for it's reference white value.\nUI ui - Will treat the Parameter Color Space as UI for it's reference white value. This uses the 'UI Reference White Nits' value for it's brightness."
+      }
+    ]
+  }
+}

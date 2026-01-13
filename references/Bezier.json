@@ -1,0 +1,61 @@
+{
+  "name": "Bezier",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "anchors": {
+      "type": "list",
+      "desc": " Returns the list of anchor vertices.",
+      "readonly": true
+    },
+    "basis": {
+      "type": "list",
+      "desc": " Return the bezier basis as a list of float values.",
+      "readonly": true
+    },
+    "closed": {
+      "type": "bool",
+      "desc": " Get or set whether the curve is closed or open.",
+      "readonly": false
+    },
+    "order": {
+      "type": "float",
+      "desc": " Return the bezier order. The order is one more than the degree.",
+      "readonly": true
+    },
+    "segments": {
+      "type": "list",
+      "desc": " Returns a list of segments, where each segment is a list of vertices.",
+      "readonly": true
+    },
+    "tangents": {
+      "type": "list",
+      "desc": " Returns the tangents as a list of vertex pairs.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "insertAnchor": {
+      "signature": "insertAnchor(u)",
+      "desc": " inserts anchor at given position (u from 0..1) and returns anchor vertex."
+    },
+    "updateAnchor": {
+      "signature": "updateAnchor(anchorIndex, targetPosition, tangents=True)",
+      "desc": " Modify the anchor vertex to the new position. If tangents is True, modify neighboring tangent vertices as well. Returns resulting position."
+    },
+    "appendAnchor": {
+      "signature": "appendAnchor(targetPosition, preserveShape=True)",
+      "desc": " Appends a set of vertices, creating a new segment on the curve, ending with the targetPosition. Returns final anchor vertex. preserveShape - (Keyword, Optional) Specifies whether the new tangent will align with the previous segment or not."
+    },
+    "updateTangent": {
+      "signature": "updateTangent(tangentIndex, targetPosition, rotate=True, scale=True, rotateLock=True, scaleLock=True)",
+      "desc": " Modify the vertex vertex to the new position, constraining either rotation or scale. Locked controls matching tangent. Returns resulting position."
+    },
+    "deleteAnchor": {
+      "signature": "deleteAnchor(anchorIndex)",
+      "desc": " Deletes the anchor and its neighbouring tangents."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

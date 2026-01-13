@@ -1,0 +1,50 @@
+{
+  "name": "Licenses",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "disablePro": {
+      "type": "bool",
+      "desc": " When True, the application will run as though no Pro licenses are available. This can be used to test compatibility with lesser licenses. (See also: app.addNonCommercialLimit)",
+      "readonly": false
+    },
+    "dongles": {
+      "type": "list",
+      "desc": " Get the list of dongles connected to the system.",
+      "readonly": true
+    },
+    "machine": {
+      "type": "str",
+      "desc": " The computer machine name.",
+      "readonly": true
+    },
+    "systemCode": {
+      "type": "str",
+      "desc": " The unique computer system code.",
+      "readonly": true
+    },
+    "isPro": {
+      "type": "bool",
+      "desc": " When True, the application is running with a Pro license. It is recommended to use this and isNonCommerical over the type method.",
+      "readonly": true
+    },
+    "isNonCommercial": {
+      "type": "bool",
+      "desc": " When True, the application is running with a Non-Commercial license. It is recommended to use this and isPro over the type method.",
+      "readonly": true
+    },
+    "type": {
+      "type": "str",
+      "desc": " The highest ranking license type of all installed licenses, some products being 'Pro', 'Non-Commercial', 'Commercial'. See also app.product in App Class.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "install": {
+      "signature": "install(key)",
+      "desc": " Install a license with the specified key. Returns True if successful."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

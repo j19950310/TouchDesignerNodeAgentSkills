@@ -1,0 +1,32 @@
+{
+  "name": "LineSOP",
+  "inherits": "SOP",
+  "summary": "The Line SOP creates straight lines. lineSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Point A",
+        "name": "pa",
+        "desc": "These X,Y, and Z values set the position of the beginning of the line.\n\nX pax -Y pay -Z paz -"
+      },
+      {
+        "label": "Point B",
+        "name": "pb",
+        "desc": "These X,Y, and Z values set the position of the end of the line.\n\nX pbx -Y pby -Z pbz -"
+      },
+      {
+        "label": "Number of Points",
+        "name": "points",
+        "desc": "The number of points the line is made of. Minimum is 2 points."
+      },
+      {
+        "label": "Texture Coordinates",
+        "name": "texture",
+        "desc": "Texture adds (0,1) coordinates to the vertices when set to Unit. Creates a rectangle without uv attributes when set to Off.\n\nOff off -Unit unit -"
+      }
+    ]
+  }
+}

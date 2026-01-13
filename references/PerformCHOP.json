@@ -1,0 +1,174 @@
+{
+  "name": "PerformCHOP",
+  "inherits": "CHOP",
+  "summary": "The Perform CHOP outputs many channels like frames-per-second, describing the current state of the TouchDesigner process. As channels they can be manipulated into user interfaces and calculations to adjust real-time self-tuning of the process. It outputs the \"cook time\" of the prior frame that was drawn, which is a reflection of how many frames TouchDesigner cooked in the prior second. The cook Tip: Put a Trail CHOP after the Perform CHOP to watch its progress. channel, when sent to a Trail CHOP shows which frames were cooked and which were skipped, useful in optimizing your work to reach a desired frame rate. The Built-in Variables found on Dialogs -> Variables -> Built-in include more useful data on your running system. See also the Built-in Variables section of the Variables page. performCHOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Perform": [
+      {
+        "label": "Frames per Second",
+        "name": "fps",
+        "desc": "The number of frames rendered in the last second."
+      },
+      {
+        "label": "Frame Time",
+        "name": "msec",
+        "desc": "Amount of time each frame takes to cook in msec."
+      },
+      {
+        "label": "Cook",
+        "name": "cook",
+        "desc": "Is equal to 1 when a frame is cooked and equal to 0 when a frame is skipped.  It is often useful to view this channel in a Trail CHOP to see when frames are skipped (dropped)."
+      },
+      {
+        "label": "Dropped Frames",
+        "name": "droppedframes",
+        "desc": "The number of frames dropped between the last frame and the current frame."
+      },
+      {
+        "label": "Movie Read Ahead Misses",
+        "name": "mvreadahead",
+        "desc": "How many times the movie read ahead failed to maintain the number of specified Read Ahead frames."
+      },
+      {
+        "label": "GPU Mem Used (MB)",
+        "name": "gpumemused",
+        "desc": "Amount of GPU memory used (in megabytes)."
+      },
+      {
+        "label": "Total GPU Mem (MB)",
+        "name": "totalgpumem",
+        "desc": "Total amount of GPU memory available on the system (in megabytes)."
+      },
+      {
+        "label": "Total Active OPs",
+        "name": "activeops",
+        "desc": "How many OPs are actively cooking."
+      },
+      {
+        "label": "Total Deactivated OP Calls",
+        "name": "deactivatedops",
+        "desc": "Number of calls to cook a component that has its Cooking Flag turned off."
+      },
+      {
+        "label": "Total OPs",
+        "name": "totalops",
+        "desc": "Total number of OPs in the .toe file."
+      },
+      {
+        "label": "CPU Mem Used (MB)",
+        "name": "cpumemused",
+        "desc": "Amount of CPU memory used (in megabytes)."
+      },
+      {
+        "label": "Cook State",
+        "name": "cookstate",
+        "desc": "Monitors which frames actually cooked. Pass the Perform CHOP to a Trail CHOP to properly see the trail of frames that did and did not cook. (It appears as always 1 because the viewer is displaying only the current frame and not frames it missed.)"
+      },
+      {
+        "label": "Cook Realtime",
+        "name": "cookrealtime",
+        "desc": "Monitors the state of the realtime flag, determining if TouchDesigner is running in realtime mode or not."
+      },
+      {
+        "label": "Cookrate",
+        "name": "cookrate",
+        "desc": "The global target cook rate (frames per second) of the project. This is the frames per second of the root component, root.time.rate, typically 60, though due to frames taking too long to cook, the actual frames per second may be lower."
+      },
+      {
+        "label": "Time Slice Step",
+        "name": "timeslicestep",
+        "desc": "The number of frames that TouchDesigner stepped forward for the current cook. It's the length of the Time Slice in frames. It will be equal to 1 when the system is taking 1000/root.time.rate msec or less to complete one frame (16.666 msec for a rate of 60)."
+      },
+      {
+        "label": "Time Slice Milliseconds",
+        "name": "timeslicemsec",
+        "desc": "The length of the current Time Slice in milliseconds."
+      },
+      {
+        "label": "Perform Mode",
+        "name": "performmode",
+        "desc": "Monitors the state of Perform Mode."
+      },
+      {
+        "label": "Perform Window Focus",
+        "name": "performfocus",
+        "desc": "Monitors if the Perform Window currently has focus or not."
+      },
+      {
+        "label": "GPU Temperature (Slow)",
+        "name": "gputemp",
+        "desc": "Monitors the temperature of the system's GPUs, only works for NVIDIA GPUs."
+      },
+      {
+        "label": "AC Line Status",
+        "name": "aclinestatus",
+        "desc": "Indicates if the laptop's AC Charger is plugged in and active. 1 if AC line is detected, 0 otherwise."
+      },
+      {
+        "label": "Battery Charging",
+        "name": "batterycharging",
+        "desc": "Indicates if the battery is being charged. 1 if charging, 0 otherwise."
+      },
+      {
+        "label": "Battery Life",
+        "name": "batterylife",
+        "desc": "Indicated charge remaining in battery, 1 is battery full, 0 is battery empty."
+      },
+      {
+        "label": "Battery Time",
+        "name": "batterytime",
+        "desc": "Estimated time remaining in battery charge. Only works if AC Line is disconnected and battery is not being charged."
+      },
+      {
+        "label": "Active Expressions",
+        "name": "activeexpressions",
+        "desc": "The number of active python expressions found in the project."
+      },
+      {
+        "label": "Optimized Expressions",
+        "name": "optimizedexpression",
+        "desc": "The number of python expression that have been optimized, see Optimized Python Expressions."
+      },
+      {
+        "label": "Expressions Using Cache",
+        "name": "cachedexpressions",
+        "desc": "The number of python expression that have been cached, see Optimized Python Expressions."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      }
+    ]
+  }
+}

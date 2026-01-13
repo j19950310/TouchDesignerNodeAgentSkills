@@ -1,0 +1,9 @@
+{
+  "name": "PosistagenetCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

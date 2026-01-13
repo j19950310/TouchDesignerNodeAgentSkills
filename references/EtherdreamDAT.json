@@ -1,0 +1,20 @@
+{
+  "name": "EtherdreamDAT",
+  "inherits": "DAT",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [
+    {
+      "name": "onPollReply",
+      "args": "dat, device",
+      "desc": ""
+    },
+    {
+      "name": "onPollComplete",
+      "args": "dat, devices",
+      "desc": ""
+    }
+  ],
+  "parameters": {}
+}

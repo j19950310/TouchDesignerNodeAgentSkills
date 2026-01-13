@@ -1,0 +1,134 @@
+{
+  "name": "ClipCHOP",
+  "inherits": "CHOP",
+  "summary": "See Clip Blender CHOP. clipCHOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Clip": [
+      {
+        "label": "Rule DAT",
+        "name": "rdat",
+        "desc": ""
+      },
+      {
+        "label": "Callbacks DAT",
+        "name": "callbacks",
+        "desc": ""
+      },
+      {
+        "label": "Reload DATs",
+        "name": "reload",
+        "desc": ""
+      },
+      {
+        "label": "Rotate Order",
+        "name": "rord",
+        "desc": "Rx Ry Rz xyz -Rx Rz Ry xzy -Ry Rx Rz yxz -Ry Rz Rx yzx -Rz Rx Ry zxy -Rz Ry Rx zyx -"
+      },
+      {
+        "label": "Transition",
+        "name": "transtion",
+        "desc": "Blend blend -Wait Until End waitend -"
+      },
+      {
+        "label": "Blend Time",
+        "name": "blendtime",
+        "desc": ""
+      },
+      {
+        "label": "Blend Time Unit",
+        "name": "blendtimeunit",
+        "desc": ""
+      },
+      {
+        "label": "Next Clip",
+        "name": "next",
+        "desc": ""
+      },
+      {
+        "label": "Next Blend Time",
+        "name": "nblendtime",
+        "desc": ""
+      },
+      {
+        "label": "Next Blend Time Unit",
+        "name": "nblendtimeunit",
+        "desc": ""
+      },
+      {
+        "label": "Loop While Active",
+        "name": "loopactive",
+        "desc": ""
+      },
+      {
+        "label": "Loop Release Rule",
+        "name": "looprelease",
+        "desc": ""
+      },
+      {
+        "label": "Index Channel",
+        "name": "indexchannel",
+        "desc": ""
+      },
+      {
+        "label": "Position Type",
+        "name": "abspos",
+        "desc": "Override / Absolute override -Blend to End blendend -Blend to Target blendtarget -Add add -"
+      },
+      {
+        "label": "Rotation Type",
+        "name": "rottype",
+        "desc": "Same as Position same -Override / Absolute override -Blend to End blendend -Blend to Target blendtarget -Add add -"
+      },
+      {
+        "label": "Pause at End",
+        "name": "pauseend",
+        "desc": ""
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page. See Pattern Matching."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      },
+      {
+        "label": "Rename from",
+        "name": "commonrenamefrom",
+        "desc": "The channel pattern to rename. See Pattern Matching."
+      },
+      {
+        "label": "Rename to",
+        "name": "commonrenameto",
+        "desc": "The replacement pattern for the names. The default parameters do not rename the channels. See Pattern Replacement.\t\nExample:\n\nChannel Names: c[1-10:2] ambient\nRename From: c* ambient\nRename To: b[1-5] ambThis example fetches channels c1 c3 c5 c7 c9 and ambient.\t\t\t\nThey are then renamed to to b1 b2 b3 b4 b5 and amb.\t\t\t\nSee the Rename CHOP for a further description of rename patterns."
+      }
+    ]
+  }
+}

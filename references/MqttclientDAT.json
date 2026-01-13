@@ -1,0 +1,74 @@
+{
+  "name": "MqttclientDAT",
+  "inherits": "DAT",
+  "summary": "",
+  "members": {
+    "isConnected": {
+      "type": "bool",
+      "desc": " Return True if connected to a broker, and False if not.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "publish": {
+      "signature": "publish(topic, payload, qos=0, retain=False)",
+      "desc": " Publish content to a specific topic. topic - The topic to publish to. payload - The actual message to send. qos - (Keyword, Optional) The quality of service level to use. retain - (Keyword, Optional) If set to True, the message will be set as the \"last known good\"retained message for the topic.n.publish('temperature', b'23')"
+    },
+    "subscribe": {
+      "signature": "subscribe(topic, qos=0)",
+      "desc": " Subscribe to a specific topic from the broker. topic - The topic to subscribe to. Multiple topics can be subscribed to at once by providing a list. qos - (Keyword, Optional) Quality of Service for delivery: At most once (0), At least once (1) or Exactly once (2).n.subscribe('weather')"
+    },
+    "unsubscribe": {
+      "signature": "unsubscribe(topic)",
+      "desc": " Unsubscribe from a previously subscribed topic. topic - The topic to unsubscribe from. Multiple topics can be unsubscribed from at once by providing a list.n.unsubscribe('weather')"
+    }
+  },
+  "callbacks": [
+    {
+      "name": "onConnect",
+      "args": "dat",
+      "desc": ""
+    },
+    {
+      "name": "onConnectFailure",
+      "args": "dat, msg",
+      "desc": ""
+    },
+    {
+      "name": "onConnectionLost",
+      "args": "dat, msg",
+      "desc": ""
+    },
+    {
+      "name": "onSubscribe",
+      "args": "dat",
+      "desc": ""
+    },
+    {
+      "name": "onSubscribeFailure",
+      "args": "dat, msg",
+      "desc": ""
+    },
+    {
+      "name": "onUnsubscribe",
+      "args": "dat",
+      "desc": ""
+    },
+    {
+      "name": "onUnsubscribeFailure",
+      "args": "dat, msg",
+      "desc": ""
+    },
+    {
+      "name": "onPublish",
+      "args": "dat",
+      "desc": ""
+    },
+    {
+      "name": "onMessage",
+      "args": "dat, topic, payload, qos, retained, dup",
+      "desc": ""
+    }
+  ],
+  "parameters": {}
+}

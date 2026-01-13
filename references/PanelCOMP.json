@@ -1,0 +1,103 @@
+{
+  "name": "PanelCOMP",
+  "inherits": "COMP",
+  "summary": "",
+  "members": {
+    "panel": {
+      "type": "td.Panel",
+      "desc": " The Panel from which Panel Values and the PanelValue Class may be accessed. (The second form is usually sufficient.) v = op('button1').panel.u.val v = op('button1').panel.u",
+      "readonly": true
+    },
+    "panelRoot": {
+      "type": "OP",
+      "desc": " The panelCOMP at the top of the panel hierarchy.",
+      "readonly": true
+    },
+    "panelChildren": {
+      "type": "list",
+      "desc": " The children panelCOMPs of this operator.",
+      "readonly": true
+    },
+    "x": {
+      "type": "int",
+      "desc": " The panel's x coordinate, as measured in pixels.",
+      "readonly": true
+    },
+    "y": {
+      "type": "int",
+      "desc": " The panel's y coordinate, as measured in pixels.",
+      "readonly": true
+    },
+    "width": {
+      "type": "int",
+      "desc": " The panel's width, as measured in pixels.",
+      "readonly": true
+    },
+    "height": {
+      "type": "int",
+      "desc": " The panel's height, as measured in pixels.",
+      "readonly": true
+    },
+    "marginX": {
+      "type": "int",
+      "desc": " The panel's x coordinate adjusted by margins as measured in pixels.",
+      "readonly": true
+    },
+    "marginY": {
+      "type": "int",
+      "desc": " The panel's y coordinate adjusted by margins, as measured in pixels.",
+      "readonly": true
+    },
+    "marginWidth": {
+      "type": "int",
+      "desc": " The panel's width adjusted by margins, as measured in pixels.",
+      "readonly": true
+    },
+    "marginHeight": {
+      "type": "int",
+      "desc": " The panel's height adjusted by margins, as measured in pixels.",
+      "readonly": true
+    },
+    "dropReady": {
+      "type": "bool",
+      "desc": " The current state of the drop operation. True when the drop will be accepted.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "panelParent": {
+      "signature": "panelParent(n)",
+      "desc": " The nth panel parent of this operator. If n not specified, returns the panel parent. If n = 2, returns the parent of the parent, etc. If no panel parent exists at that level, None is returned. A panel parent is the panel wired to the input of this operator, or if that does not exist, the panel containing this operator. n - (Optional) n is the number of levels up to climb. When n = 1 it will return the operator's panel parent.p = me.panelParent(2) #grandfather"
+    },
+    "interactMouse": {
+      "signature": "interactMouse(u, v, leftClick=0, middleClick=0, rightClick=0, left=False, middle=False, right=False, wheel=0, pixels=False, Screen=False, quiet=True)",
+      "desc": " Simulates virtual mouse clicks, rollovers, moves and drags on a panel. It will also update the panel values: inside, insideu, insidev, state, u and v, in panels all the way up to the parent panel. The first (primary) mouse down/touch on a panel takes precedence over subsequent mouse downs and touches, and overrides any hovers. The primary state on a panel is global as each panel can only have one interaction updating its state. u - The first coordinate for the click to occur at. v - The second coordinate for the click to occur at. leftClick, middleClick, rightClick - (Keyword, Optional) Use to specify the number of times a button is clicked on left, middle, right - (Keyword, Optional) Use to specify if the button is being pressed. When set to False it simulates a mouse move with the button up. The first time the button is set to True will initiate a virtual mouse down on the child panel at the coordinates u,v. Subsequent True states will simulate a drag (mouse button down and moving). Simulate a mouse-up by calling the button set to False, e.g. left=False. wheel - (Keyword, Optional) Roll the mouse wheel pixels - (Keyword, Optional) When True, the coordinates are treated as pixel offsets. When False, they are treated as normalized values. screen - (Keyword, Optional) When True, the coordinates are relative to the screen. When False, they are relative to the calling container. quiet - (Keyword, Optional) When False, print warning messages, such as starting a mouse-down-move on a panel that is already being moved (dragged). aux - (Keyword, Optional) Auxiliary data.op('container1').interactMouse(0.5, 0.5) # roll over the middle of container1 op('container1').interactMouse(0.5, 0.5, leftClick=2) # double click the middle of container1 op('container1').interactMouse(0.5, 0.5, left=True) # left mouse down on the middle of container1 op('container1').interactMouse(0.6, 0.6, left=True) # move with left mouse down in container1 op('container1').interactMouse(0.6, 0.6) # mouse up op('container1').interactMouse(0.5, 0.5, wheel=0.3) # roll the mouse wheel in the middle of container1 op('container1').interactMouse(10, 20, pixels=True) # send a mouse event 10 pixels to the right, and 20 pixels above the lower left corner of container1"
+    },
+    "interactTouch": {
+      "signature": "interactTouch(u, v, hover='id', start='id', move='id', end='id', pixels=False, screen=False, quiet=True, aux='data')",
+      "desc": " Simulates virtual multiple touches and hovers on a panel via user assigned id. It will also update the panel values: inside, insideu, insidev, state, u and v, in panels all the way up to the parent panel. The first (primary) mouse down/touch on a panel takes precedence over subsequent mouse downs and touches, and overrides any hovers. The primary state on a panel is global. u - The first coordinate for the click to occur at. v - The second coordinate for the click to occur at. hover - (Keyword, Optional) Indicates a hover performed by the touch identifiable by 'id'. If 'id' is used by a touch, the touch is ended. If the <u,v> is out of bounds, the hover will end. start - (Keyword, Optional) Start a touch identifiable by 'id'. If 'id' is already touching or hovering, the action is ended and a new touch is started. move - (Keyword, Optional) Move a touch identifiable by 'id'. Nothing happens if 'id' is not found. end - (Keyword, Optional) End a touch identifiable by 'id'. Nothing happens if 'id' is not found. pixels - (Keyword, Optional) When True, the coordinates are treated as pixel offsets. When False, they are treated as normalized values. screen - (Keyword, Optional) When True, the coordinates are relative to the screen. When False, they are relative to the calling container. quiet - (Keyword, Optional) Print warning messages, such as starting a touch down on a panel that already has a touch.op('container1').interactTouch(0.5, 0.5, hover='finger') # roll over the middle of container1 op('container1').interactTouch(0.5, 0.5, start='finger') # ends the hover and start a touch op('container1').interactTouch(0.7, 0.5, move='finger') # move the touch op('container1').interactTouch(0.3, 0.4, start='finger') # ends the previous touch and start a new touch op('container1').interactTouch(-1, -1, hover='finger') # ends the previous touch, and end any rollover state"
+    },
+    "interactClear": {
+      "signature": "interactClear()",
+      "desc": " Terminates any existing interactions. Touch or mouse interactions will end. Panels that are hovered over will end their rollover state."
+    },
+    "interactStatus": {
+      "signature": "interactStatus()",
+      "desc": " Returns a list of panel interactions. Each interaction is encapsulated in a list as follows: [id, panel, state, primary]. id - The unique string identifying the interaction. '__MOUSE__' is used if the interaction was established via interactMouse. panel - The child panel being interacted with . state - Interaction types 'hover' or 'touch'. primary - True if the interaction is the first to act on the panel.op('container1').interactStatus # list the current hover over a slider and 2 touches over a button in container1 [['touch1', type:sliderCOMP path:/project1/container1/slider1, 'hover', False], ['__MOUSE__', type:buttonCOMP path:/project1/container1/button1, 'touch', True], ['touch2', type:buttonCOMP path:/project1/container1/button1, 'touch', False]]"
+    },
+    "locateMouse": {
+      "signature": "locateMouse()",
+      "desc": " Returns a tuple containing the mouse coordinates relative to the Panel Component. If the mouse is not over a window containing the panel, None is returned instead."
+    },
+    "locateMouseUV": {
+      "signature": "locateMouseUV()",
+      "desc": " Returns a tuple containing the normalized mouse coordinates relative to the Panel Component. If the mouse is not over a window containing the panel, None is returned instead."
+    },
+    "setFocus": {
+      "signature": "setFocus(moveMouse=False)",
+      "desc": " Set the hierarchical focus to this component, which sets the Panel value focusselect to 1. Focus will only be set successfully if the panel is open. moveMouse - (Keyword, Optional) If set to True, the mouse will be moved to the component as well."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

@@ -1,0 +1,54 @@
+{
+  "name": "IndicesDAT",
+  "inherits": "DAT",
+  "summary": "The Indices DAT creates a series of numbers in a table, ranging between the start and end values. These values are suitable for display along a graph horizontal or vertical axis. They are carefully picked to make them all round, nicely spaced, etc. indicesDAT_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Indices": [
+      {
+        "label": "Start",
+        "name": "start",
+        "desc": "The start of the number range."
+      },
+      {
+        "label": "End",
+        "name": "end",
+        "desc": "The end of the number range."
+      },
+      {
+        "label": "Level",
+        "name": "level",
+        "desc": "Determines how the range is divided. Coarse = 0, Medium = 1, Fine = 2."
+      },
+      {
+        "label": "Origin",
+        "name": "origin",
+        "desc": "The first number in the series."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Language",
+        "name": "language",
+        "desc": "Select how the DAT decides which script language to operate on.\n\nInput input - The DAT uses the inputs script language.Node node - The DAT uses it's own script language."
+      },
+      {
+        "label": "Edit/View Extension",
+        "name": "extension",
+        "desc": "Select the file extension this DAT should expose to external editors.\n\ndat dat - various common file extensions.From Language language - pick extension from DATs script language.Custom Extension custom - Specify a custom extension."
+      },
+      {
+        "label": "Custom Extension",
+        "name": "customext",
+        "desc": "Specifiy the custom extension."
+      },
+      {
+        "label": "Word Wrap",
+        "name": "wordwrap",
+        "desc": "Enable Word Wrap for Node Display.\n\nInput input - The DAT uses the inputs setting.On on - Turn on Word Wrap.Off off - Turn off Word Wrap."
+      }
+    ]
+  }
+}

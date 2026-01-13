@@ -1,0 +1,166 @@
+{
+  "name": "MidioutCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {},
+  "methods": {
+    "send": {
+      "signature": "send(*messages)",
+      "desc": " Send a sequence of bytes through this CHOP. To serialize non-byte values (example floats or integers) there are several python modules to do this, such as pickle or struct. *messages - any number of messages to sendn.send(0xb0,0x2f,0x40) # Control Change : Channel 1, Index 48, Value 64 ."
+    },
+    "sendBalance": {
+      "signature": "sendBalance(channel, value)",
+      "desc": " Sends a Balance event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendBalance(1, 103)"
+    },
+    "sendNoteOn": {
+      "signature": "sendNoteOn(channel, index, value)",
+      "desc": " Sends a Note On event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. index - The MIDI index/note. Valid ranges are 0 to 127, or 1 to 128, dependent on the One Based Index parameter. value - (Optional) The MIDI note value. Valid ranges are determined by the CHOP Note Normalize parameter. Maximum when not specified.n.sendNoteOn(1, 63)"
+    },
+    "sendPolyKeyPressure": {
+      "signature": "sendPolyKeyPressure(channel, index, value)",
+      "desc": " Sends a Polyphonic Key Pressure event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. index - The MIDI index/note. Valid ranges are 0 to 127, or 1 to 128, dependent on the One Based Index parameter. value - The MIDI pressure value. Valid ranges are determined by the CHOP Note Normalize parameter.n.sendPolyKeyPressure(1, 63, 100)"
+    },
+    "sendPitchBend": {
+      "signature": "sendPitchBend(channel, value)",
+      "desc": " Sends a Pitch Bend event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The pitch bend value. Valid ranges are between 0 and 16384.n.sendPitchBend(1, 5000)"
+    },
+    "sendEffectsDepth": {
+      "signature": "sendEffectsDepth(channel, index,value)",
+      "desc": " Sends a Effects Depth event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. index - Valid index ranges are 1 to 5. value - The MIDI value. Valid ranges are 0 to 127.n.sendEffectsDepth(1,4,61)"
+    },
+    "sendMonoOn": {
+      "signature": "sendMonoOn(channel,value)",
+      "desc": " Sends a Mono On/Poly Off event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendMonoOn(1,57)"
+    },
+    "panic": {
+      "signature": "panic()",
+      "desc": " Sends a volume off event for each channel and note off event for each note. n.panic()"
+    },
+    "sendDamperPedal": {
+      "signature": "sendDamperPedal(channel,value)",
+      "desc": " Sends a Damper Pedal event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendDamperPedal(1,14)"
+    },
+    "sendChannelPressure": {
+      "signature": "sendChannelPressure(channel, value)",
+      "desc": " Sends a Channel Pressure event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The channel pressure. Valid ranges are dependent on the Note Normalize parameter.n.sendChannelPressure(1, 10)"
+    },
+    "sendControl": {
+      "signature": "sendControl(channel, index, value)",
+      "desc": " Sends a Controller event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. index - The MIDI controller index. Valid ranges are 0 to 127, or 1 to 128, dependent on the One Based Index parameter.. value - The MIDI control value. Valid ranges are determined by the CHOP Controller Normalize and Controller Format parameters.n.sendControl(1, 10, 100)"
+    },
+    "sendDataDecrement": {
+      "signature": "sendDataDecrement(channel,value)",
+      "desc": " Sends a Data Decrement event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendDataDecrement(1,17)"
+    },
+    "sendAllNotesOff": {
+      "signature": "sendAllNotesOff(channel,value)",
+      "desc": " Sends a All Notes Off event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendAllNotesOff(1,125)"
+    },
+    "sendSoundController": {
+      "signature": "sendSoundController(channel, index,value)",
+      "desc": " Sends a Sound Controller event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. index - Valid index ranges are 1 to 10. value - The MIDI value. Valid ranges are 0 to 127.n.sendSoundController(1,5,29)"
+    },
+    "sendBankSelect": {
+      "signature": "sendBankSelect(channel,value)",
+      "desc": " Sends a Bank Select event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendBankSelect(1, 65)"
+    },
+    "sendMainVolume": {
+      "signature": "sendMainVolume(channel, value)",
+      "desc": " Sends a Main Volume event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendMainVolume(1, 100)"
+    },
+    "sendSoftPedal": {
+      "signature": "sendSoftPedal(channel,value)",
+      "desc": " Sends a Soft Pedal event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendSoftPedal(1,20)"
+    },
+    "sendLocalControl": {
+      "signature": "sendLocalControl(channel,value)",
+      "desc": " Sends a Local Control Controllers event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendLocalControl(1,87)"
+    },
+    "sendPolyOn": {
+      "signature": "sendPolyOn(channel,value)",
+      "desc": " Sends a Poly On/Mono Off event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendPolyOn(1,16)"
+    },
+    "sendPan": {
+      "signature": "sendPan(channel, value)",
+      "desc": " Sends a Pan event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendPan(1, 45)"
+    },
+    "sendResetAllControllers": {
+      "signature": "sendResetAllControllers(channel,value)",
+      "desc": " Sends a Reset All Controllers event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendResetAllControllers(1,34)"
+    },
+    "sendBreathController": {
+      "signature": "sendBreathController(channel, value)",
+      "desc": " Sends a Breath Controller event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendBreathController(1, 12)"
+    },
+    "sendPortamentoTime": {
+      "signature": "sendPortamentoTime(channel, value)",
+      "desc": " Sends a Portamento Time event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendPortamentoTime(1, 78)"
+    },
+    "sendDataIncrement": {
+      "signature": "sendDataIncrement(channel,value)",
+      "desc": " Sends a Data Increment event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendDataIncrement(1,17)"
+    },
+    "sendFootController": {
+      "signature": "sendFootController(channel, value)",
+      "desc": " Sends a Foot Controller event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendFootController(1, 12)"
+    },
+    "sendHold2": {
+      "signature": "sendHold2(channel,value)",
+      "desc": " Sends a Hold2 event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendHold2(1,55)"
+    },
+    "sendSostenuto": {
+      "signature": "sendSostenuto(channel,value)",
+      "desc": " Sends a Sostenuto event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendSostenuto(1,42)"
+    },
+    "sendOmniOff": {
+      "signature": "sendOmniOff(channel,value)",
+      "desc": " Sends a Omni Off event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendOmniOff(1,91)"
+    },
+    "sendGeneralPurposeController": {
+      "signature": "sendGeneralPurposeController(channel, index,value)",
+      "desc": " Sends a General Purpose Controller event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. index - Valid index ranges are 1 to 8. value - The MIDI value. Valid ranges are 0 to 127.n.sendGeneralPurposeController(1,3,76)"
+    },
+    "sendNoteOff": {
+      "signature": "sendNoteOff(channel, index, value)",
+      "desc": " Sends a Note Off event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. index - The MIDI index/note. Valid ranges are 0 to 127, or 1 to 128, dependent on the One Based Index parameter. value - (Optional) The MIDI note value. Valid ranges are determined by the CHOP Note Normalize parameter. Minimum when not specified.n.sendNoteOff(1, 63)"
+    },
+    "sendExclusive": {
+      "signature": "sendExclusive(*messages)",
+      "desc": " Send a sytem exclusive message through this CHOP. The System Exclusive start and end character are added to the message. Messages can any combination of strings, byte arrays, or individual single-byte numeric values. To serialize non-byte values (example floats or integers) there are several python modules to do this, such as pickle or struct. *messages - any number of messages to sendn.sendExclusive(0xb0, 'abc' ,0x40) # Send a system exclusive message consisting of a start byte, 0xb0, 'a', 'b', 'c' (as ascii), 0x40, and an end byte."
+    },
+    "sendPortamento": {
+      "signature": "sendPortamento(channel,value)",
+      "desc": " Sends a Portamento event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendPortamento(1,34)"
+    },
+    "sendEffectControl": {
+      "signature": "sendEffectControl(channel, index,value)",
+      "desc": " Sends a Main Volume event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. index - Valid index ranges are 1 to 2. value - The MIDI value. Valid ranges are 0 to 127.n.sendEffectControl(1,1,27)"
+    },
+    "sendLegatoFootswitch": {
+      "signature": "sendLegatoFootswitch(channel,value)",
+      "desc": " Sends a Legato Footswitch event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendLegatoFootswitch(1,07)"
+    },
+    "sendModulationWheel": {
+      "signature": "sendModulationWheel(channel,value)",
+      "desc": " Sends a Modulation Wheel event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendModulationWheel(1, 65)"
+    },
+    "sendProgram": {
+      "signature": "sendProgram(channel, value)",
+      "desc": " Sends a Program Change event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI program change. Valid ranges are dependent on the Controller Normalize parameter.n.sendProgram(1, 10)"
+    },
+    "sendOmniOn": {
+      "signature": "sendOmniOn(channel,value)",
+      "desc": " Sends a Omni On event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendOmniOn(1,41)"
+    },
+    "sendPortamentoControl": {
+      "signature": "sendPortamentoControl(channel,value)",
+      "desc": " Sends a Portamento Control event through the CHOP. channel - The MIDI event channel. Valid ranges are 1 to 16. value - The MIDI value. Valid ranges are 0 to 127.n.sendPortamentoControl(1,112)"
+    },
+    "sendTimecode": {
+      "signature": "sendTimecode(timecode)",
+      "desc": " Sends the timecode to the device as a full MTC message. timecode - The timecode value to send to the device. Must be a tdu.Timecode object. Timecode rate must be 24, 25, 29.97 (drop-frame), or 30. See Timecode Class.n.sendTimecode(tdu.Timecode(100, fps=30))"
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

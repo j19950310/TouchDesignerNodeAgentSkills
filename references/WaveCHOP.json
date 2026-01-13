@@ -1,0 +1,162 @@
+{
+  "name": "WaveCHOP",
+  "inherits": "CHOP",
+  "summary": "The Wave CHOP makes repeating waves with a variety of shapes. It is by default 10-seconds of 1-second sine waves, a total of 600 frames. You can adjust period (frequency), phase, shape, amplitude and offset. The Wave CHOP gives a set of waves in channels of a specifiable time-range. It is superceded by the LFO CHOP which gives an endless stream of waves that is Time Sliced, and the Pattern CHOP that has more control over shaping waveform samples (and is time-independent). The Audio Oscillator CHOP also creates waveforms that are continually repeated, but its defaults are for higher-frequency waves at higher (audio) sample rates. Because the Extend Conditions of the Wave CHOP are set to Repeat, the wave will repeat outside the 10-second range. Applied to the actual waveform can be an offset, decay and ramp. Multiple channels can be generated in the Channel Name parameter using Pattern Expansion. A few examples of name pattern name expansion: See also: LFO CHOP, Pattern CHOP, Audio Oscillator CHOP. waveCHOP_Class",
+  "members": {
+    "chanIndex": {
+      "type": "int",
+      "desc": " me.chanIndex can be used in any parameter to give a different value for each channel being generated, for example [3, 4, 5][me.chanIndex].",
+      "readonly": true
+    },
+    "sampleIndex": {
+      "type": "int",
+      "desc": " The index of the current sample being evaluated.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Wave": [
+      {
+        "label": "Type",
+        "name": "wavetype",
+        "desc": "There is a choice of waveforms shapes:\n\nConstant const - (1) A constant-valued \"wave\".Sine sin - (-1 to 1) A Sine wave.Gaussian normal - (0 to 1) A Gaussian (also known as a bell or normal) curve.Triangle tri - (-1 to 1) A ramp-up to 1 and ramp-down to 0 that can be shaped with the Bias parameter.Ramp ramp - (0 to 1) A ramp from 0 to 1.Square square - (-1 to 1) Step-up/step-down, with Bias control to make it rectangular.Pulse pulse - (0 to 1) Produces a 1 for one sample, 0 otherwise.Expression expr - A user defined expression.The Sine formula is:\t\t\t\n\nout = Amplitude * (Offset + sin ((Period*index - Phase)*360))"
+      },
+      {
+        "label": "Period",
+        "name": "period",
+        "desc": "The period is the number of seconds, frames or samples that the waveform repeats in. It is expressed in the chop's Units (default is Seconds), found on the Common page."
+      },
+      {
+        "label": "Period Unit",
+        "name": "periodunit",
+        "desc": "Select the units to use for this parameter, Samples, Frames, or Seconds."
+      },
+      {
+        "label": "Phase",
+        "name": "phase",
+        "desc": "The phase shifts the waveform in time, and is expressed as a fraction of a period, usually between 0 and 1."
+      },
+      {
+        "label": "Bias",
+        "name": "bias",
+        "desc": "You can vary the shape of some of the waveform types by changing the bias within the range -1 to +1."
+      },
+      {
+        "label": "Offset",
+        "name": "offset",
+        "desc": "The waveform's value can be offset. A sine wave can remain always positive by setting Offset to 1."
+      },
+      {
+        "label": "Amplitude",
+        "name": "amp",
+        "desc": "The wave's value can be scaled."
+      },
+      {
+        "label": "Decay Rate",
+        "name": "decay",
+        "desc": "The wave's amplitude can be reduced over time with an \"exponential decay\". For example, if the Decay is 0.2 and the Units are seconds, then the amplitude will decay to 0.8 after 1 second, and 0.8 of 0.8 (or 0.64) after 2 seconds."
+      },
+      {
+        "label": "Decay Rate Unit",
+        "name": "decayunit",
+        "desc": "Select the units to use for this parameter, Samples, Frames, or Seconds."
+      },
+      {
+        "label": "Ramp Slope",
+        "name": "ramp",
+        "desc": "Then a ramp is added to the result with a slope of Ramp. The channel increases by the Ramp Slope value every Unit of time. For example, if Ramp is 1.2, the channel increases by 1.2 every second, in addition to the shape of the wave."
+      },
+      {
+        "label": "Ramp Slope Unit",
+        "name": "rampunit",
+        "desc": "Select the units to use for this parameter, Samples, Frames, or Seconds."
+      },
+      {
+        "label": "Expression",
+        "name": "exprs",
+        "desc": "If the waveform type is Expression, the Expression parameter is used to input a math expression. Some local variables are available: $I (Index), $L (the loop variable over the period 0 to 1), $C (the cycle variable, the integer number of cycles the waveform has passed at the current index)."
+      }
+    ],
+    "Channel": [
+      {
+        "label": "Channel Names",
+        "name": "channelname",
+        "desc": "You can creates many channels with simple patterns like \"chan[1-20]\", which generates 20 channels from chan1 to chan20. See the section, Common CHOP Parameters for a description of this and all Options.  See Scope and Channel Name Matching Options."
+      },
+      {
+        "label": "Start",
+        "name": "start",
+        "desc": "Start of the interval, expressed in Units (seconds, frames or samples)."
+      },
+      {
+        "label": "Start Unit",
+        "name": "startunit",
+        "desc": "Select the units to use for this parameter, Samples, Frames, or Seconds."
+      },
+      {
+        "label": "End",
+        "name": "end",
+        "desc": "End of the interval, expressed in Units (seconds, frames or samples)."
+      },
+      {
+        "label": "End Unit",
+        "name": "endunit",
+        "desc": "Select the units to use for this parameter, Samples, Frames, or Seconds."
+      },
+      {
+        "label": "Sample Rate",
+        "name": "rate",
+        "desc": "The sample rate of the channels, in samples per second."
+      },
+      {
+        "label": "Extend Left",
+        "name": "left",
+        "desc": "The left extend conditions (before/after range).\n\nHold hold - Hold the current value of the channel.Slope slope - Continue the slope before the start of the channel.Cycle cycle - Cycle the channel repeatedly.Mirror mirror - Cycle the channel repeatedly, mirroring every other cycle.Default Value default - Use the constant value specified in the Default Value parameter"
+      },
+      {
+        "label": "Extend Right",
+        "name": "right",
+        "desc": "The right extend conditions (before/after range).\n\nHold hold - Hold the current value of the channel.Slope slope - Continue the slope after the end of the channel.Cycle cycle - Cycle the channel repeatedly.Mirror mirror - Cycle the channel repeatedly, mirroring every other cycle.Default Value default - Use the constant value specified in the Default Value parameter"
+      },
+      {
+        "label": "Default Value",
+        "name": "defval",
+        "desc": "The value used for the Default Value extend condition."
+      }
+    ],
+    "Common": [
+      {
+        "label": "Time Slice",
+        "name": "timeslice",
+        "desc": "Turning this on forces the channels to be \"Time Sliced\".  A Time Slice is the time between the last cook frame and the current cook frame."
+      },
+      {
+        "label": "Scope",
+        "name": "scope",
+        "desc": "To determine which channels get affected, some CHOPs use a Scope string on the Common page."
+      },
+      {
+        "label": "Sample Rate Match",
+        "name": "srselect",
+        "desc": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.\n\nResample At First Input's Rate first - Use rate of first input to resample others.Resample At Maximum Rate max - Resample to the highest sample rate.Resample At Minimum Rate min - Resample to the lowest sample rate.Error If Rates Differ err - Doesn't accept conflicting sample rates."
+      },
+      {
+        "label": "Export Method",
+        "name": "exportmethod",
+        "desc": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.\n\nDAT Table by Index datindex - Uses the docked DAT table and references the channel via the index of the channel in the CHOP.DAT Table by Name datname - Uses the docked DAT table and references the channel via the name of the channel in the CHOP.Channel Name is Path:Parameter autoname - The channel is the full destination of where to export to, such has geo1/transform1:tx."
+      },
+      {
+        "label": "Export Root",
+        "name": "autoexportroot",
+        "desc": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to."
+      },
+      {
+        "label": "Export Table",
+        "name": "exporttable",
+        "desc": "The DAT used to hold the export information when using the DAT Table Export Methods (See above)."
+      }
+    ]
+  }
+}

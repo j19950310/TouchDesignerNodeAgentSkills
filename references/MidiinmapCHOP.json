@@ -1,0 +1,9 @@
+{
+  "name": "MidiinmapCHOP",
+  "inherits": "CHOP",
+  "summary": "",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {}
+}

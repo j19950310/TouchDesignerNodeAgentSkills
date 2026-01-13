@@ -1,0 +1,87 @@
+{
+  "name": "FilletSOP",
+  "inherits": "SOP",
+  "summary": "The Fillet SOP is used to create smooth bridging geometry between two curves / polygons or two surfaces / meshes. Filleting creates a new primitive between each input pair and never affects the original shapes. This is in contrast to the Join and Stitch SOPs. The Join SOP converts and possibly changes the connected ends of primitives, and stitching changes the original shapes but does not change the number of resulting primitives. Please refer to the Align SOP for a discussion of \"left\" and \"right\" primitives as well as the option of an auxiliary input. Note: Trim curves are not taken into account by a fillet. To do this, use the Join SOP. filletSOP_Class",
+  "members": {},
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "": [
+      {
+        "label": "Group",
+        "name": "group",
+        "desc": "Which primitives to fillet. If blank, it fillets the entire input. Accepts patterns, as described in Pattern Matching."
+      },
+      {
+        "label": "Fillet",
+        "name": "fillet",
+        "desc": "Can optionally fillet subgroups of N primitives or every nth primitive in a cyclical manner.\t\nExample: Assume there are six primitives numbered for 0 - 5, and N = 2. Then: \t\t\n\nGroups will fillet 0-1 2-3 4-5\nSkipping will fillet 0-2-6 and 1-3-5.\nAll Primitives all -Groups of N Primitives group -Skip Every Nth Primitive skip -"
+      },
+      {
+        "label": "N",
+        "name": "inc",
+        "desc": "Determines the number of primitives to be either grouped or skipped."
+      },
+      {
+        "label": "Wrap Last to First",
+        "name": "loop",
+        "desc": "Connects the beginning of the first primitive to the end of the last primitive filleted, or, if only one primitive exists, it creates a fillet between its ends."
+      },
+      {
+        "label": "Direction",
+        "name": "dir",
+        "desc": "This menu determines the parametric direction of the filleting operation, which can be in U or in V, and is meaningful only when the inputs are surfaces. The U direction is associated with columns; the V direction refers to rows.\n\nin U ujoin -in V vjoin -"
+      },
+      {
+        "label": "Fillet Type",
+        "name": "fillettype",
+        "desc": "Select which type of fillet to use in this menu.\n\nFreeform freeform - Allows full specifications of the fillet.Convex convex - May negate scale values to ensure convex fillets.Circular circular - Attempts to build a fillet as close to a radial arc as the shape and orientation of the inputs permit. You do not need to specify a radius - it is automatically determined to ensure a smooth connection between the inputs. As the two inputs come into proximity of each other, the fillet radius decreases. The tangent scales are ignored (as in the Bridge SOP); only the sign of the tangent is taken into account in order to save you from needing to flip the normals of either input."
+      },
+      {
+        "label": "Primitive Type",
+        "name": "primtype",
+        "desc": "Select what type of primitive will be created by the fillet in this menu.\n\nInput Geometry Type input - Builds a fillet of the matching type between pairs of primitives. If the pair of primitives are different types, then the most general type is used (i.e. NURBS over Bzier, Bzier over polygons).\nPolygon polygon - Builds a polygonal fillet between pairs of primitives.\nNURBS nurbs - Builds a NURBS fillet between pairs of primitives at the given order.\nBezier bezier - Builds a Bzier fillet between pairs of primitives at the given order."
+      },
+      {
+        "label": "Order",
+        "name": "order",
+        "desc": "Order at which to build the spline fillets."
+      },
+      {
+        "label": "Left UV",
+        "name": "leftuv",
+        "desc": "Parametric point on each left primitive at which to begin the fillet.\n\nleftuv1 -leftuv2 -"
+      },
+      {
+        "label": "Right UV",
+        "name": "rightuv",
+        "desc": "Parametric point on each right primitive at which to begin the fillet.\n\nrightuv1 -rightuv2 -"
+      },
+      {
+        "label": "LR Width",
+        "name": "lrwidth",
+        "desc": "The first value represents the proportion of the left primitive that the left end of the fillet spans. The second value represents the proportion of the right primitive that the right end of the fillet spans.\n\nlrwidth1 -lrwidth2 -"
+      },
+      {
+        "label": "LR Scale",
+        "name": "lrscale",
+        "desc": "Use to control the direction and scale of the first and last segments of the fillet.\n\nlrscale1 -lrscale2 -"
+      },
+      {
+        "label": "LR Offset",
+        "name": "lroffset",
+        "desc": "Controls the position of the first and last segments of the fillet.\n\nlroffset1 -lroffset2 -"
+      },
+      {
+        "label": "Match Input to Fillets",
+        "name": "seamless",
+        "desc": "If selected, then the inputs are modified in such a way that the isoparms appear continuous from one primitive, through the fillet to the other primitive. Also, the primitives are promoted to the same type and order. This will minimize if not eliminate any artifacts introduced in rendering at the cost of more refined geometry."
+      },
+      {
+        "label": "Cut Primitives",
+        "name": "cut",
+        "desc": "If selected, the primitives are trimmed at the point the fillet begins."
+      }
+    ]
+  }
+}

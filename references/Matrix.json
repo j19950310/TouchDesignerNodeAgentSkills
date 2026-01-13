@@ -1,0 +1,110 @@
+{
+  "name": "Matrix",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "vals": {
+      "type": "float",
+      "desc": " Get or set the set of Matrix values.",
+      "readonly": false
+    },
+    "rows": {
+      "type": "list[list]",
+      "desc": " The list of Matrix rows, each a list of values.",
+      "readonly": true
+    },
+    "cols": {
+      "type": "list[list]",
+      "desc": " The list of Matrix columns, each a list of values.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "transpose": {
+      "signature": "transpose()",
+      "desc": " Transpose the values in the matrix. m.transpose() # m now contains the transpose of the matrix"
+    },
+    "getTranspose": {
+      "signature": "getTranspose()",
+      "desc": " Returns the transpose of the matrix, leaving the matrix itself unchanged. m2 = m.getTranspose()"
+    },
+    "invert": {
+      "signature": "invert()",
+      "desc": " Inverts the values in the matrix. m.invert() # m now contains the inverse of the matrix"
+    },
+    "getInverse": {
+      "signature": "getInverse()",
+      "desc": " Returns the inverse of the matrix, leaving the matrix itself unchanged. m2 = m.getInverse()"
+    },
+    "determinant": {
+      "signature": "determinant()",
+      "desc": " Returns the determinant of the matrix. l = m.determinant()"
+    },
+    "mapUnitSquareToQuad": {
+      "signature": "mapUnitSquareToQuad(blX, blY, brX, brY, tlX, tlY, trX, trY)",
+      "desc": " Set the matrix to be a projection matrix that maps coordinates from to a unit square (0,0) -> (1,1) space to a space defined by an arbitrary quadrilateral (blX, blY) -> (trX, trY). The 4 corners of the quadrilateral are given ('bl' means bottom left, 'tr' means top right etc.)."
+    },
+    "mapQuadToUnitSquare": {
+      "signature": "mapQuadToUnitSquare(blX, blY, brX, brY, tlX, tlY, trX, trY)",
+      "desc": " Is the inverse of mapUnitSquareToQuad(). Mapping coordinates in an arbitrary quadrilateral into a space defined by the unit square."
+    },
+    "fillTable": {
+      "signature": "fillTable(tableDAT)",
+      "desc": " Fill in the contents of a table from the matrix which the method is called upon. tableDAT - The table to be filled."
+    },
+    "numpyArray": {
+      "signature": "numpyArray()",
+      "desc": " Returns this matrix as a 4x4 NumPy array."
+    },
+    "identity": {
+      "signature": "identity()",
+      "desc": " Replaces the values in the matrix with the identity matrix. m.identity() # now contains the identity matrix"
+    },
+    "copy": {
+      "signature": "copy()",
+      "desc": " Returns a new matrix that is a copy of the matrix. newM = m.copy() # newM will have the same values as m, m is unchanged"
+    },
+    "translate": {
+      "signature": "translate(tx, ty, tz, fromRight=False)",
+      "desc": " Multiplies the current matrix by a new translation matrix created from tx, ty and tz. The translation is applied from the left of the matrix by default. That is to say, if T is the new translation matrix, and M is the current matrix, then the result of this operation is M = T * M. tx, ty, tz - The translation value in each axis. fromRight - (Keyword, Optional) If True, the translation matrix will be multiplied from the right instead of the left.m = tdu.Matrix() m.translate(5, 0, 10)"
+    },
+    "rotate": {
+      "signature": "rotate(rx, ry, rz, fromRight=False, pivot=None)",
+      "desc": " Multiplies the current matrix by 3 rotation matrices, first a rotation around the X axis by rx degrees, followed by a rotation around the Y axis by ry degrees, followed by the same for rz. The rotation values are in degrees. The rotation is applied from the left of the matrix by default. So if M is the current matrix, then the result of this operation is M = RZ * RY * RX * M. rx, ry, rz - The rotation value around each X, Y and Z axis. The value is in degrees. The rotation is applied in XYZ order. fromRight - (Keyword, Optional) If True, the rotation matrix will be multiplied from the right instead of the left. In this case the operation is M = M * RZ * RY * RX. pivot - (Keyword, Optional) If given, the rotation will be applied around the given pivot. The pivot should be a Vector, Position or a list with 3 entries.m = tdu.Matrix() m.rotate(45, 0, 0) m = tdu.Matrix() m.rotate(0, 0, 90, pivot=[0, 5, 0]) m = tdu.Matrix() p = tdu.Position(0, 5, 0) m.rotate(0, 90, 0, pivot=p)"
+    },
+    "rotateOnAxis": {
+      "signature": "rotateOnAxis(rotationAxis, angle, fromRight=False, pivot=None)",
+      "desc": " Multiplies the current matrix by a new rotation matrix created by rotation angle degrees around the axis specified by rotationAxis. The angle is in degrees. The rotation is applied from the left of the matrix by default. That is to say, if R is the new rotation matrix specified by rotationAxis and angle, and M is the current matrix, then the result of this operation is M = R * M. rotationAxis - A axis to rotate around. This should be a Vector or a list with 3 entries. It does not need to be normalized. angle - The amount to rotate around the axis, specified in degrees. fromRight - (Keyword, Optional) If True, the rotation matrix will be multiplied from the right instead of the left. pivot - (Keyword, Optional) If given, the rotation will be applied around the given pivot. The pivot should be a Vector, Position or a list with 3 entries."
+    },
+    "scale": {
+      "signature": "scale(sx, sy, sz, fromRight=False, pivot=None)",
+      "desc": " Multiplies the current matrix by a scale matrix created from sx, sy and sz. The scale is applied from the left of the matrix by default. That is to say, if S is the new scale matrix, and M is the current matrix, then the result of this operation is M = S * M. sx, sy, sz - The scale value along each X, Y and Z axis. fromRight - (Keyword, Optional) If True, the scale matrix will be multiplied from the right instead of the left. pivot - (Keyword, Optional) If given, the scale will be applied around the given pivot. The pivot should be a Vector, Position or a list with 3 entries.m = tdu.Matrix() m.scale(2, 1, 1) m = tdu.Matrix() m.scale(2, 1, 2, pivot=[0, 5, 0]) m = tdu.Matrix() p = tdu.Position(0, 5, 0) m.scale(1, 2, 1, pivot=p)"
+    },
+    "lookat": {
+      "signature": "lookat(eyePos, target, up)",
+      "desc": " Multiplies the current matrix by a lookat matrix created using the given values to the matrix. The lookat matrix is applied from the left of the matrix by default. That is to say, if L is the new lookat matrix, and M is the current matrix, then the result of this operation is M = L * M. The values for to parameters can be given as anything that can be treated as a list of 3 values. E.g a TDU.Vector, TDU.Position or simply a list of size 3. eyePos - The position in space of the eye/camera. target - The position in space that should be looked at, from the eyePos. up - The Up vector. Ensure the up vector isn't pointing in the same direction as the lookat direction.m = tdu.Matrix() eyeP = tdu.Position(0, 0, -5) target = tdu.Position(0, 5, 5) up = tdu.Position(0, 1, 0) m.lookat(eyeP, target, up)"
+    },
+    "decompose": {
+      "signature": "decompose()",
+      "desc": " Decomposes the matrix into its scale, rotate and translate values. These are the same as the translate, rotate and scale that are in the Geometry COMP and other Object components. However due to rotations being able to be solved in different ways, it's likely a decomposed transform matrix from a Geometry COMP will not have the same values as its parameter. The resulting transform is the same though. This function returns a tuple of tuples (3 tuples), which are the scale, rotate and translate values respectively. s, r, t = m.decompose()"
+    },
+    "projectionFrustum": {
+      "signature": "projectionFrustum(left, right, bottom, top, near, far)",
+      "desc": " Replaces the contents of the matrix with a projection matrix using the given frustum extents. The left, right, bottom, top extents are located on the near plane. The depth range generated by this matrix will be [0,1] from near to far, as is required by Vulkan."
+    },
+    "projectionFovX": {
+      "signature": "projectionFovX(fovX, aspectX, aspectY, near, far)",
+      "desc": " Replaces the contents of the matrix with a projection matrix defined by the FOV(given in degrees), an aspect ratio and near/far planes. The depth range generated by this matrix will be [0,1] from near to far, as is required by Vulkan. fovX - The horizontal FOV, specified in degrees. aspectX, aspectY - The aspect ration values. These can be something like 16 and 9 for an aspect or the render resolution such as 1920 and 1080. The results will be the same for the same ratio."
+    },
+    "projectAndClip": {
+      "signature": "projectAndClip(pos : TDU.Position)",
+      "desc": "TDU.Position)→ TDU.Position | None: Applies a projection matrix to a position if it's within the normalized clip space. Returns None if projected position is clipped. pos - The position to be projected."
+    },
+    "projectionStereo": {
+      "signature": "projectionStereo(ipd : float, convergeZ : float, fovX : float, aspectX : float, aspectY : float, near : float, far : float, rightEye : bool=False)",
+      "desc": "float, convergeZ : float, fovX : float, aspectX : float, aspectY : float, near : float, far : float, rightEye : bool=False)→ None: Replaces the contents of the matrix with an asymetrical projection matrix suitable for stereo rendering. The left eye's projection matrix is given by default, set rightEye=True to get the right eye's instead. For proper rendering, the cameras will also need to be translated in X by -ipd/2 and +ipd/2 for the left and right eyes respectively. The depth range generated by this matrix will be [0,1] from near to far, as is required by Vulkan. ipd - Interpupillary distance of the user, generally specified in meters. Typically between 0.05 and 0.08 covergeZ - distance in Z from the camera where the stereo convergence should occur, in the same units as ipd. fovX - The field of view in the X direction, in degrees. aspectX, aspectY - The aspect ratio values. These can be something like 16 and 9 for an aspect or the render resolution such as 1920 and 1080. The results will be the same for the same ratio. near, far - The near and far plane distances. rightEye - (Keyword, Optional) If set to True, the matrix will contain the projection for the right eye, otherwise it will contain the projection for the left eye."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

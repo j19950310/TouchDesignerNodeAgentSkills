@@ -1,0 +1,71 @@
+{
+  "name": "CHOP",
+  "inherits": "",
+  "summary": "CHOPs, or CHannel OPerators, are a powerful technology which enables the processing of motion, audio, math, logic, MIDI data, numeric info and data streamed from/to devices and protocols. CHOPs are an Operator Family which operate on Channels (a sequence of numbers (Samples)). CHOPs provide a unique way of creating and editing motion and audio. The combination of procedural editing of motion, keyframe animation, motion capture and live controls provides you with a wide range of animation techniques. In keeping with the TouchDesigner procedural paradigm, channel operators combine and refine the data without destroying the original data. CHOPs were designed to reduce the tedium of motion editing and to help build and manage more complex motion. CHOPs enable creators to think about motion at a more creative level and to experiment with motion more than any other animation technology. A CHOP contains one or more named channels. The channels of a CHOP is made of a sequence of one or more \"samples\". A sample is one floating point number per channel. A CHOP has a sample rate, which is the number samples-per-second, which matters only when a CHOP represents animation or audio over time. The length of a CHOP is expressed in samples, and when the CHOP represents animation or audio, the length can also be expressed in seconds or frames. A frame is a unit of time of the timeline, typically 1/60 of a second. A CHOP creates or modifies the Channel, and then passes the channels on to the next CHOP in a network. CHOPs are then connected to object motion or any other animated part of TouchDesigner via \"exporting\" and \"channel references\". See also Category:CHOPs for a full list of articles related to CHOPs, especially Anatomy of a CHOP and Time Slicing. CHOP Class",
+  "members": {
+    "numChans": {
+      "type": "int",
+      "desc": " The number of channels.",
+      "readonly": true
+    },
+    "numSamples": {
+      "type": "int",
+      "desc": " Get or set the number of samples (or indices) per channel. You can change the number of samples by setting this value, only in a scriptCHOP.",
+      "readonly": false
+    },
+    "start": {
+      "type": "float",
+      "desc": " Get or set the start index of the channels. This can be modified only when the CHOP is a scriptCHOP.",
+      "readonly": false
+    },
+    "end": {
+      "type": "float",
+      "desc": " Get or set the end index of the channels. This can be modified only when the CHOP is a scriptCHOP.",
+      "readonly": false
+    },
+    "rate": {
+      "type": "float",
+      "desc": " Get or set the sample rate of the CHOP. This can be modified only when the CHOP is a scriptCHOP.",
+      "readonly": false
+    },
+    "isTimeSlice": {
+      "type": "bool",
+      "desc": " Get or set the last cooked Time Slice value. True if the CHOP last cooked as a Time Slice. This can be modified only when the CHOP is a scriptCHOP",
+      "readonly": false
+    },
+    "export": {
+      "type": "bool",
+      "desc": " Get or set Export Flag.",
+      "readonly": false
+    },
+    "exportChanges": {
+      "type": "int",
+      "desc": " Number of times the export mapping information has changed.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "chan": {
+      "signature": "chan(*nameOrIndex, caseSensitive=True)",
+      "desc": " Returns the first Channel that matches the given name or index or None if none are found. Multiple patterns may be specified which are all added to the search. nameOrIndex - May be a string name, possibly using Pattern Matching, or it may be a numeric channel index. You can provide multiple. caseSensitive - (Optional) Specifies whether or not case sensitivity is used.n = op('pattern1') c = n.chan(4) c = n.chan('chan*') c = n.chan('chan3zall', caseSensitive=False)"
+    },
+    "chans": {
+      "signature": "chans(*nameOrIndex, caseSensitive=True)",
+      "desc": " Returns a (possibly empty) list of Channels that match that specified names or indices. Multiple names and indices may be provided. nameOrIndex - (Optional) One or more string names, possibly using Pattern Matching, or numeric channel index. No arguments are passed, a list of all channels is returned. caseSensitive - (Optional) Specifies whether or not case sensitivity is used.n = op('pattern1') newlist = n.chans() # get all channels in the CHOP newlist = n.chans('a*', 3,4,5, 'd*')"
+    },
+    "numpyArray": {
+      "signature": "numpyArray()",
+      "desc": " Returns all of the channels in this CHOP a 2D NumPy array with a width equal to the channel length (the number of samples) and a height equal to the number of channels. See numPy."
+    },
+    "convertToKeyframes": {
+      "signature": "convertToKeyframes(tolerance=0.1)",
+      "desc": " Create an Animation COMP that contains a keyframed approximation of the CHOP's channels. The resultant animationCOMP is returned. tolerance - (Keyword, Optional) If this is not given, the default value is 0.1. It may be overridden for higher accuracy match between the source channels and the resulting keyframed channels."
+    },
+    "save": {
+      "signature": "save(filepath, createFolders=False)",
+      "desc": " Saves the channel to the file system. Supported file formats are .clip, .bclip, .chan, .bchan and .aiff. Returns the file path used. filepath - (Optional) The path and filename to save to. createFolders - (Keyword, Optional) If True, it creates the not existent directories provided by the filepath.n = op('pattern1') name = n.save() #save in native format with default name n.save('output.chan') #ascii readable tab delimited format n.save('output.aiff') #supported audio format"
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

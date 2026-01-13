@@ -1,0 +1,50 @@
+{
+  "name": "Point",
+  "inherits": "",
+  "summary": "",
+  "members": {
+    "index": {
+      "type": "int",
+      "desc": " The point index in the list.",
+      "readonly": true
+    },
+    "owner": {
+      "type": "OP",
+      "desc": " The OP to which this object belongs.",
+      "readonly": true
+    },
+    "P": {
+      "type": "td.AttributeData",
+      "desc": " The coordinates as AttributeData. Individual components can be read or written with the [] operator. point.P[0] = 5 point.P = (1,0,1)",
+      "readonly": false
+    },
+    "x": {
+      "type": "float",
+      "desc": " Get or set x coordinate value. This is the same as P[0].",
+      "readonly": false
+    },
+    "y": {
+      "type": "float",
+      "desc": " Get or set y coordinate value. This is the same as P[1].",
+      "readonly": false
+    },
+    "z": {
+      "type": "float",
+      "desc": " Get or set z coordinate value. This is the same as P[2].",
+      "readonly": false
+    },
+    "normP": {
+      "type": "tdu.Position",
+      "desc": " The normalized position of this point within the bounding box of the SOP. Will always be in the range [0,1]. Expressed as tdu.Position object.",
+      "readonly": true
+    }
+  },
+  "methods": {
+    "destroy": {
+      "signature": "destroy()",
+      "desc": " Destroy and remove the actual point this object refers to. This operation is only valid when the primitive belongs to a scriptSOP. Note: after this call, other existing Point objects in this SOP may no longer be valid."
+    }
+  },
+  "callbacks": [],
+  "parameters": {}
+}

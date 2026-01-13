@@ -1,0 +1,259 @@
+{
+  "name": "GroupSOP",
+  "inherits": "SOP",
+  "summary": "The Group SOP generates groups of points or primitives according to various criteria and allows you to act upon these groups. Elements can occur in more than one group. Groups are used in many parts of the SOP Editor to specify which portion(s) of input geometry you wish a SOP to act upon. You can also create ordered groups. To do so, check the Ordered button. groupSOP_Class",
+  "members": {
+    "inputPoint": {
+      "type": "Point",
+      "desc": " The current point being evaluated.",
+      "readonly": true
+    },
+    "inputPrim": {
+      "type": "Prim",
+      "desc": " The current primitive being evaluated.",
+      "readonly": true
+    }
+  },
+  "methods": {},
+  "callbacks": [],
+  "parameters": {
+    "Group": [
+      {
+        "label": "Group Name",
+        "name": "crname",
+        "desc": "The name of the group to be created. The default name is set to match the name of the SOP."
+      },
+      {
+        "label": "Entity",
+        "name": "entity",
+        "desc": "Primitives or Points.\n\nPrimitives primitive -Points point -"
+      },
+      {
+        "label": "Geometry Type",
+        "name": "geotype",
+        "desc": "Select the geometry type group. The selection will only pertain to the geometry type specified. e.g. If you only wanted to group polygons.\n\nAll Types all - All geometry will be selected.Bezier Curve bezierc -Bezier Surface bezier -Circle circle -Mesh mesh -Metaball meta -NURBS Curve nurbc -NURBS Surface nurb -Particles part -Polygon poly -Sphere sphere -Tube tube -Triangle Strip tristrip -Triangle Fan trifan -"
+      }
+    ],
+    "Create": [
+      {
+        "label": "Use Number",
+        "name": "usenumber",
+        "desc": "Allows selection of grouping of entities by number. When the Enable button is Active, the selection options become active and can be used to select entities. The fields available are listed below."
+      },
+      {
+        "label": "Create Ordered",
+        "name": "ordered",
+        "desc": "When selected, elements in the group are traversed in the order they are selected; otherwise they are traversed in creation order."
+      },
+      {
+        "label": "Operation",
+        "name": "groupop",
+        "desc": "When the Number Enable button is checked, this option groups entities based on a defined Pattern or by a Range.\n\nGroup by Pattern grppattern - Select a pattern in the Pattern field below.Group by Range grprange - Select a Range using the Start/End and Select_of_ fields below.Group by Expression grpexpression - Select a range using the Filter Expression field below."
+      },
+      {
+        "label": "Pattern",
+        "name": "pattern",
+        "desc": "Activated when Operation is set to Group by Pattern. In this field, enter the range of primitives to select. The required syntax is \"S.P\", where S is the index of the parent surface, and P the profile index on that surface. You can mix primitives with profiles in the list. A mixed group is automatically ordered.\nFor Example:\n\n0.4 2 4 2.5 3.7 selects three profiles and two primitives,\n0-100:2 selects every other number from 0 to 100,\n0-10:2,3 selects every two of three,\n0.0-6 selects six profiles on primitive 0,\n0.* selects all profiles on primitive 0,\n!4 selects every primitive or point except the fourth,\n9-0 selects first ten (in reverse if ordered flag is on),\n!0.* selects all profiles except those on primitive 0,\n* selects all primitives or points, and no profiles.See Pattern Matching for details."
+      },
+      {
+        "label": "Transfer Selection to Pattern",
+        "name": "transfer",
+        "desc": "This allows you to define the range of points / primitives visually by selecting them in the Viewport with the Select state. Clicking this button transfers the selected points/primitives into the Pattern field as a compacted range (e.g. 1-23 40 67-100). This eliminates the need for typing the point or primitive numbers manually.\nNote: Point and primitive selections can be dumped directly into Group fields without use of the Group SOP. Do this by selecting the points or primitives in the Viewport with the Select state. Then the pop-up N menu beside the Group field of the SOP you want to cook should display the selection in the input SOP (e.g. \"grid1's Primitive Selection\"). Ranges are automatically compacted."
+      },
+      {
+        "label": "Start / End",
+        "name": "range",
+        "desc": "Activated when Operation is set to Group by Range. Select the start and end of the primitive/point number selection.\n\nrangestart -rangeend -"
+      },
+      {
+        "label": "Select _ of _",
+        "name": "select",
+        "desc": "Activated when Operation is set to Group by Range. Select every nth occurrence of every mth entity in the above Start/End range.\nFor Example: entering 1 and 2 selects 1 out of every 2 entities.\n\n\nselect1 -select2 -"
+      },
+      {
+        "label": "Filter Expression",
+        "name": "filter",
+        "desc": "The Filter Expression provided is evaluated for every point/primitive. Wherever it is true, the entity is added. All the local variables of point and primitive are present, though only accessable when the right type of group is being created."
+      },
+      {
+        "label": "Use Bounds",
+        "name": "usebounds",
+        "desc": "This option is used for selecting entities based on bounding volumes: Bounding Box, or Bounding Sphere. When Active, the selection options become active and can be used to select entities. The fields available are listed below. The bounding volume can be seen in the viewport as guide geometry."
+      },
+      {
+        "label": "Bounding Type",
+        "name": "boundtype",
+        "desc": "Selects the type of bounding volume to use\n\nBounding Box usebbox - Entities contained within the box are selected.Bounding Sphere usebsphere - Entities contained within the sphere are selected.Bounding Object (points only) usebobject - Points contained within the Object are selected. Make sure the object consists of well formed polygons. If using an irregular mesh, convert to polygons with a Convert SOP, then use a Divide SOP to convex sides to 3."
+      },
+      {
+        "label": "Size",
+        "name": "size",
+        "desc": "Dimensions of either the Bounding Box or Bounding Sphere in X, Y and Z.\n\nX sizex -Y sizey -Z sizez -"
+      },
+      {
+        "label": "Center",
+        "name": "t",
+        "desc": "The X, Y, and Z coordinates of the center of the bounding volume.\n\nX tx -Y ty -Z tz -"
+      },
+      {
+        "label": "Use Normal",
+        "name": "usenormal",
+        "desc": "This option is used for selecting entities based on the angle of the entity normals. When the Active, the selection options become active and can be used to select entities. The fields available are listed below. \nThe primary axis and the spread angle from the defined axis define a range of angles. If any entity normals lie within this range, then the associated entity is selected.\nFor Example: if you want to select the polygons that are very steep in a polygon mountain terrain on the XZ axis. You would set the Direction to be 0, 1, 0 and the spread angle to around 75. This selects all the polygons with normals that lie flat to fairly sloped. You will have grouped all of the polygons that lie flat up to polys that are at a 75 angle from the axis. You are left with all of the polygons that are 76 or greater."
+      },
+      {
+        "label": "Direction",
+        "name": "dir",
+        "desc": "The default values of 0, 1, 0 create a normal vector straight up in Y, which is perpendicular to the XZ plane, which becomes the primary axis. The 1, 0, 0 points the normal in positive X, giving a normal axis perpendicular to the YZ. The plane may be positioned at an angle by using values typed in (1, 1, 0 gives a 45 angle plane) or interactively by using the direction vector jack. Values between 0 and 1 should be used.\n\nX dirx -Y diry -Z dirz -"
+      },
+      {
+        "label": "Spread Angle",
+        "name": "angle",
+        "desc": "The value entered in this field generates an angle of deviation from the primary axis. This can be visualized as a cone where the radius of the base of the cone is defined by the Spread Angle and the axis of the cone is determined by the Direction axis. Viewing the primitive normals in the viewport, you can see that any primitives with normals that have an angle that lies in the range of angles defined by the cone will be selected and grouped."
+      },
+      {
+        "label": "Backface from",
+        "name": "camera",
+        "desc": "This menu allows you to select an object. Typically, a camera object would be chosen. The primitives which are backface when viewed from the object specified will be grouped or selected."
+      },
+      {
+        "label": "Use Edges",
+        "name": "useedges",
+        "desc": "Allows you to group primitives by edges."
+      },
+      {
+        "label": "Edge Angle",
+        "name": "doangle",
+        "desc": "Enables the Edge Angle parameter."
+      },
+      {
+        "label": "Edge Angle",
+        "name": "edgeangle",
+        "desc": "Specifies an angle between edges in which to group. Works only for primitive groups."
+      },
+      {
+        "label": "Edge Depth",
+        "name": "dodepth",
+        "desc": "Enables the Edge Depth parameter."
+      },
+      {
+        "label": "Edge Depth",
+        "name": "edgestep",
+        "desc": "Enter the depth of the edge (only for point groups)."
+      },
+      {
+        "label": "Point Number",
+        "name": "point",
+        "desc": "Enter the specific point numbers (only for point groups)."
+      },
+      {
+        "label": "Unshared Edges",
+        "name": "unshared",
+        "desc": "When selecting points, this option selects the points of a ploygonal mesh which appear on the boundary (i.e. those which are not shared) for inclusion in the group, and orders them. In addition to polygonal meshes, this option also finds the boundaries of geo Hulls and open faces."
+      },
+      {
+        "label": "Create Boundary Groups",
+        "name": "boundarygroups",
+        "desc": "When selecting points with the Unshared Edges parameter, this option becomes available. Enabling it creates new groups of the form: <name>__< n> , (two underscores) where the < name> is the Group Name specified in the Create page. Numbers < n> begin at zero, and increment as more groups are created.\nThese groups contain the points on each boundary of the surface. For example, if you have a grid with a hole in the middle of it, two new point groups are created - one containing the points for the outer boundary and one with the points from the hole. These new point groups are also ordered."
+      }
+    ],
+    "Combine": [
+      {
+        "label": "Group =",
+        "name": "grpequal",
+        "desc": "Specify the group whose members you wish to edit. This can be one of the input groups or a new group created in this SOP specified in the Group Name parameter on the Group page."
+      },
+      {
+        "label": "Not",
+        "name": "not1",
+        "desc": "When Off, include the members of the group specified in Group 1 parameter below. When On, include all members that are not part of the group specified in Group 1 parameter below."
+      },
+      {
+        "label": "Group 1",
+        "name": "grp1",
+        "desc": "Select one of the input groups to start with, noting the setting of the Not (not1) parameter above."
+      },
+      {
+        "label": "Operation",
+        "name": "op1",
+        "desc": "Select the operation used to combine the group specified in Group 1 parameter with the group specified in Group 2 parameter.\n\nNone none - No operation is performed between the groups.Union (Or) or - A OR BIntersect (And) and - A AND BExclusive Or xor - !A OR !BSubtraction sub - A minus B"
+      },
+      {
+        "label": "Not",
+        "name": "not2",
+        "desc": "When Off, include the members of the group specified in Group 2 parameter below. When On, include all members that are not part of the group specified in Group 2 parameter below."
+      },
+      {
+        "label": "Group 2",
+        "name": "grp2",
+        "desc": "Select one of the input groups to combine with the group above, noting the setting of the Not (not2) parameter above."
+      },
+      {
+        "label": "Operation",
+        "name": "op2",
+        "desc": "Select the operation used to combine the group specified in Group 2 parameter with the group specified in Group 3 parameter.\n\nNone none -Union (Or) or -Intersect (And) and -Exclusive Or xor -Subtraction sub -"
+      },
+      {
+        "label": "Not",
+        "name": "not3",
+        "desc": "When Off, include the members of the group specified in Group 3 parameter below. When On, include all members that are not part of the group specified in Group 3 parameter below."
+      },
+      {
+        "label": "Group 3",
+        "name": "grp3",
+        "desc": "Select one of the input groups to combine with the group combination above, noting the setting of the Not (not3) parameter above."
+      },
+      {
+        "label": "Operation",
+        "name": "op3",
+        "desc": "Select the operation used to combine the group specified in Group 3 parameter with the group specified in Group 4 parameter.\n\nNone none -Union (Or) or -Intersect (And) and -Exclusive Or xor -Subtraction sub -"
+      },
+      {
+        "label": "Not",
+        "name": "not4",
+        "desc": "When Off, include the members of the group specified in Group 4 parameter below. When On, include all members that are not part of the group specified in Group 4 parameter below."
+      },
+      {
+        "label": "Group 4",
+        "name": "grp4",
+        "desc": "Select one of the input groups to combine with the group combination above, noting the setting of the Not (not4) parameter above."
+      }
+    ],
+    "Edit": [
+      {
+        "label": "Convert Type",
+        "name": "cnvtype",
+        "desc": "Converts a group from a point group to a primitive group, and vice versa.\n\nPrimitive to Point Group toprim -Point to Primitive Group topoint -"
+      },
+      {
+        "label": "Group",
+        "name": "convertg",
+        "desc": "Name of the group to convert."
+      },
+      {
+        "label": "Convert Name",
+        "name": "cnvtname",
+        "desc": "New group name."
+      },
+      {
+        "label": "Preserve Original",
+        "name": "preserve",
+        "desc": "When checked, preserves original geometry."
+      },
+      {
+        "label": "Group",
+        "name": "oldname",
+        "desc": "Allows you to rename an existing group to something else."
+      },
+      {
+        "label": "New Name",
+        "name": "newname",
+        "desc": "Allows you to rename an existing group to something else."
+      },
+      {
+        "label": "Group",
+        "name": "destroyname",
+        "desc": "Allows you to delete an existing point or primitive group."
+      }
+    ]
+  }
+}
