@@ -1,57 +1,61 @@
 # TouchDesigner API Lookup Skill
 
-這是一個專為 AI Agent (如 Claude/Cursor) 設計的工具組，能夠查詢本地的 TouchDesigner API 文件與 Class 參考資料。它包含了一組 Python 腳本與預先抓取的 JSON 資料庫。
+[中文說明 (Chinese Version)](README_zh-TW.md)
 
-## ✨ 功能 (Features)
+A toolset designed for AI Agents (such as Claude or Cursor) to query local TouchDesigner API documentation and Class references. It includes a set of Python scripts and a pre-fetched JSON database.
 
-*   **本地查詢**：無需聯網即可快速查詢 TouchDesigner 的 Operator 參數與 Python Class 方法。
-*   **AI 整合**：附帶 `SKILL.md`，可直接作為 Cursor 或 Claude 的 Agent Skill 使用。
-*   **自動更新**：內建 `scrape_docs.py` 爬蟲，可從 TouchDesigner Wiki 同步最新文件。
+> **Note**: All data and documentation sources are from the official [TouchDesigner Wiki](https://docs.derivative.ca/).
 
-## 📦 安裝 (Installation)
+## ✨ Features
 
-1. Clone 此 Repo 到你的專案 Skill 目錄中 (例如 `.cursor/skills/` 或 `.claude/skills/`)：
-   ```bash
-   git clone https://github.com/j19950310/TouchDesignerNodeAgentSkills.git
-   ```
+*   **Local Lookup**: Quickly query TouchDesigner Operator parameters and Python Class methods without an internet connection.
+*   **AI Integration**: Includes `SKILL.md`, ready to be used as an Agent Skill for Cursor or Claude.
+*   **Auto Update**: Built-in `scrape_docs.py` scraper to sync the latest documentation from the TouchDesigner Wiki.
 
-2. 安裝 Python 依賴：
-   ```bash
-   pip install -r requirements.txt
-   ```
+## 📦 Installation
 
-## 🚀 使用方式 (Usage)
+1.  Clone this repo into your project's Skill directory (e.g., `.cursor/skills/` or `.claude/skills/`):
+    ```bash
+    git clone https://github.com/j19950310/TouchDesignerNodeAgentSkills.git
+    ```
 
-### 作為 Agent Skill
-將此資料夾放置於 AI 編輯器指定的 skills 目錄下，並確保 AI 能讀取 `SKILL.md`。
+2.  Install Python dependencies:
+    ```bash
+    pip install -r requirements.txt
+    ```
 
-**注意：請根據你實際放置此 Skill 的位置，調整 `SKILL.md` 中的檔案路徑。**
+## 🚀 Usage
 
-### 手動執行腳本
-你也可以直接在終端機使用腳本查詢：
+### As an Agent Skill
+Place this folder in the skills directory specified by your AI editor and ensure the AI can read `SKILL.md`.
 
-*   **列出 Class 成員與方法：**
+**Note: Please adjust the file paths in `SKILL.md` according to the actual location where you place this Skill.**
+
+### Manual Execution
+You can also run the scripts directly in the terminal:
+
+*   **List Class Members & Methods:**
     ```bash
     python scripts/list_class.py NoisePOP
     ```
 
-*   **查詢詳細資訊：**
+*   **Query Details:**
     ```bash
     python scripts/get_detail.py NoisePOP seed
     ```
 
-*   **更新文件資料庫：**
+*   **Update Documentation Database:**
     ```bash
     python scripts/scrape_docs.py NoisePOP
-    # 或同步所有類別
+    # Or sync all classes
     python scripts/scrape_docs.py --category --limit 10
     ```
 
-## 📂 檔案結構
+## 📂 File Structure
 
-*   `SKILL.md`: 定義 Agent 如何使用此工具的 Prompt。
-*   `scripts/`: 包含查詢與爬蟲的核心 Python 程式碼。
-*   `references/`: 存放爬取後的 JSON 文件資料。
+*   `SKILL.md`: Defines the Prompt for how the Agent should use this tool.
+*   `scripts/`: Contains the core Python code for querying and scraping.
+*   `references/`: Stores the scraped JSON documentation data.
 
 ## License
 MIT
